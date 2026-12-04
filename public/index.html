@@ -575,6 +575,7 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .contaM .ou{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:12px 0}.contaM .ou:before,.contaM .ou:after{content:'';flex:1;border-top:1px solid #3E2A1C}
 .contaM .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.contaM .cmp div{background:#1F150E;border:1px solid #3E2A1C;border-radius:6px;padding:10px;font-size:13px}.contaM .cmp b{display:block;font-size:14px;margin-bottom:4px}
 #conta.on{border-color:var(--grass)}
+#fiBloq{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.88);backdrop-filter:blur(3px);padding:20px}#fiBloq .card{max-width:440px}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -2264,7 +2265,7 @@ window.addEventListener('scroll',fecharCtx,true);
 const CICLO_MS=86400000; // 1 ciclo = 24 h reais
 let saveBloq=false;
 function salvar(){if(saveBloq) return; S.last=Date.now(); try{localStorage.setItem('farmidle-proto',JSON.stringify({S,uid}));}catch(_){}}
-window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {terra:s.terra||0,fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
+window.farmSave={bloquear(){saveBloq=true;}, dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {terra:s.terra||0,fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
 let acc=0, prev=performance.now();
 function tick(){
  const now=performance.now(), dt=now-prev; prev=now;
@@ -2331,13 +2332,28 @@ document.addEventListener('keydown',e=>{
 addEventListener('resize',()=>ddFechar(false));
 document.addEventListener('scroll',e=>{ if(!ddEl||ddEl.contains(e.target)) return; if(!ddSel||!ddSel.isConnected){ddFechar(false);return;} const r=ddSel.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight){ddFechar(false);return;} ddPos(); },true);
 
+
+/* uma aba por vez: a aba aberta por último assume o jogo e as outras ficam bloqueadas */
+window.fiBloquear=function(titulo,texto){
+ if(document.getElementById('fiBloq')) return; window.farmSave&&window.farmSave.bloquear();
+ const d=document.createElement('div'); d.id='fiBloq'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','fiBloqT');
+ d.innerHTML=`<div class="card"><h2 id="fiBloqT">${titulo}</h2><p class="mut">${texto}</p><div class="row"><button class="pri" id="fiAqui">Jogar aqui</button></div></div>`;
+ document.body.appendChild(d); const b=d.querySelector('#fiAqui'); b.focus();
+ b.addEventListener('click',()=>{b.disabled=true; location.reload();});
+};
+(function(){
+ if(!('BroadcastChannel' in window)) return;
+ const id=Math.random().toString(36).slice(2), ch=new BroadcastChannel('farmidle-aba');
+ ch.onmessage=e=>{ if(e.data&&e.data.t==='nova'&&e.data.id!==id) window.fiBloquear('O jogo foi aberto em outra aba','A fazenda só pode ficar aberta em um lugar por vez. Esta aba parou de salvar para não apagar o progresso da outra.'); };
+ ch.postMessage({t:'nova',id});
+})();
 /* conta e save na nuvem (Supabase). Sem URL e chave, o jogo roda só com o save do navegador. */
 const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_9xPL5CVNMIkqZuHDiwsHHQ_-UgtJkfu', SB_GOOGLE=false;
 (function(){
  if(!SB_URL||!SB_KEY) return;
  const btn=document.getElementById('conta'), modal=()=>document.getElementById('modal');
  const e2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let sb=null, user=null, ultimoEnvio='', enviando=false;
+ let sb=null, user=null, ultimoEnvio='', enviando=false, expulso=false; const SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
  sc.onload=iniciar; sc.onerror=()=>{btn.hidden=false; btn.disabled=true; btn.textContent='Sem conexão'; btn.title='Não deu para carregar o login. O jogo segue salvando neste navegador.';};
  document.head.appendChild(sc);
@@ -2346,16 +2362,20 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
  async function iniciar(){
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; rotulo();
-  if(user) await sincronizar();
-  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); if(ev==='SIGNED_IN'&&!antes&&user) await sincronizar(true);});
-  setInterval(enviar,30000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar(true); else conferirOutro();});
+  if(user){await assumir(); await sincronizar();}
+  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); if(ev==='SIGNED_IN'&&!antes&&user){await assumir(); await sincronizar(true);}});
+  setInterval(enviar,15000); setInterval(vigiar,10000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar(true); else vigiar();});
   window.addEventListener('pagehide',()=>enviar(true));
  }
  async function baixar(){const {data,error}=await sb.from('saves').select('dados,atualizado').eq('user_id',user.id).maybeSingle(); if(error) throw error; return data;}
+ // esta aba passa a ser a única que pode salvar na conta
+ async function assumir(){ try{await sb.from('sessoes').upsert({user_id:user.id,sessao:SID,atualizado:new Date().toISOString()});}catch(_){} }
+ function expulsar(){ if(expulso) return; expulso=true; window.fiBloquear('Sua conta foi aberta em outro lugar','A fazenda só pode ficar aberta em um lugar por vez. Ela continua de onde parou no outro aparelho ou aba. Se quiser jogar aqui, o outro lugar é que fica bloqueado.'); }
+ async function vigiar(){ if(!user||expulso) return; try{const {data}=await sb.from('sessoes').select('sessao').eq('user_id',user.id).maybeSingle(); if(data&&data.sessao!==SID) expulsar();}catch(_){} }
  async function enviar(forcar){
-  if(!user||enviando) return; const d=window.farmSave.dados(), txt=JSON.stringify(d); if(!forcar&&txt===ultimoEnvio) return;
-  enviando=true; try{const {error}=await sb.from('saves').upsert({user_id:user.id,dados:d,atualizado:new Date().toISOString()}); if(!error){ultimoEnvio=txt; meuLast=d.S.last||0;}}catch(_){} enviando=false;
+  if(!user||enviando||expulso) return; const d=window.farmSave.dados(), txt=JSON.stringify(d); if(!forcar&&txt===ultimoEnvio) return;
+  enviando=true; try{const {data,error}=await sb.rpc('salvar_save',{p_dados:d,p_sessao:SID}); if(!error){ if(data===false) expulsar(); else {ultimoEnvio=txt; meuLast=d.S.last||0;}}}catch(_){} enviando=false;
  }
  // sem perguntar nada: jogo novo nunca apaga progresso; ao entrar na conta vale a fazenda mais avançada; depois vale o save mais recente
  let meuLast=0;
@@ -2371,12 +2391,6 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
   else usarNuvem=(nuvem.dados.S.last||0)>(window.farmSave.lastIni||0)+1000;
   if(usarNuvem){window.farmSave.trocar(nuvem.dados); return;}
   await enviar(true);
- }
- // ao voltar para a aba: se outro aparelho salvou algo mais novo nesse meio tempo, carrega
- async function conferirOutro(){
-  if(!user||enviando) return; let nuvem; try{nuvem=await baixar();}catch(_){return;}
-  const lN=nuvem&&nuvem.dados&&nuvem.dados.S&&nuvem.dados.S.last||0;
-  if(meuLast&&lN>meuLast+1000) window.farmSave.trocar(nuvem.dados);
  }
  function abrir(){
   const c=document.createElement('div'); c.className='modal contaM';
