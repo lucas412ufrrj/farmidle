@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:35">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:36">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -1034,8 +1034,7 @@ function stats(){
  const t=T();
  const h=[
   `<span class="pill" style="color:var(--sun)">${O(S.ouro)}</span>`,
-  `<button type="button" class="pill nomeF" id="nomeF" title="${S.nomeFaz?'Renomear a fazenda':'Dar nome à fazenda'}" aria-label="${S.nomeFaz?'Renomear a fazenda':'Dar nome à fazenda'}">${ICO_CASA}<span>${S.nomeFaz?esc(S.nomeFaz):'Dar nome à fazenda'}</span>${ICO_LAPIS}</button>`,
-  `<span class="pill" title="Terra que sua fazenda ocupa agora. Ela muda quando você sobe ou desce de terra."><span style="font-size:10px;letter-spacing:1.5px;color:var(--mut);font-weight:700">TERRA</span>${esc(t.nome)}</span>`].join('');
+  `<button type="button" class="pill nomeF" id="nomeF" title="${S.nomeFaz?'Renomear a fazenda':'Dar nome à fazenda'}" aria-label="${S.nomeFaz?'Renomear a fazenda':'Dar nome à fazenda'}">${ICO_CASA}<span>${S.nomeFaz?esc(S.nomeFaz):'Dar nome à fazenda'}</span>${ICO_LAPIS}</button>`].join('');
  if(h!==statsHtml){statsHtml=h; document.getElementById('stats').innerHTML=h;}
 }
 const MESN=['Outubro','Novembro','Dezembro','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro'];
