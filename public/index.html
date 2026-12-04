@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:40">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:58">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -653,17 +653,17 @@ const DIA_TOQUE=150, DIA_PARTO=320, ANO=365, SECA=182, PRECO=30;
 const ITEM={rem:'Remédio',verm:'Vermífugo',mat:'Material de cerca'};
 const EV_ID=n=>EVS.findIndex(e=>e[0]===n);
 const SK={
- eventos:[['cal','Calendário de manejo',3,0,300,'+1 vaga por estação no calendário'],['prev','Prevenção sanitária',5,0,250,'-8% de chance de carrapato, verminose e tristeza'],['farm','Farmácia',5,0,250,'remédios do estoque cortam +8% do dano'],['contr','Contrato de venda',3,1,600,'protege 1/3 do lote da arroba em baixa por nível'],
-  ['seguro','Seguro rural',3,0,500,'devolve 30% do valor de cada boi morto e corta 15% do dano de queimada'],['quar','Quarentena',2,0,450,'animal doente fica separado do lote: -15% de dano sanitário'],['amort','Rebaixamento amortecido',1,2,2500,'uma vez em cada fazenda, ficar abaixo do mínimo não rebaixa']],
- pasto:[['rot','Pastejo rotacionado',5,0,300,'+3% de ganho de peso'],['adub','Correção e adubação',5,0,400,'+2 vagas no pasto de engorda'],['sup','Suplementação',3,0,250,'+20% de chance de o peão trazer um item a mais'],['conv','Conversão alimentar',5,1,500,'+2% de ganho com o mesmo pasto'],
-  ['faro','Faro de campo',3,0,450,'+1 carta de capim por viagem e mais chance de Incomum e Raro']],
- mao:[['peao','Experiência do peão',5,0,250,'viagens 10% mais curtas e +0,5% de ganho (menos estresse)'],['galpao','Galpão da porteira',5,0,300,'a porteira guarda +1 viagem do peão antes de ele parar'],['mrac','Manejo racional',3,0,350,'+1% de ganho de peso, com menos estresse no manejo'],
-  ['carroca','Carroça maior',3,0,350,'+1 item de manejo por viagem'],['negoc','Negociação com fornecedor',3,0,400,'+15% de soja e ureia por viagem'],['frete','Frete compartilhado',3,0,350,'frete 20% mais barato'],['silo','Silo e armazém',2,1,600,'o peão traz 15% mais ingredientes por viagem'],['alarme','Alarme de estoque',1,0,500,'avisa 15 dias antes de acabar um ingrediente e o cocho segue com o que sobrou'],['coleta','Coleta automática',1,3,6000,'quando a porteira enche, ela descarrega sozinha e o peão volta a sair'],
-  ['zoo','Zootecnista',1,0,1200,'contrata o zootecnista: +2% de ganho, faixa de formulação de ±35 (era ±45) e libera as habilidades dele'],['expf','Experiência em formulação',6,0,350,'a faixa do zootecnista estreita: ±28, ±22, ±16, ±11, ±7 e ±4'],['form','Formulação de suplemento',3,0,400,'a seca pesa 4% menos no ganho de peso'],['dieta','Dieta balanceada',3,0,450,'+2% de ganho de peso'],['adapt','Protocolo de adaptação',2,0,450,'o zootecnista avalia a receita mais rápido (20 dias, depois 12, em vez de 30) e o efeito do suplemento entra mais rápido'],
-  ['vet','Médico veterinário',1,0,1500,'contrata o veterinário: tristeza não consome vida útil, -30% de dano sanitário e libera as habilidades dele'],['vac','Vacinação',3,0,350,'-6% de chance de eventos sanitários'],['andro','Exame andrológico',3,0,400,'+1,5% de prenhez'],['ins','Inseminador',1,0,800,'necessário para o IATF']],
+ eventos:[['cal','Calendário de manejo',3,0,250,'+1 vaga por estação no calendário'],['prev','Prevenção sanitária',5,0,400,'-8% de chance de carrapato, verminose e tristeza'],['farm','Farmácia',5,0,550,'remédios do estoque cortam +8% do dano'],['contr','Contrato de venda',3,1,800,'protege 1/3 do lote da arroba em baixa por nível'],
+  ['seguro','Seguro rural',3,0,550,'devolve 30% do valor de cada boi morto e corta 15% do dano de queimada'],['quar','Quarentena',2,0,800,'animal doente fica separado do lote: -15% de dano sanitário'],['amort','Rebaixamento amortecido',1,2,2450,'uma vez em cada fazenda, ficar abaixo do mínimo não rebaixa']],
+ pasto:[['rot','Pastejo rotacionado',5,0,250,'+3% de ganho de peso'],['adub','Correção e adubação',5,0,400,'+2 vagas no pasto de engorda'],['sup','Suplementação',3,0,550,'+20% de chance de o peão trazer um item a mais'],['conv','Conversão alimentar',5,1,800,'+2% de ganho com o mesmo pasto'],
+  ['faro','Faro de campo',3,0,550,'+1 carta de capim por viagem e mais chance de Incomum e Raro']],
+ mao:[['peao','Experiência do peão',5,0,250,'viagens 10% mais curtas e +0,5% de ganho (menos estresse)'],['galpao','Galpão da porteira',5,0,550,'a porteira guarda +1 viagem do peão antes de ele parar'],['mrac','Manejo racional',3,0,400,'+1% de ganho de peso, com menos estresse no manejo'],
+  ['carroca','Carroça maior',3,0,800,'+1 item de manejo por viagem'],['negoc','Negociação com fornecedor',3,0,1150,'+15% de soja e ureia por viagem'],['frete','Frete compartilhado',3,0,1650,'frete 20% mais barato'],['silo','Silo e armazém',2,1,2350,'o peão traz 15% mais ingredientes por viagem'],['alarme','Alarme de estoque',1,0,3400,'avisa 15 dias antes de acabar um ingrediente e o cocho segue com o que sobrou'],['coleta','Coleta automática',1,3,6400,'quando a porteira enche, ela descarrega sozinha e o peão volta a sair'],
+  ['zoo','Zootecnista',1,0,500,'contrata o zootecnista: +2% de ganho, faixa de formulação de ±35 (era ±45) e libera as habilidades dele'],['expf','Experiência em formulação',6,0,600,'a faixa do zootecnista estreita: ±32, ±29, ±26, ±23, ±20 e ±17'],['form','Formulação de suplemento',3,0,700,'a seca pesa 4% menos no ganho de peso'],['dieta','Dieta balanceada',3,0,850,'+2% de ganho de peso'],['adapt','Protocolo de adaptação',2,0,1150,'o zootecnista avalia a receita mais rápido (20 dias, depois 12, em vez de 30) e o efeito do suplemento entra mais rápido'],
+  ['vet','Médico veterinário',1,0,600,'contrata o veterinário: tristeza não consome vida útil, -30% de dano sanitário e libera as habilidades dele'],['vac','Vacinação',3,0,700,'-6% de chance de eventos sanitários'],['andro','Exame andrológico',3,0,850,'+1,5% de prenhez'],['ins','Inseminador',1,0,1250,'necessário para o IATF']],
 
- gen:[['sel','Seleção de matrizes',5,0,300,'+2% de prenhez'],['aptm','Aptos a matriz',3,0,400,'+1,5% de nascimentos aptos a matriz'],['aptt','Aptos a touro',3,0,400,'+1% de nascimentos aptos a touro'],['iatf','IATF',4,0,500,'+5% de matrizes cobertas por touro (exige Inseminador)'],['aval','Avaliação genética',3,1,600,'fusão sai mais alta dentro da faixa do tier'],
-  ['androav','Andrológico avançado',3,1,550,'touro de índice 60 ou mais gera bezerros com +1,5 de índice (aptos e bois de engorda)'],['semen','Banco de sêmen',2,1,3000,'guarda o sêmen do melhor touro aposentado para usar no IATF'],['fassist','Fusão assistida',10,2,2000,'+1% de chance por nível de a fusão pular uma raridade']]
+ gen:[['sel','Seleção de matrizes',5,0,250,'+2% de prenhez'],['aptm','Aptos a matriz',3,0,400,'+1,5% de nascimentos aptos a matriz'],['aptt','Aptos a touro',3,0,550,'+1% de nascimentos aptos a touro'],['iatf','IATF',4,0,800,'+5% de matrizes cobertas por touro (exige Inseminador)'],['aval','Avaliação genética',3,1,1150,'fusão sai mais alta dentro da faixa do tier'],
+  ['androav','Andrológico avançado',3,1,550,'touro de índice 60 ou mais gera bezerros com +1,5 de índice (aptos e bois de engorda)'],['semen','Banco de sêmen',2,1,2450,'guarda o sêmen do melhor touro aposentado para usar no IATF'],['fassist','Fusão assistida',10,2,2850,'+1% de chance por nível de a fusão pular uma raridade']]
 };
 const LINHAS={
  eventos:[{keys:['cal','prev','farm','contr'],off:0},{keys:['seguro','quar','amort'],from:'prev',off:130}],
@@ -733,7 +733,12 @@ function agendar(){
 const INGS=[['sal','Sal','#E6E6E6'],['milho','Milho','#F2C230'],['soja','Soja','#C9A46A'],['ureia','Ureia','#9CC7E8']];
 const CONSUMO=0.5;
 const estacao=()=>S.dia<SECA?'a':'s';
-function largura(){const x=lv('expf'); return x?[28,22,16,11,7,4][x-1]:lv('zoo')?35:45;}
+function largura(){const x=lv('expf'); return x?[32,29,26,23,20,17][x-1]:lv('zoo')?35:45;}
+const SEMANA_MS=7*86400000;
+function trocaReceita(){ if(!S.idealProx){S.idealProx=Date.now()+SEMANA_MS; return;} if(Date.now()<S.idealProx) return;
+ sortearIdeal(); while(S.idealProx<=Date.now()) S.idealProx+=SEMANA_MS; S.supDias={a:0,s:0}; S.notas={};
+ addLog('O pasto mudou: a receita ideal do suplemento é outra a partir de hoje. Vale testar de novo.','y'); try{toast('A receita ideal do suplemento mudou');}catch(_){} }
+function quandoReceita(){const f=Math.max(0,(S.idealProx||0)-Date.now()), d=Math.floor(f/86400000), h=Math.floor(f%86400000/3600000), m=Math.floor(f%3600000/60000); return d?`${d} d ${h} h`:h?`${h} h ${m} min`:`${Math.max(1,m)} min`;}
 function sortearIdeal(){
  const base={a:{sal:35,milho:50,soja:15,ureia:0},s:{sal:25,milho:45,soja:20,ureia:10}}, varr={sal:5,milho:8,soja:6,ureia:4};
  S.ideal={}; S.faixaPos={};
@@ -953,7 +958,7 @@ function fimCiclo(){
  resolverAptos();
  const cap=capEng(); S.engorda=S.proxBois.slice(0,cap); const sobra=S.proxBois.length-S.engorda.length;
  if(sobra>0){S.ouro+=sobra*120;addLog(`${sobra} animais não couberam na engorda e foram vendidos magros por ¤${fmt(sobra*120)}.`,'y');}
- fimEstacao('s'); sortearIdeal();
+ fimEstacao('s');
  S.engorda.forEach(b=>b.peso=200); S.proxBois=[]; S.ano++; S.dia=0; S.primeira=false; S.pend=[]; S.prepOk={};
  alocar(); agendar(); inicioEstacao('a');
 }
@@ -995,7 +1000,7 @@ function passoDia(){
  for(const p of S.pend.slice()) if(S.dia>=p.ate){S.pend.splice(S.pend.indexOf(p),1);resolver(p.i,null);}
  if(!S.esperando){S.peaoFalta--; if(S.peaoFalta<=0) peao();}
  if(S.dia===DIA_TOQUE) toque();
- if(S.dia===SECA){fimEstacao('a'); ajustarIdealLote('s'); inicioEstacao('s');}
+ if(S.dia===SECA){fimEstacao('a'); inicioEstacao('s');}
  if(S.dia===DIA_PARTO) parto();
  S.dia++;
  if(S.dia>=ANO) fimCiclo();
@@ -1963,7 +1968,7 @@ function desenharEng(){
 }
 function pararEng(){if(eng&&eng.raf) cancelAnimationFrame(eng.raf); eng=null;}
 function engInfo(){const pm=S.engorda.length?S.engorda.reduce((s,b)=>s+b.peso,0)/S.engorda.length:0, arr=S.engorda.reduce((s,b)=>s+b.peso*rcBoi(b)/15,0);
- return `<dl class="kv"><dt>Bois no pasto</dt><dd>${S.engorda.length} / ${capEng()}</dd><dt>Peso médio</dt><dd>${pm.toFixed(0)} kg</dd><dt>GMD do lote (30 dias)</dt><dd>${S.gmdHist&&S.gmdHist.length?(S.gmdHist.reduce((x,y)=>x+y,0)/S.gmdHist.length).toFixed(2).replace('.',','):'–'} kg/dia</dd><dt>Arrobas hoje</dt><dd>${arr.toFixed(0)} @</dd><dt>Projeção na venda</dt><dd>${projecao().toFixed(0)} @</dd><dt>Preço da arroba</dt><dd><span class="moev">${MOEDA}${(PRECO*S.precoMult).toFixed(1).replace('.',',')}</span></dd><dt>Venda</dt><dd>fim do ciclo (${ANO-S.dia} dias)</dd><dt>Nascidos esperando vaga</dt><dd>${S.proxBois.length}</dd><dt>Suplemento</dt><dd>${S.form[estacao()].on?(S.supHoje?`ativo · ${diasForm(estacao(),1).total} dias`:'<span style="color:var(--bad)">parado: falta ingrediente</span>'):'desligado'}</dd><dt>Última nota</dt><dd>${S.notas.a||S.notas.s?`águas ${S.notas.a||'–'} · seca ${S.notas.s||'–'}`:'–'}</dd></dl>${(S.zooMsg||{})[estacao()]?`<div class="zmsg ${S.zooMsg[estacao()].ok?'ok':'at'}" style="margin-top:8px"><b>${S.zooMsg[estacao()].quem}, em ${S.zooMsg[estacao()].mes}:</b> “${S.zooMsg[estacao()].txt}.”</div>`:''}
+ return `<dl class="kv"><dt>Bois no pasto</dt><dd>${S.engorda.length} / ${capEng()}</dd><dt>Peso médio</dt><dd>${pm.toFixed(0)} kg</dd><dt>GMD do lote (30 dias)</dt><dd>${S.gmdHist&&S.gmdHist.length?(S.gmdHist.reduce((x,y)=>x+y,0)/S.gmdHist.length).toFixed(2).replace('.',','):'–'} kg/dia</dd><dt>Arrobas hoje</dt><dd>${arr.toFixed(0)} @</dd><dt>Projeção na venda</dt><dd>${projecao().toFixed(0)} @</dd><dt>Preço da arroba</dt><dd><span class="moev">${MOEDA}${(PRECO*S.precoMult).toFixed(1).replace('.',',')}</span></dd><dt>Venda</dt><dd>fim do ciclo (${ANO-S.dia} dias)</dd><dt>Nascidos esperando vaga</dt><dd>${S.proxBois.length}</dd><dt>Suplemento</dt><dd>${S.form[estacao()].on?(S.supHoje?`ativo · ${diasForm(estacao(),1).total} dias`:'<span style="color:var(--bad)">parado: falta ingrediente</span>'):'desligado'}</dd><dt>Receita ideal muda em</dt><dd>${quandoReceita()}</dd><dt>Última nota</dt><dd>${S.notas.a||S.notas.s?`águas ${S.notas.a||'–'} · seca ${S.notas.s||'–'}`:'–'}</dd></dl>${(S.zooMsg||{})[estacao()]?`<div class="zmsg ${S.zooMsg[estacao()].ok?'ok':'at'}" style="margin-top:8px"><b>${S.zooMsg[estacao()].quem}, em ${S.zooMsg[estacao()].mes}:</b> “${S.zooMsg[estacao()].txt}.”</div>`:''}
  `;}
 function engCapim(){const c=capPlant(), seca=S.dia>=SECA;
  if(!c) return `<div class="ecap vazio2"><span class="ecapt">CAPIM PLANTADO</span><b>Nenhum capim no pasto</b><span class="mut">O peão traz cartas de capim nas viagens.</span>${S.capC&&S.capC.length?'<button class="pri" data-ecap="1">ESCOLHER CAPIM</button>':''}</div>`;
@@ -2022,7 +2027,7 @@ function abrirAjustes(k){
   <div class="tips">COMO ESTÁ INDO</div>
   <div class="zmsg" id="ajZoo"></div>
   <div style="font-size:13px">Última nota ${k==='a'?'das águas':'da seca'}: <b>${S.notas[k]||'ainda sem nota'}</b></div>
-  <div class="mut" style="font-size:12px;margin-top:6px">A faixa de ${quem} tem ±${w} pontos e sempre contém a fórmula certa, que muda a cada ciclo. A nota sai no fim da estação, e a cada ${AVAL()} dias de suplemento chega um comentário no diário.${lv('zoo')?'':' Contrate o zootecnista para faixas menores e comentários mais claros.'}</div>
+  <div class="mut" style="font-size:12px;margin-top:6px">A faixa de ${quem} tem ±${w} pontos e sempre contém a fórmula certa. A fórmula certa muda uma vez por semana: <b>próxima mudança em ${quandoReceita()}</b>. A nota sai no fim da estação, e a cada ${AVAL()} dias de suplemento chega um comentário no diário.${lv('zoo')?'':' Contrate o zootecnista para faixas menores e comentários mais claros.'}</div>
   <div id="ajConf"></div>
   <div class="row"><button id="ajNorm">Ajustar para 100%</button><button class="pri" id="ajSalvar">Salvar receita</button></div>
  </div></div></div></div>`;
@@ -2300,13 +2305,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape') fecharCtx();});
 window.addEventListener('scroll',fecharCtx,true);
 
 // ---------- tempo ----------
-const CICLO_MS=86400000; // 1 ciclo = 24 h reais
+const CICLO_MS=3600000; // 1 ciclo = 1 h real
 let saveBloq=false;
 function salvar(){if(saveBloq) return; S.last=Date.now(); try{localStorage.setItem('farmidle-proto',JSON.stringify({S,uid}));}catch(_){}}
 window.farmSave={bloquear(){saveBloq=true;}, dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {terra:s.terra||0,fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
 let acc=0, prev=performance.now();
 function tick(){
  const now=performance.now(), dt=now-prev; prev=now;
+ trocaReceita();
  const cyc=CICLO_MS; {acc+=dt*ANO/cyc; let n=0; while(acc>=1&&n<400){passoDia();acc-=1;n++;}}
  render(false);
  if(document.querySelector('.ajM')&&now-(window._ajT||0)>700){window._ajT=now; try{ajAtualizar();}catch(_){}}
@@ -2322,7 +2328,7 @@ function carregar(){
  if(!S.terras10){S.terras10=true; S.terra=Math.min(TERRAS.length-1,(S.terra||0)*2);} if(!S.metaProd){S.metaProd=true; S.hist=[];}
  if(S.evV!==2){S.evV=2; delete S.est.prot; if(S.port) delete S.port.prot; S.cal.s=S.cal.s.filter(x=>x!=='protein'); S.pend=[]; const d=S.dia; agendar(); S.evs=S.evs.filter(ev=>ev.dia>=d); S.dia=d;} if(!S.port){S.port={rem:0,verm:0,prot:0,mat:0,cap:0};S.peaoFalta=12;S.peaoTot=12;S.esperando=false;S.viagens=[];}} else novo();}catch(_){novo();}
  const cyc=CICLO_MS; if(S.last){
-  const dias=Math.min(ANO*3,Math.floor((Date.now()-S.last)*ANO/cyc));
+  const dias=Math.min(ANO*12,Math.floor((Date.now()-S.last)*ANO/cyc));
   if(dias>2){const anoAntes=S.ano, ouroAntes=S.ouro, n0=S.logN||0; for(let k=0;k<dias;k++) passoDia(); const novos=S.log.slice(0,Math.min(40,(S.logN||0)-n0));
    document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Enquanto você estava fora</h2><p>Passaram ${dias} dias de jogo${S.ano>anoAntes?` e ${S.ano-anoAntes>1?S.ano-anoAntes+' ciclos fecharam':'um ciclo fechou'}`:''}. Suas moedas foram de ${O(ouroAntes)} para ${O(S.ouro)}.</p><p class="mut">Decisões que ficaram para trás foram resolvidas pelo peão com o estoque.</p><h3 style="font-size:16px;margin:10px 0 6px">Diário da fazenda</h3><div class="log" style="max-height:46vh">${novos.map(l=>`<div class="${l.c}">${LOGH(l.t)}</div>`).join('')||'<div class="mut">Nada de novo.</div>'}</div><div class="row"><button class="pri" id="ok">Ver a fazenda</button></div></div></div>`;}
  }
