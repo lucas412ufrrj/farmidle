@@ -2273,7 +2273,7 @@ const spd=document.getElementById('speed');
 try{const v=localStorage.getItem('farmidle-proto-vel'); if(v) spd.value=v;}catch(_){}
 let saveBloq=false;
 function salvar(){if(saveBloq) return; S.last=Date.now(); try{localStorage.setItem('farmidle-proto',JSON.stringify({S,uid}));}catch(_){}}
-window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d));}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
+window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
 let acc=0, prev=performance.now();
 function tick(){
  const now=performance.now(), dt=now-prev; prev=now;
@@ -2365,10 +2365,13 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
  }
  async function sincronizar(){
   let nuvem; try{nuvem=await baixar();}catch(_){aviso('Não deu para ler o save da nuvem agora. O jogo segue salvando neste navegador e tenta de novo depois.');return;}
+  let trocou=false; try{trocou=sessionStorage.getItem('fiTrocou')==='1'; sessionStorage.removeItem('fiTrocou');}catch(_){}
+  if(trocou){await enviar(true); return;}
   const local=window.farmSave.dados(), rl=window.farmSave.resumo(local);
   if(!nuvem||!nuvem.dados||!nuvem.dados.S){await enviar(true); return;}
   const rn=window.farmSave.resumo(nuvem.dados);
-  const localNovo=rl.ciclo<=1&&rl.rebanho<=16;
+  const novo=r=>r.ciclo<=1&&r.rebanho<=16, localNovo=novo(rl)&&!novo(rn);
+  if(novo(rl)&&novo(rn)){await enviar(true); return;}
   if(JSON.stringify(nuvem.dados.S.last)===JSON.stringify(local.S.last)){ultimoEnvio=JSON.stringify(nuvem.dados);return;}
   if(localNovo){window.farmSave.trocar(nuvem.dados);return;}
   const card=x=>`<b>${e2(x.fazenda)}</b>Ciclo ${x.ciclo} · ${x.rebanho} animais<br>${x.moedas.toLocaleString('pt-BR')} moedas<br><span class="mut">salvo em ${x.last?new Date(x.last).toLocaleString('pt-BR'):'–'}</span>`;
