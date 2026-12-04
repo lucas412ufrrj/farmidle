@@ -77,13 +77,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <button data-soon="Menu">Menu</button>
 </nav>
 <div class="stats">
-<label for="speed" class="mut">Velocidade</label>
-<select id="speed">
-<option value="0">Pausado</option>
-<option value="86400000">Real: 1 ciclo = 24 h</option>
-<option value="600000" selected>Teste: 1 ciclo = 10 min</option>
-<option value="60000">Turbo: 1 ciclo = 1 min</option>
-</select>
 <button type="button" id="conta" hidden>Entrar</button>
 <button type="button" id="reset">Recomeçar</button>
 </div>
@@ -1613,7 +1606,7 @@ function render(force){
  stats(); track();
  const v=document.getElementById('view');
  if(repDrag||treeDrag||capDrag) return;
- const foco=document.activeElement&&document.activeElement.matches('select:not(#speed),input');
+ const foco=document.activeElement&&document.activeElement.matches('select,input');
  if(force||(Date.now()-lastRender>1000&&!foco&&!document.getElementById('modal').innerHTML)){
   const sc=window.scrollY;
   document.getElementById('ciclo').hidden=view==='hab'||view==='torn';
@@ -1856,7 +1849,6 @@ document.addEventListener('change',e=>{
  if(t.id==='fTier') plF.tier=t.value;
  if(t.id==='fSit') plF.sit=t.value;
  if(t.dataset.prep){const [k,id]=t.dataset.prep.split(':'); if(t.checked) S.cal[k].push(id); else S.cal[k]=S.cal[k].filter(x=>x!==id);}
- if(t.id==='speed'){try{localStorage.setItem('farmidle-proto-vel',t.value);}catch(_){}}
  salvar(); render(true);
 });
 document.getElementById('reset').addEventListener('click',()=>{document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Recomeçar do zero?</h2><p class="mut">A fazenda, as moedas e as cartas são apagadas.</p><div class="row"><button class="pri" id="rsim">Recomeçar</button><button id="rnao">Cancelar</button></div></div></div>`;});
@@ -2269,15 +2261,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape') fecharCtx();});
 window.addEventListener('scroll',fecharCtx,true);
 
 // ---------- tempo ----------
-const spd=document.getElementById('speed');
-try{const v=localStorage.getItem('farmidle-proto-vel'); if(v) spd.value=v;}catch(_){}
+const CICLO_MS=86400000; // 1 ciclo = 24 h reais
 let saveBloq=false;
 function salvar(){if(saveBloq) return; S.last=Date.now(); try{localStorage.setItem('farmidle-proto',JSON.stringify({S,uid}));}catch(_){}}
 window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {terra:s.terra||0,fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
 let acc=0, prev=performance.now();
 function tick(){
  const now=performance.now(), dt=now-prev; prev=now;
- const cyc=+spd.value; if(cyc>0){acc+=dt*ANO/cyc; let n=0; while(acc>=1&&n<400){passoDia();acc-=1;n++;}}
+ const cyc=CICLO_MS; {acc+=dt*ANO/cyc; let n=0; while(acc>=1&&n<400){passoDia();acc-=1;n++;}}
  render(false);
  if(document.querySelector('.ajM')&&now-(window._ajT||0)>700){window._ajT=now; try{ajAtualizar();}catch(_){}}
 }
@@ -2291,7 +2282,7 @@ function carregar(){
  while(S.capim.length<7) S.capim.push(0); if(S.auto.capim==null) S.auto.capim=false; if(!S.capC) migrarCap();
  if(!S.terras10){S.terras10=true; S.terra=Math.min(TERRAS.length-1,(S.terra||0)*2);} if(!S.metaProd){S.metaProd=true; S.hist=[];}
  if(S.evV!==2){S.evV=2; delete S.est.prot; if(S.port) delete S.port.prot; S.cal.s=S.cal.s.filter(x=>x!=='protein'); S.pend=[]; const d=S.dia; agendar(); S.evs=S.evs.filter(ev=>ev.dia>=d); S.dia=d;} if(!S.port){S.port={rem:0,verm:0,prot:0,mat:0,cap:0};S.peaoFalta=12;S.peaoTot=12;S.esperando=false;S.viagens=[];}} else novo();}catch(_){novo();}
- const cyc=+spd.value; if(cyc>0&&S.last){
+ const cyc=CICLO_MS; if(S.last){
   const dias=Math.min(ANO*3,Math.floor((Date.now()-S.last)*ANO/cyc));
   if(dias>2){const anoAntes=S.ano, ouroAntes=S.ouro, n0=S.logN||0; for(let k=0;k<dias;k++) passoDia(); const novos=S.log.slice(0,Math.min(40,(S.logN||0)-n0));
    document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Enquanto você estava fora</h2><p>Passaram ${dias} dias de jogo${S.ano>anoAntes?` e ${S.ano-anoAntes>1?S.ano-anoAntes+' ciclos fecharam':'um ciclo fechou'}`:''}. Suas moedas foram de ${O(ouroAntes)} para ${O(S.ouro)}.</p><p class="mut">Decisões que ficaram para trás foram resolvidas pelo peão com o estoque.</p><h3 style="font-size:16px;margin:10px 0 6px">Diário da fazenda</h3><div class="log" style="max-height:46vh">${novos.map(l=>`<div class="${l.c}">${LOGH(l.t)}</div>`).join('')||'<div class="mut">Nada de novo.</div>'}</div><div class="row"><button class="pri" id="ok">Ver a fazenda</button></div></div></div>`;}
