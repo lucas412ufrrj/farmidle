@@ -1,0 +1,9 @@
+{
+  // Farm Idle: site estático servido pelo Worker
+  "name": "mute-bird-02f9",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
