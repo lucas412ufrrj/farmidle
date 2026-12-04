@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:36">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:40">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -78,7 +78,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </nav>
 <div class="stats">
 <button type="button" id="conta" hidden>Entrar</button>
-<button type="button" id="reset">Recomeçar</button>
 </div>
 </header>
 
@@ -1892,7 +1891,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#nomeSug')){const i=document.getElementById('nomeIn'); let v; do{v=pick(SUGN);}while(v===i.value&&SUGN.length>1); i.value=v; i.focus();}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nomeIn'){e.preventDefault();gravarNome();}});
-document.getElementById('reset').addEventListener('click',()=>{document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Recomeçar do zero?</h2><p class="mut">A fazenda, as moedas e as cartas são apagadas.</p><div class="row"><button class="pri" id="rsim">Recomeçar</button><button id="rnao">Cancelar</button></div></div></div>`;});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='rsim'){novo();salvar();sel.clear();} if(e.target.id==='rsim'||e.target.id==='rnao'||e.target.id==='ok') document.getElementById('modal').innerHTML=''; render(true);});
 
 // ---------- pasto de engorda animado ----------
