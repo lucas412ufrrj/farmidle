@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 19:51">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:29">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -576,6 +576,8 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .contaM .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.contaM .cmp div{background:#1F150E;border:1px solid #3E2A1C;border-radius:6px;padding:10px;font-size:13px}.contaM .cmp b{display:block;font-size:14px;margin-bottom:4px}
 #conta.on{border-color:var(--grass)}
 #fiBloq{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.88);backdrop-filter:blur(3px);padding:20px}#fiBloq .card{max-width:440px}
+.nomeF{cursor:pointer;color:var(--ink);font:inherit;font-weight:700}.nomeF:hover{border-color:var(--sun)}.nomeF span{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.nomeM .card{max-width:460px}.nomeRow{display:flex;gap:8px;margin:6px 0 4px}.nomeRow input{flex:1;padding:10px 12px;font:600 16px Rubik,sans-serif;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px}.nomeRow input:focus{outline:2px solid var(--sun);outline-offset:1px}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -1021,11 +1023,13 @@ function autoFundir(){
 }
 
 // ---------- render ----------
+const ICO_CASA='<svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="7" fill="#C0392B"/><rect x="2" y="6" width="12" height="1" fill="#5A2418"/><rect x="4" y="4" width="8" height="2" fill="#5A2418"/><rect x="6" y="2" width="4" height="2" fill="#5A2418"/><rect x="7" y="10" width="2" height="4" fill="#3A1A12"/></svg>';
 function stats(){
  const t=T();
  document.getElementById('stats').innerHTML=[
   `<span class="pill" style="color:var(--sun)">${O(S.ouro)}</span>`,
-  `<span class="pill">${esc(t.nome)}</span>`].join('');
+  `<button type="button" class="pill nomeF" id="nomeF" title="${S.nomeFaz?'Nome da sua fazenda. Clique para mudar.':'Dê um nome à sua fazenda'}">${ICO_CASA}<span>${S.nomeFaz?esc(S.nomeFaz):'Dar nome à fazenda'}</span></button>`,
+  `<span class="pill" title="Terra que sua fazenda ocupa agora. Ela muda quando você sobe ou desce de terra."><span style="font-size:10px;letter-spacing:1.5px;color:var(--mut);font-weight:700">TERRA</span>${esc(t.nome)}</span>`].join('');
 }
 const MESN=['Outubro','Novembro','Dezembro','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro'];
 const PHI={
@@ -1660,7 +1664,7 @@ function julgar(ev){
  const res={cats:[],gc:null};
  ev.cats.forEach((c,ci)=>{
   const ins=ev.insc[ci], f=[];
-  if(ins){const a=S.anim.find(x=>x.id===ins.aid); if(a) f.push({a:{id:a.id,nome:a.nome,idx:a.idx,sexo:a.sexo,tier:a.tier,g:caract(a).slice()},meu:true,dono:'Você',ecc:ins.ecc});}
+  if(ins){const a=S.anim.find(x=>x.id===ins.aid); if(a) f.push({a:{id:a.id,nome:a.nome,idx:a.idx,sexo:a.sexo,tier:a.tier,g:caract(a).slice()},meu:true,dono:S.nomeFaz||'Sua fazenda',ecc:ins.ecc});}
   while(f.length<c.n){const a=npc(ev,c); f.push({a:{id:a.id,nome:a.nome,idx:a.idx,sexo:a.sexo,tier:a.tier,g:a.g},dono:a.dono,ecc:a.ecc});}
   for(const e of f){Object.assign(e,notaBase(e.a,ev,c,e.ecc)); e.j1=pista(); e.t1=e.base+e.j1.reduce((x,y)=>x+y,0)/3;}
   const cl1=f.slice().sort((a,b)=>b.t1-a.t1), fin=cl1.slice(0,6);
@@ -1852,6 +1856,32 @@ document.addEventListener('change',e=>{
  if(t.dataset.prep){const [k,id]=t.dataset.prep.split(':'); if(t.checked) S.cal[k].push(id); else S.cal[k]=S.cal[k].filter(x=>x!==id);}
  salvar(); render(true);
 });
+
+const SUGN=['Recanto Verde','Estância Boa Sorte','Fazenda Pedra Branca','Sítio Três Irmãos','Fazenda Vale do Sol','Rancho Alegre','Fazenda Santa Fé','Estância Rio Claro','Fazenda Boa Vista','Sítio Canto do Sabiá','Fazenda Serra Azul','Rancho Ipê Amarelo'];
+function limparNome(v){return String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,28);}
+function abrirNome(){
+ S.nomePerg=true; salvar();
+ const atual=S.nomeFaz||'';
+ document.getElementById('modal').innerHTML=`<div class="modal nomeM"><div class="card"><h2>${atual?'Mudar o nome da fazenda':'Como vai se chamar a sua fazenda?'}</h2>
+  <p class="mut">O nome é seu: acompanha você em todas as terras que ocupar, no torneio e no ranking. A terra muda quando você sobe ou desce; o nome fica.</p>
+  <label for="nomeIn" class="mut">Nome da fazenda</label>
+  <div class="nomeRow"><input type="text" id="nomeIn" maxlength="28" autocomplete="off" value="${esc(atual)}" placeholder="${esc(pick(SUGN))}"><button type="button" id="nomeSug" title="Sugerir um nome">Sugerir</button></div>
+  <p class="mut" id="nomeMsg" style="font-size:12px;min-height:16px" aria-live="polite"></p>
+  <div class="row"><button class="pri" id="nomeOk">${atual?'Salvar nome':'Batizar a fazenda'}</button>${atual?'':'<button id="nomeDepois">Agora não</button>'}</div></div></div>`;
+ const i=document.getElementById('nomeIn'); i.focus(); i.select();
+}
+function gravarNome(){
+ const i=document.getElementById('nomeIn'), v=limparNome(i.value||i.placeholder), m=document.getElementById('nomeMsg');
+ if(v.length<3){m.textContent='Use pelo menos 3 letras.';i.focus();return;}
+ const ant=S.nomeFaz; S.nomeFaz=v; salvar(); addLog(ant?`A fazenda mudou de nome: agora é ${v}.`:`Sua fazenda foi batizada de ${v}.`,'g'); fecharModal();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#nomeF')){abrirNome();return;}
+ if(e.target.closest('#nomeOk')){gravarNome();return;}
+ if(e.target.closest('#nomeDepois')){fecharModal();return;}
+ if(e.target.closest('#nomeSug')){const i=document.getElementById('nomeIn'); let v; do{v=pick(SUGN);}while(v===i.value&&SUGN.length>1); i.value=v; i.focus();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nomeIn'){e.preventDefault();gravarNome();}});
 document.getElementById('reset').addEventListener('click',()=>{document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Recomeçar do zero?</h2><p class="mut">A fazenda, as moedas e as cartas são apagadas.</p><div class="row"><button class="pri" id="rsim">Recomeçar</button><button id="rnao">Cancelar</button></div></div></div>`;});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='rsim'){novo();salvar();sel.clear();} if(e.target.id==='rsim'||e.target.id==='rnao'||e.target.id==='ok') document.getElementById('modal').innerHTML=''; render(true);});
 
@@ -2292,6 +2322,7 @@ function carregar(){
 let lastIni=0; try{const r=JSON.parse(localStorage.getItem('farmidle-proto')||'null'); lastIni=(r&&r.S&&r.S.last)||0;}catch(_){}
 window.farmSave.lastIni=lastIni;
 carregar(); garantir(); render(true);
+{const perguntar=()=>{ if(S.nomeFaz||S.nomePerg) return; if(document.getElementById('modal').innerHTML.trim()||document.getElementById('fiBloq')){setTimeout(perguntar,3000);return;} abrirNome(); }; setTimeout(perguntar,900);}
 setInterval(tick,100); setInterval(salvar,5000);
 window.addEventListener('pagehide',salvar);
 }
