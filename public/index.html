@@ -2273,7 +2273,7 @@ const spd=document.getElementById('speed');
 try{const v=localStorage.getItem('farmidle-proto-vel'); if(v) spd.value=v;}catch(_){}
 let saveBloq=false;
 function salvar(){if(saveBloq) return; S.last=Date.now(); try{localStorage.setItem('farmidle-proto',JSON.stringify({S,uid}));}catch(_){}}
-window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
+window.farmSave={dados(){salvar(); return {S,uid};}, trocar(d){saveBloq=true; try{localStorage.setItem('farmidle-proto',JSON.stringify(d)); sessionStorage.setItem('fiTrocou','1');}catch(_){} location.reload();}, resumo(d){const s=d&&d.S; if(!s) return null; return {terra:s.terra||0,fazenda:(TERRAS[s.terra]||TERRAS[0]).nome, ciclo:s.ano, moedas:Math.round(s.ouro), rebanho:(s.anim||[]).length, last:s.last||0};}};
 let acc=0, prev=performance.now();
 function tick(){
  const now=performance.now(), dt=now-prev; prev=now;
@@ -2297,6 +2297,8 @@ function carregar(){
    document.getElementById('modal').innerHTML=`<div class="modal"><div class="card"><h2>Enquanto você estava fora</h2><p>Passaram ${dias} dias de jogo${S.ano>anoAntes?` e ${S.ano-anoAntes>1?S.ano-anoAntes+' ciclos fecharam':'um ciclo fechou'}`:''}. Suas moedas foram de ${O(ouroAntes)} para ${O(S.ouro)}.</p><p class="mut">Decisões que ficaram para trás foram resolvidas pelo peão com o estoque.</p><h3 style="font-size:16px;margin:10px 0 6px">Diário da fazenda</h3><div class="log" style="max-height:46vh">${novos.map(l=>`<div class="${l.c}">${LOGH(l.t)}</div>`).join('')||'<div class="mut">Nada de novo.</div>'}</div><div class="row"><button class="pri" id="ok">Ver a fazenda</button></div></div></div>`;}
  }
 }
+let lastIni=0; try{const r=JSON.parse(localStorage.getItem('farmidle-proto')||'null'); lastIni=(r&&r.S&&r.S.last)||0;}catch(_){}
+window.farmSave.lastIni=lastIni;
 carregar(); garantir(); render(true);
 setInterval(tick,100); setInterval(salvar,5000);
 window.addEventListener('pagehide',salvar);
@@ -2344,7 +2346,7 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
  if(!SB_URL||!SB_KEY) return;
  const btn=document.getElementById('conta'), modal=()=>document.getElementById('modal');
  const e2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let sb=null, user=null, ultimoEnvio='', enviando=false, pendente=false;
+ let sb=null, user=null, ultimoEnvio='', enviando=false;
  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
  sc.onload=iniciar; sc.onerror=()=>{btn.hidden=false; btn.disabled=true; btn.textContent='Sem conexão'; btn.title='Não deu para carregar o login. O jogo segue salvando neste navegador.';};
  document.head.appendChild(sc);
@@ -2354,36 +2356,40 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; rotulo();
   if(user) await sincronizar();
-  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); if(ev==='SIGNED_IN'&&!antes&&user) await sincronizar();});
+  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); if(ev==='SIGNED_IN'&&!antes&&user) await sincronizar(true);});
   setInterval(enviar,30000);
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar(true); else conferirOutro();});
+  window.addEventListener('pagehide',()=>enviar(true));
  }
  async function baixar(){const {data,error}=await sb.from('saves').select('dados,atualizado').eq('user_id',user.id).maybeSingle(); if(error) throw error; return data;}
  async function enviar(forcar){
-  if(!user||enviando||pendente) return; const d=window.farmSave.dados(), txt=JSON.stringify(d); if(!forcar&&txt===ultimoEnvio) return;
-  enviando=true; try{const {error}=await sb.from('saves').upsert({user_id:user.id,dados:d,atualizado:new Date().toISOString()}); if(!error) ultimoEnvio=txt;}catch(_){} enviando=false;
+  if(!user||enviando) return; const d=window.farmSave.dados(), txt=JSON.stringify(d); if(!forcar&&txt===ultimoEnvio) return;
+  enviando=true; try{const {error}=await sb.from('saves').upsert({user_id:user.id,dados:d,atualizado:new Date().toISOString()}); if(!error){ultimoEnvio=txt; meuLast=d.S.last||0;}}catch(_){} enviando=false;
  }
- async function sincronizar(){
-  let nuvem; try{nuvem=await baixar();}catch(_){aviso('Não deu para ler o save da nuvem agora. O jogo segue salvando neste navegador e tenta de novo depois.');return;}
+ // sem perguntar nada: jogo novo nunca apaga progresso; ao entrar na conta vale a fazenda mais avançada; depois vale o save mais recente
+ let meuLast=0;
+ async function sincronizar(login){
+  let nuvem; try{nuvem=await baixar();}catch(_){return;}
   let trocou=false; try{trocou=sessionStorage.getItem('fiTrocou')==='1'; sessionStorage.removeItem('fiTrocou');}catch(_){}
-  if(trocou){await enviar(true); return;}
-  const local=window.farmSave.dados(), rl=window.farmSave.resumo(local);
-  if(!nuvem||!nuvem.dados||!nuvem.dados.S){await enviar(true); return;}
-  const rn=window.farmSave.resumo(nuvem.dados);
-  const novo=r=>r.ciclo<=1&&r.rebanho<=16, localNovo=novo(rl)&&!novo(rn);
-  if(novo(rl)&&novo(rn)){await enviar(true); return;}
-  if(JSON.stringify(nuvem.dados.S.last)===JSON.stringify(local.S.last)){ultimoEnvio=JSON.stringify(nuvem.dados);return;}
-  if(localNovo){window.farmSave.trocar(nuvem.dados);return;}
-  const card=x=>`<b>${e2(x.fazenda)}</b>Ciclo ${x.ciclo} · ${x.rebanho} animais<br>${x.moedas.toLocaleString('pt-BR')} moedas<br><span class="mut">salvo em ${x.last?new Date(x.last).toLocaleString('pt-BR'):'–'}</span>`;
-  const c=document.createElement('div'); c.className='modal contaM';
-  c.innerHTML=`<div class="card"><h2>Qual fazenda continuar?</h2><p class="mut">Existe um progresso salvo na sua conta e outro diferente neste navegador. O que não for escolhido é substituído.</p>
-   <p class="mut" style="font-size:12px">Se fechar sem escolher, nada é enviado para a conta até você decidir.</p>
-   <div class="cmp"><div>${card(rn)}<button class="pri" data-cx="nuvem" style="margin-top:8px;width:100%">Usar o da conta</button></div><div>${card(rl)}<button data-cx="local" style="margin-top:8px;width:100%">Usar o deste navegador</button></div></div></div>`;
-  pendente=true; modal().innerHTML=''; modal().appendChild(c); c._nuvem=nuvem.dados;
+  if(trocou||!nuvem||!nuvem.dados||!nuvem.dados.S){await enviar(true); return;}
+  const rn=window.farmSave.resumo(nuvem.dados), rl=window.farmSave.resumo(window.farmSave.dados());
+  const novo=r=>r.ciclo<=1&&r.rebanho<=16;
+  let usarNuvem;
+  if(novo(rl)!==novo(rn)) usarNuvem=novo(rl);
+  else if(login){ const pts=r=>r.terra*1e6+r.ciclo*1e3+Math.min(999,r.rebanho); usarNuvem=pts(rn)>=pts(rl); }
+  else usarNuvem=(nuvem.dados.S.last||0)>(window.farmSave.lastIni||0)+1000;
+  if(usarNuvem){window.farmSave.trocar(nuvem.dados); return;}
+  await enviar(true);
+ }
+ // ao voltar para a aba: se outro aparelho salvou algo mais novo nesse meio tempo, carrega
+ async function conferirOutro(){
+  if(!user||enviando) return; let nuvem; try{nuvem=await baixar();}catch(_){return;}
+  const lN=nuvem&&nuvem.dados&&nuvem.dados.S&&nuvem.dados.S.last||0;
+  if(meuLast&&lN>meuLast+1000) window.farmSave.trocar(nuvem.dados);
  }
  function abrir(){
   const c=document.createElement('div'); c.className='modal contaM';
-  c.innerHTML=user?`<div class="card"><h2>Sua conta</h2><p>Conectado como <b>${e2(user.email||'')}</b>.</p><p class="mut">O progresso vai para a nuvem a cada 30 segundos e quando você fecha a aba. Em outro aparelho, é só entrar com o mesmo e-mail.</p><div class="row"><button class="pri" data-cx="salvar">Salvar agora</button><button data-cx="sair">Sair</button></div></div>`
+  c.innerHTML=user?`<div class="card"><h2>Sua conta</h2><p>Conectado como <b>${e2(user.email||'')}</b>.</p><p class="mut">O jogo salva sozinho na sua conta enquanto você joga. Em outro aparelho, é só entrar com o mesmo e-mail que a fazenda continua de onde parou.</p><div class="row"><button data-cx="sair">Sair</button></div></div>`
   :`<div class="card"><h2>Entrar</h2><p class="mut">Com uma conta o progresso fica salvo na nuvem e você continua de qualquer aparelho. Sem conta, o jogo salva só neste navegador.</p>
    <label for="cxEmail" class="mut">E-mail</label><input type="email" id="cxEmail" autocomplete="email" placeholder="voce@email.com"><button class="pri" data-cx="link" style="width:100%">Receber código de acesso</button>
    <div id="cxCodBox" hidden><label for="cxCod" class="mut" style="display:block;margin-top:12px">Código que chegou no e-mail</label><input type="text" id="cxCod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="width:100%;padding:10px 12px;font:600 18px Rubik,sans-serif;letter-spacing:4px;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:6px 0 10px"><button class="pri" data-cx="cod" style="width:100%">Entrar</button></div>
@@ -2400,10 +2406,7 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
   else if(a==='cod'){const em=document.getElementById('cxEmail').value.trim(), cod=document.getElementById('cxCod').value.replace(/\D/g,''), msg=document.getElementById('cxMsg'); if(cod.length<6){msg.textContent='O código tem 6 números ou mais.';return;} b.disabled=true; msg.textContent='Conferindo...';
    const {error}=await sb.auth.verifyOtp({email:em,token:cod,type:'email'}); b.disabled=false; if(error){msg.textContent=/expired|invalid/i.test(error.message)?'Código inválido ou vencido. Peça outro.':'Não deu para entrar: '+error.message;} else modal().innerHTML='';}
   else if(a==='google'){await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:volta}});}
-  else if(a==='salvar'){b.disabled=true; await enviar(true); b.textContent='Salvo'; setTimeout(()=>{modal().innerHTML='';},700);}
   else if(a==='sair'){await enviar(true); await sb.auth.signOut(); modal().innerHTML='';}
-  else if(a==='nuvem'){const c=b.closest('.contaM'); window.farmSave.trocar(c._nuvem);}
-  else if(a==='local'){pendente=false; modal().innerHTML=''; await enviar(true);}
  });
 })();
 </script>
