@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 23:59">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:09">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -599,6 +599,9 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .cxLink{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--sun);font-size:12px;padding:0;min-height:0;text-decoration:underline;cursor:pointer}
 .cxBtn{width:100%}.cxMsg{font-size:12px;color:#F2A08A;margin:10px 0 0;min-height:16px}.cxMsg.ok{color:var(--mut)}
 .cxGoogle{width:100%;background:#F2E8DA!important;color:#1A120C!important}
+.gcap{position:relative;height:12px;border-radius:6px;background:#120C08;border:1px solid #3E2A1C;overflow:hidden;display:flex;margin-top:6px}.gcap i{display:block;height:100%;background:var(--grass)}.gcap i.porta{background:repeating-linear-gradient(135deg,#6FBF5A88 0 5px,#6FBF5A33 5px 10px)}
+.gcapl{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut);margin-top:6px}
+.gitem.g3{grid-template-columns:minmax(110px,1.2fr) minmax(90px,1fr) minmax(120px,1.1fr)}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -676,7 +679,7 @@ const SK={
  pasto:[['rot','Pastejo rotacionado',5,0,250,'+3% de ganho de peso'],['adub','Correção e adubação',5,0,400,'+2 vagas no pasto de engorda'],['sup','Suplementação',3,0,550,'+20% de chance de o peão trazer um item a mais'],['conv','Conversão alimentar',5,1,800,'+2% de ganho com o mesmo pasto'],
   ['faro','Faro de campo',3,0,550,'+1 carta de capim por viagem e mais chance de Incomum e Raro']],
  mao:[['peao','Experiência do peão',5,0,250,'viagens 10% mais curtas e +0,5% de ganho (menos estresse)'],['galpao','Galpão da porteira',5,0,550,'a porteira guarda +1 viagem do peão antes de ele parar'],['mrac','Manejo racional',3,0,400,'+1% de ganho de peso, com menos estresse no manejo'],
-  ['carroca','Carroça maior',3,0,800,'+1 item de manejo por viagem'],['negoc','Negociação com fornecedor',3,0,1150,'+15% de soja e ureia por viagem'],['frete','Frete compartilhado',3,0,1650,'frete 20% mais barato'],['silo','Silo e armazém',2,1,2350,'o peão traz 15% mais ingredientes por viagem'],['alarme','Alarme de estoque',1,0,3400,'avisa 15 dias antes de acabar um ingrediente e o cocho segue com o que sobrou'],['coleta','Coleta automática',1,3,6400,'quando a porteira enche, ela descarrega sozinha e o peão volta a sair'],
+  ['carroca','Carroça maior',3,0,800,'+1 item de manejo por viagem'],['negoc','Negociação com fornecedor',3,0,1150,'frete 10% mais barato'],['frete','Frete compartilhado',3,0,1650,'frete 20% mais barato'],['silo','Silo e armazém',5,1,2350,'+1.000 kg no limite de estoque do galpão'],['alarme','Alarme de estoque',1,0,3400,'avisa 15 dias antes de acabar um ingrediente e o cocho segue com o que sobrou'],['coleta','Coleta automática',1,3,6400,'quando a porteira enche, ela descarrega sozinha e o peão volta a sair'],
   ['zoo','Zootecnista',1,0,500,'contrata o zootecnista: +2% de ganho, faixa de formulação de ±35 (era ±45) e libera as habilidades dele'],['expf','Experiência em formulação',6,0,600,'a faixa do zootecnista estreita: ±32, ±29, ±26, ±23, ±20 e ±17'],['form','Formulação de suplemento',3,0,700,'a seca pesa 4% menos no ganho de peso'],['dieta','Dieta balanceada',3,0,850,'+2% de ganho de peso'],['adapt','Protocolo de adaptação',2,0,1150,'o zootecnista avalia a receita mais rápido (20 dias, depois 12, em vez de 30) e o efeito do suplemento entra mais rápido'],
   ['vet','Médico veterinário',1,0,600,'contrata o veterinário: tristeza não consome vida útil, -30% de dano sanitário e libera as habilidades dele'],['vac','Vacinação',3,0,700,'-6% de chance de eventos sanitários'],['andro','Exame andrológico',3,0,850,'+1,5% de prenhez'],['ins','Inseminador',1,0,1250,'necessário para o IATF']],
 
@@ -874,16 +877,17 @@ function peao(){
  for(const it in cnt) got.push(`${cnt[it]} ${ITEM[it].toLowerCase()}`);
  {let nc=Math.max(0,Math.round((0.8+0.5*S.terra)*rr(0.5,1.5)))+lv('faro'), alta=0; const up=Array(7).fill(0); for(let i=0;i<nc;i++){const r=R(), pE=0.0005*S.terra, pR=pE+0.004+0.0018*S.terra+0.002*lv('faro'), pI=pR+0.04+0.01*S.terra+0.01*lv('faro'); const t=r<pE?3:r<pR?2:r<pI?1:0; up[t]++; if(t) alta++;}
   if(nc){S.port.cap=(S.port.cap||0)+up[0]; for(const t of [1,2,3]) if(up[t]) S.port['cap'+t]=(S.port['cap'+t]||0)+up[t]; const raros=[1,2,3].filter(t=>up[t]).map(t=>up[t]+' '+TIERS[t][0].toLowerCase()); got.push(`${nc} ${nc>1?'cartas':'carta'} de capim${raros.length?` (${raros.join(', ')})`:''}`);}}
- // ingredientes: proporcionais ao consumo do lote, com sorte de mercado (soja e ureia mais escassas)
- const kgViagem=Math.max(8,S.engorda.length)*CONSUMO*S.peaoTot*(1+0.15*lv('silo')), frete=Math.round(kgViagem*0.25*(1-0.2*lv('frete')));
- const ligado=S.form.a.on||S.form.s.on, estoque=INGS.reduce((a,[i])=>a+(S.ing[i]||0)+(S.port[i]||0)*25,0), reserva=Math.max(8,S.engorda.length)*CONSUMO*30;
- // com o suplemento desligado, o peão só compra até o galpão ter estoque para uns 30 dias, para o jogador conseguir começar
- const usa=ligado||estoque<reserva;
- if(!usa){ got.push('sem ingredientes: o suplemento está desligado e o galpão já tem estoque para começar'); }
- else if(S.ouro<frete){ got.push('nenhum ingrediente: faltaram moedas para o frete'); S.portV=portV()+1; S.viagens.unshift({ano:S.ano,dia:S.dia,itens:got}); S.viagens=S.viagens.slice(0,30); addLog('O peão voltou sem ingredientes: faltaram moedas para o frete.','b'); if(portV()>=portCap()) S.esperando=true; else viagem(); return;}
- if(usa){ S.ouro-=frete; got.push(`frete de ¤${fmt(frete)}`);
- const fx={sal:[.33,.75,1.3],milho:[.47,.8,1.25],soja:[.20,.5,1.2],ureia:[.10,.5,1.3]};
- for(const [i,nm] of INGS){const [sh,a,b]=fx[i]; const v=Math.max(0,Math.round(kgViagem*sh*(i==='soja'||i==='ureia'?1+0.15*lv('negoc'):1)*rr(a,b)/25)); if(v){S.port[i]=(S.port[i]||0)+v; got.push(`${v} ${v>1?'sacos':'saco'} de ${nm.toLowerCase()}`);}} }
+ // ingredientes: o peão completa o galpão até o limite de estoque, na proporção da fórmula em uso
+ { const cap=capGalpao(), livre=Math.max(0,cap-estoqueTot()), pt=partesCompra(), quer={}; let tot=0;
+   for(const [i] of INGS){ const tem=(S.ing[i]||0)+((S.port[i]||0)*25); quer[i]=Math.max(0,cap*pt[i]/100-tem); tot+=quer[i]; }
+   if(tot>livre&&tot>0) for(const i in quer) quer[i]*=livre/tot;
+   const custoKg=0.25*Math.max(0.25,1-0.2*lv('frete')-0.1*lv('negoc'));
+   let sacos={}; for(const [i] of INGS) sacos[i]=Math.floor(quer[i]/25);
+   let kg=Object.values(sacos).reduce((x,y)=>x+y,0)*25, frete=Math.round(kg*custoKg);
+   if(kg>0&&S.ouro<frete){ const f=Math.max(0,S.ouro)/frete; for(const i in sacos) sacos[i]=Math.floor(sacos[i]*f); kg=Object.values(sacos).reduce((x,y)=>x+y,0)*25; frete=Math.round(kg*custoKg); if(kg<=0) got.push('nenhum ingrediente: faltaram moedas para o frete'); else got.push('compra menor: as moedas não davam para o frete todo'); }
+   if(kg<=0&&livre<25) got.push('sem ingredientes: o galpão está cheio');
+   if(kg>0){ S.ouro-=frete; got.push(`frete de ¤${fmt(frete)}`); for(const [i,nm] of INGS){const v=sacos[i]; if(v){S.port[i]=(S.port[i]||0)+v; got.push(`${v} ${v>1?'sacos':'saco'} de ${nm.toLowerCase()}`);}} }
+ }
  S.portV=portV()+1;
  S.viagens.unshift({ano:S.ano,dia:S.dia,itens:got.length?got:['nada']}); S.viagens=S.viagens.slice(0,30);
  if(portV()>=portCap()&&lv('coleta')){S.esperando=true; addLog(`O peão chegou com ${got.join(', ')}. A porteira encheu e descarregou sozinha (coleta automática).`,'g'); coletar();}
@@ -983,32 +987,20 @@ function fimCiclo(){
  alocar(); agendar(); inicioEstacao('a');
 }
 // ---------- estoque com validade e perdas ----------
-const VALID={sal:365,milho:150,soja:100,ureia:240}, rr=(a,b)=>a+R()*(b-a);
+const rr=(a,b)=>a+R()*(b-a);
+const CAP_BASE=1500, CAP_SILO=1000;
+const capGalpao=()=>CAP_BASE+CAP_SILO*lv('silo');
+const estoqueTot=()=>INGS.reduce((a,[i])=>a+(S.ing[i]||0)+((S.port&&S.port[i])||0)*25,0);
+// divisão da compra: segue a fórmula que o jogador está usando (média das estações ligadas); sem fórmula ligada, uma divisão padrão
+function partesCompra(){ const on=['a','s'].filter(k=>S.form&&S.form[k]&&S.form[k].on), base={sal:30,milho:43,soja:18,ureia:9};
+ if(!on.length) return base; const r={}; for(const [i] of INGS) r[i]=Math.max(3,on.reduce((x,k)=>x+(+S.form[k][i]||0),0)/on.length); const t=Object.values(r).reduce((x,y)=>x+y,0); for(const i in r) r[i]=r[i]*100/t; return r; }
 function lotesOk(){ if(!S.lotes){S.lotes={}; for(const [i] of INGS) S.lotes[i]=S.ing[i]>0?[{kg:S.ing[i],d:0}]:[];} if(!S.perdas||S.perdas.c!==S.ano) S.perdas={c:S.ano,sal:0,milho:0,soja:0,ureia:0}; }
 function syncIng(i){S.ing[i]=S.lotes[i].reduce((x,l)=>x+l.kg,0);}
 function addIng(i,kg){lotesOk(); if(kg>0){S.lotes[i].push({kg,d:0}); syncIng(i);}}
 function useIng(i,kg){lotesOk(); let r=kg; while(r>1e-9&&S.lotes[i].length){const l=S.lotes[i][0], u=Math.min(l.kg,r); l.kg-=u; r-=u; if(l.kg<=1e-9) S.lotes[i].shift();} syncIng(i);}
 function perde(i,kg){ if(kg<=0) return 0; S.perdas[i]+=kg; return kg; }
 function perdaLotes(i,frac,filtro){let t=0; for(const l of S.lotes[i]) if(!filtro||filtro(l)){const q=l.kg*frac; l.kg-=q; t+=q;} S.lotes[i]=S.lotes[i].filter(l=>l.kg>0.5); syncIng(i); return perde(i,t);}
-function estoqueDia(){
- lotesOk(); const nome=Object.fromEntries(INGS), aguas=S.dia<SECA;
- for(const [i,nm] of INGS){ let venc=0;
-  for(const l of S.lotes[i]) l.d++;
-  S.lotes[i]=S.lotes[i].filter(l=>{ if(l.d>VALID[i]){venc+=l.kg; return false;} return true;});
-  if(venc>0){perde(i,venc); syncIng(i); addLog(`Venceram ${fmt(venc)} kg de ${nm.toLowerCase()} no galpão (validade de ${VALID[i]} dias).`,'y');}
- }
- // perdas lentas: caruncho no milho velho, umidade no farelo de soja velho
- perdaLotes('milho',0.0015,l=>l.d>60); perdaLotes('soja',0.001,l=>l.d>45);
- // ocorrências no galpão (cerca de 4 por ciclo)
- if(R()<0.012&&INGS.some(([i])=>S.ing[i]>0)){
-  const ops=[['ratos',3]]; if(aguas) ops.push(['goteira',3],['sal',1]); if(S.lotes.milho.some(l=>l.d>60)) ops.push(['mofo',2]);
-  const tot=ops.reduce((x,o)=>x+o[1],0); let r=R()*tot, ev=ops[0][0]; for(const o of ops){r-=o[1]; if(r<=0){ev=o[0];break;}}
-  if(ev==='ratos'){const a=perdaLotes('milho',rr(.06,.15)), b=perdaLotes('soja',rr(.04,.10)); if(a+b>1) addLog(`Ratos no galpão: perdeu ${fmt(a)} kg de milho e ${fmt(b)} kg de soja.`,'y');}
-  else if(ev==='goteira'){const a=perdaLotes('soja',rr(.08,.18),(l=>l===S.lotes.soja[0])), b=perdaLotes('milho',rr(.05,.12),(l=>l===S.lotes.milho[0])), c=perdaLotes('ureia',rr(.06,.12)); if(a+b+c>1) addLog(`Goteira no galpão: a umidade estragou ${fmt(a)} kg de soja e ${fmt(b)} kg de milho, e ${fmt(c)} kg de ureia empedraram.`,'y');}
-  else if(ev==='sal'){const a=perdaLotes('sal',rr(.05,.10)); if(a>1) addLog(`Sal empedrado com a umidade: perdeu ${fmt(a)} kg.`,'y');}
-  else if(ev==='mofo'){const a=perdaLotes('milho',rr(.2,.4),l=>l.d>60); if(a>1) addLog(`Mofo no milho velho: ${fmt(a)} kg descartados.`,'y');}
- }
-}
+function estoqueDia(){ lotesOk(); }
 function passoDia(){
  if(!S.capC) migrarCap();
  estoqueDia();
@@ -1523,16 +1515,17 @@ function pPeao(){
 }
 function pHist(){return `<div class="pph"><span class="tag2">· HISTÓRICO DE VIAGENS ·</span></div><div class="log" style="max-height:440px">${S.viagens.length?S.viagens.map(v=>`<div>${MESN[Math.floor(v.dia/30.42)%12]}: ${LOGH(v.itens.join(', '))}</div>`).join(''):'<div class="mut">O peão ainda não voltou de nenhuma viagem.</div>'}</div>`;}
 function pEstoque(){lotesOk();
- const tot=INGS.reduce((a,[i])=>a+S.ing[i],0)||1;
- return `<div class="pph"><span class="tag2">· GALPÃO ·</span><span class="tag2">${fmt(INGS.reduce((a,[i])=>a+S.ing[i],0))} kg guardados</span></div>
+ const cap=capGalpao(), tem=INGS.reduce((a,[i])=>a+(S.ing[i]||0),0), porta=INGS.reduce((a,[i])=>a+((S.port&&S.port[i])||0)*25,0), pc=Math.min(100,(tem+porta)/cap*100);
+ const est=S.dia<SECA?'a':'s', f=S.form&&S.form[est], pt=f&&f.on?Object.fromEntries(INGS.map(([i])=>[i,+f[i]||0])):partesCompra(), dia=Math.max(8,S.engorda.length)*CONSUMO;
+ return `<div class="pph"><span class="tag2">· GALPÃO ·</span><span class="tag2">${fmt(tem)} de ${fmt(cap)} kg</span></div>
+ <div class="gcap" title="${fmt(tem)} kg no galpão${porta?` e ${fmt(porta)} kg esperando na porteira`:''}, limite de ${fmt(cap)} kg"><i style="width:${Math.min(100,tem/cap*100)}%"></i><i class="porta" style="width:${Math.min(100-Math.min(100,tem/cap*100),porta/cap*100)}%"></i></div>
+ <div class="gcapl"><span><b style="color:var(--ink)">${fmt(tem)} de ${fmt(cap)} kg</b>${porta?` · ${fmt(porta)} kg na porteira`:''}</span><span>${pc>=99?'Galpão cheio: o peão só repõe o que for usado.':'O peão completa o galpão a cada viagem, na proporção da sua fórmula.'}</span></div>
  <div class="gsec">Ingredientes do suplemento</div>
- <div class="glist">${INGS.map(([i,nm])=>{const L=S.lotes[i], l=L[0], v=l?VALID[i]-l.d:null, kg=S.ing[i], perd=(S.perdas&&S.perdas[i])||0;
-  const cor=v==null?'var(--mut)':v<20?'#F2A08A':v<45?'#F2C230':'var(--grass)';
-  return `<div class="gitem"><div class="gnm"><b>${nm}</b><span>validade de ${VALID[i]} dias</span></div>
-   <div class="gqt"><b>${Math.floor(kg/25)}</b> sacos<span>${fmt(kg)} kg${L.length>1?` · ${L.length} lotes`:''}</span></div>
-   <div class="gvc"><i style="background:${cor}"></i><div><b style="color:${cor}">${v==null?'sem estoque':v+' dias'}</b><span>lote mais velho</span></div></div>
-   <div class="gpd ${perd?'neg':''}"><b>${perd?'-'+fmt(perd)+' kg':'nada'}</b><span>perdido no ciclo</span></div></div>`;}).join('')}</div>
- <p class="gnota">O cocho usa sempre o lote mais velho primeiro e o que vence é descartado. Milho com mais de 60 dias pega caruncho e pode mofar, farelo de soja com mais de 45 dias perde com a umidade, e nas águas o galpão pode ter goteira e sal empedrando. Ratos aparecem o ano todo.</p>
+ <div class="glist">${INGS.map(([i,nm])=>{const kg=S.ing[i]||0, uso=dia*(pt[i]||0)/100, d=uso>0?Math.floor(kg/uso):null;
+  const cor=d==null?'var(--mut)':d<15?'#F2A08A':d<40?'#F2C230':'var(--grass)';
+  return `<div class="gitem g3"><div class="gnm"><b>${nm}</b><span>${Math.round(pt[i]||0)}% da fórmula</span></div>
+   <div class="gqt"><b>${Math.floor(kg/25)}</b> sacos<span>${fmt(kg)} kg</span></div>
+   <div class="gvc"><i style="background:${cor}"></i><div><b style="color:${cor}">${d==null?'fora da fórmula':d>999?'sobra':d+' dias'}</b><span>dura no cocho</span></div></div></div>`;}).join('')}</div>
  <div class="gsec">Material de manejo</div>
  <div class="gman">${Object.keys(ITEM).map(k=>`<div><b>${S.est[k]}</b><span>${ITEM[k]}</span></div>`).join('')}</div>`;}
 function pCal(vagas){
@@ -1639,8 +1632,8 @@ function centrarTree(){const el=document.getElementById('tree'); if(!el) return;
 function aplicarTree(){const pl=document.getElementById('plane'); if(pl) pl.style.transform=`translate(${tree.x}px,${tree.y}px) scale(${tree.z})`;}
 // guarda a rolagem das listas internas (plantel, diário, etc.) para o redesenho não jogar o jogador de volta ao topo
 function chaveRolo(el){ if(el.id) return ['#'+CSS.escape(el.id),0]; const c=typeof el.className==='string'&&el.className.trim()?'.'+el.className.trim().split(/\s+/).map(x=>CSS.escape(x)).join('.'):el.tagName.toLowerCase(); const l=document.querySelectorAll(c); return [c,Array.prototype.indexOf.call(l,el)]; }
-function guardarRolos(){ const r=[]; for(const id of ['view','peaoBox','terras','engBox']){ const root=document.getElementById(id); if(!root) continue; root.querySelectorAll('*').forEach(el=>{ if(el.scrollTop>0||el.scrollLeft>0){ const [c,i]=chaveRolo(el); r.push([c,i,el.scrollTop,el.scrollLeft]); } }); } return r; }
-function voltarRolos(r){ for(const [c,i,t,l] of r){ const el=document.querySelectorAll(c)[i]; if(el){ el.scrollTop=t; el.scrollLeft=l; } } }
+function guardarRolos(){ const r=[]; for(const id of ['view','peaoBox','terras','engBox']){ const root=document.getElementById(id); if(!root||!root.querySelectorAll) continue; root.querySelectorAll('*').forEach(el=>{ if(el.scrollTop>0||el.scrollLeft>0){ const [c,i]=chaveRolo(el); r.push([c,i,el.scrollTop,el.scrollLeft]); } }); } return r; }
+function voltarRolos(r){ if(!document.querySelectorAll) return; for(const [c,i,t,l] of r){ const el=document.querySelectorAll(c)[i]; if(el){ el.scrollTop=t; el.scrollLeft=l; } } }
 function render(force){
  if(S&&!S.capC) migrarCap();
  stats(); track();
@@ -2244,8 +2237,8 @@ function efeito(k,l){const E={
  andro:`+${f1(1.5*l)}% de prenhez`, ins:`IATF liberado`, sel:`+${2*l}% de prenhez`, aptm:`+${f1(1.5*l)}% de nascimentos aptos a matriz`,
  aptt:`+${l}% de nascimentos aptos a touro`, iatf:`cada touro cobre ${Math.round(20*(1+0.05*l))} matrizes`, aval:`fusões saem ${6*l}% mais altas na faixa`,
  seguro:`devolve ${30*l}% do boi morto e -${15*l}% de dano de queimada`, quar:`-${15*l}% de dano sanitário`, amort:'uma chance por fazenda de não cair',
- faro:`+${l} carta(s) de capim por viagem, +${l}% de Incomum e +${f1(0.2*l)}% de Raro`, carroca:`+${l} item(ns) de manejo por viagem`, negoc:`+${15*l}% de soja e ureia por viagem`,
- frete:`frete ${20*l}% mais barato`, silo:`+${15*l}% de ingredientes por viagem`, alarme:'aviso 15 dias antes e cocho parcial quando falta ingrediente',
+ faro:`+${l} carta(s) de capim por viagem, +${l}% de Incomum e +${f1(0.2*l)}% de Raro`, carroca:`+${l} item(ns) de manejo por viagem`, negoc:`frete ${10*l}% mais barato`,
+ frete:`frete ${20*l}% mais barato`, silo:`limite do galpão de ${fmt(1500+1000*l)} kg`, alarme:'aviso 15 dias antes e cocho parcial quando falta ingrediente',
  coleta:'a porteira descarrega sozinha quando enche', adapt:`avaliação da receita em ${[20,12][l-1]} dias e efeito em ${[14,10][l-1]} dias`,
  androav:`bezerros com até +${f1(1.5*l)} de índice (touro de índice 60 ou mais)`, semen:`${25*l}% dos nascimentos usam o sêmen guardado`, fassist:`${l}% de chance de pular uma raridade na fusão`};return E[k]||'';}
 function totaisRamo(r){
