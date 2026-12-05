@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:19">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:48">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -586,6 +586,19 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .fiLogo{font:700 44px 'Pixelify Sans','Rubik',sans-serif;color:var(--sun);text-shadow:0 3px 0 #5A3B10,0 6px 18px #000;letter-spacing:2px}
 #fiPortao input[type=email],.cxCod{width:100%;padding:10px 12px;font:inherit;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:6px 0 10px;box-sizing:border-box}.cxCod{font:600 18px Rubik,sans-serif;letter-spacing:4px}
 .cxManter{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink)}
+.cxCard label.mut{display:block;margin-top:6px}.cxIn{width:100%;padding:10px 12px;font:inherit;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:4px 0 4px;box-sizing:border-box}.cxIn:focus{outline:2px solid var(--sun);outline-offset:1px}
+.cxAbas{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.cxAbas button{min-height:38px}.cxAbas button[aria-selected=true]{background:linear-gradient(180deg,#F2C230,#C99A1A)!important;color:#2A1A08!important}
+.cxDica{font-size:12px;color:var(--mut);margin:2px 0 6px}.cxDica.bom{color:var(--grass)}.cxDica.ruim{color:#F2A08A}
+.cxRegras{list-style:none;padding:0;margin:2px 0 6px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.cxRegras li:before{content:'○ '}.cxRegras li.ok{color:var(--grass)}.cxRegras li.ok:before{content:'● '}
+.cxOpc{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:13px;color:var(--ink)}.cxOpc .chk{display:flex;gap:6px;align-items:center}
+.cxAbas{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:-4px 0 14px;padding:4px;background:#120C08;border-radius:8px}.cxAbas button{min-height:36px;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--mut);font-weight:700}.cxAbas button[aria-selected=true]{background:#4A3020!important;color:#F2E8DA!important;text-shadow:none!important}.cxAbas button[aria-selected=false]{color:var(--mut)!important;text-shadow:none!important}
+#fiPortao input[type=text],#fiPortao input[type=password],.contaM input[type=password],.contaM input[type=text]{width:100%;padding:10px 12px;font:inherit;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:6px 0 10px;box-sizing:border-box}
+.cxSenha{position:relative}.cxSenha input{padding-right:78px!important}.cxVer{position:absolute;right:6px;top:12px;min-height:28px;padding:0 8px;font-size:11px;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mut)}
+.cxDica{font-size:11px;color:var(--mut);margin:-6px 0 10px}.cxDica.ok{color:var(--grass)}.cxDica.erro{color:#F2A08A}
+.cxLinha{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 12px}.cxLinha .cxManter{margin:0}
+.cxLink{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--sun);font-size:12px;padding:0;min-height:0;text-decoration:underline;cursor:pointer}
+.cxBtn{width:100%}.cxMsg{font-size:12px;color:#F2A08A;margin:10px 0 0;min-height:16px}.cxMsg.ok{color:var(--mut)}
+.cxGoogle{width:100%;background:#F2E8DA!important;color:#1A120C!important}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -2408,31 +2421,80 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
  if(!SB_URL||!SB_KEY) return;
  const btn=document.getElementById('conta'), modal=()=>document.getElementById('modal');
  const e2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let sb=null, user=null, ultimoEnvio='', enviando=false, expulso=false; const SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ let sb=null, user=null, perfil=null, ultimoEnvio='', enviando=false, expulso=false, pronto=false; const SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const volta=location.origin+location.pathname;
  const manter=()=>{try{return localStorage.getItem('fi-manter')!=='0';}catch(_){return true;}};
+ const gravaManter=()=>{const c=document.getElementById('cxManter'); if(c) try{localStorage.setItem('fi-manter',c.checked?'1':'0');}catch(_){}};
  const lugar=()=>manter()?localStorage:sessionStorage;
  const guarda={getItem:k=>{try{return lugar().getItem(k);}catch(_){return null;}},setItem:(k,v)=>{try{lugar().setItem(k,v);}catch(_){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(_){}}};
+ const USU=/^[A-Za-z0-9_]{3,20}$/;
+ const senhaOk=v=>v.length>=8&&/[A-Za-z]/.test(v)&&/\d/.test(v);
  // portão de entrada: o jogo só abre com a conta conectada
- function portao(html){ let g=document.getElementById('fiPortao'); if(!g){g=document.createElement('div'); g.id='fiPortao'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-label','Entrar no Farm Idle'); document.body.appendChild(g);} g.innerHTML=html; const em=g.querySelector('#cxEmail'); if(em) em.focus(); }
- function tirarPortao(){ const g=document.getElementById('fiPortao'); if(g) g.remove(); }
  const topo='<div class="fiLogo">FARM IDLE</div>';
- portao(`${topo}<div class="card"><p class="mut" style="margin:0">Carregando...</p></div>`);
+ function portao(html){ let g=document.getElementById('fiPortao'); if(!g){g=document.createElement('div'); g.id='fiPortao'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-label','Entrar no Farm Idle'); document.body.appendChild(g);} g.innerHTML=topo+html; const f=g.querySelector('input:not([type=checkbox])'); if(f) f.focus(); }
+ function tirarPortao(){ const g=document.getElementById('fiPortao'); if(g) g.remove(); }
+ const msg=(t,ok)=>{const m=document.getElementById('cxMsg'); if(m){m.textContent=t; m.className='cxMsg'+(ok?' ok':'');}};
+ portao(`<div class="card"><p class="mut" style="margin:0">Carregando...</p></div>`);
  window.fiPrecisaLogin=true;
  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
- sc.onload=iniciar; sc.onerror=()=>{portao(`${topo}<div class="card"><h2>Sem conexão</h2><p class="mut">Não deu para conectar ao servidor do jogo. Confira a internet e tente de novo.</p><div class="row"><button class="pri" onclick="location.reload()">Tentar de novo</button></div></div>`);};
+ sc.onload=iniciar; sc.onerror=()=>{portao(`<div class="card"><h2>Sem conexão</h2><p class="mut">Não deu para conectar ao servidor do jogo. Confira a internet e tente de novo.</p><div class="row"><button class="pri" onclick="location.reload()">Tentar de novo</button></div></div>`);};
  document.head.appendChild(sc);
  function aviso(t){const c=document.createElement('div'); c.className='modal contaM'; c.innerHTML=`<div class="card"><p>${t}</p><div class="row"><button class="pri" data-cx="ok">Ok</button></div></div>`; modal().innerHTML=''; modal().appendChild(c);}
- function rotulo(){btn.hidden=false; btn.disabled=false; btn.classList.toggle('on',!!user); btn.textContent=user?'Conta':'Entrar'; btn.title=user?`Conectado como ${user.email}. O progresso é salvo na nuvem.`:'Entre para salvar o progresso na nuvem e jogar em qualquer aparelho.';}
+ function rotulo(){btn.hidden=!user; btn.disabled=false; btn.classList.toggle('on',!!user); btn.textContent='Conta'; btn.title=user?`Conectado como ${perfil||user.email}.`:'';}
+
+ // ---------- telas ----------
+ const campoSenha=(id,ph,auto)=>`<div class="cxSenha"><input type="password" id="${id}" autocomplete="${auto}" placeholder="${ph}"><button type="button" class="cxVer" data-ver="${id}" aria-label="Mostrar senha">mostrar</button></div>`;
+ const abas=at=>`<div class="cxAbas" role="tablist"><button role="tab" data-cx="aba-entrar" aria-selected="${at==='entrar'}">Entrar</button><button role="tab" data-cx="aba-registro" aria-selected="${at==='registro'}">Registrar-se</button></div>`;
+ const manterHtml=()=>`<label class="chk cxManter"><input type="checkbox" id="cxManter" ${manter()?'checked':''}> Manter conectado</label>`;
+ const google=()=>SB_GOOGLE?'<div class="ou">ou</div><button type="button" class="cxGoogle" data-cx="google">Entrar com Google</button>':'';
+ function telaEntrar(){ portao(`<div class="card">${abas('entrar')}
+   <form id="cxForm" data-acao="entrar" novalidate>
+   <label for="cxLogin" class="mut">Usuário ou e-mail</label><input type="text" id="cxLogin" autocomplete="username" autocapitalize="off" spellcheck="false">
+   <label for="cxSenha" class="mut">Senha</label>${campoSenha('cxSenha','','current-password')}
+   <div class="cxLinha">${manterHtml()}<button type="button" class="cxLink" data-cx="esqueci">Esqueci minha senha</button></div>
+   <button class="pri cxBtn" type="submit">Entrar</button></form>${google()}<p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>`); }
+ function telaRegistro(){ portao(`<div class="card">${abas('registro')}
+   <form id="cxForm" data-acao="registro" novalidate>
+   <label for="cxUsu" class="mut">Nome de usuário</label><input type="text" id="cxUsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"><div class="cxDica" id="cxUsuSt">3 a 20 caracteres: letras, números e _</div>
+   <label for="cxEmail" class="mut">E-mail</label><input type="email" id="cxEmail" autocomplete="email">
+   <label for="cxSenha" class="mut">Senha</label>${campoSenha('cxSenha','','new-password')}<div class="cxDica">Mínimo de 8 caracteres, com letra e número.</div>
+   <label for="cxSenha2" class="mut">Repita a senha</label>${campoSenha('cxSenha2','','new-password')}
+   ${manterHtml()}
+   <button class="pri cxBtn" type="submit">Criar conta</button></form>${google()}<p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>`); }
+ function telaEsqueci(){ portao(`<div class="card"><h2>Recuperar senha</h2><p class="mut">Mandamos um link para o e-mail da conta. Pelo link você cria uma senha nova.</p>
+   <form id="cxForm" data-acao="esqueci" novalidate><label for="cxLogin" class="mut">Usuário ou e-mail</label><input type="text" id="cxLogin" autocomplete="username" autocapitalize="off" spellcheck="false">
+   <button class="pri cxBtn" type="submit">Enviar link</button></form><button type="button" class="cxLink" data-cx="aba-entrar" style="margin-top:10px">Voltar para Entrar</button><p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>`); }
+ function telaNovaSenha(){ portao(`<div class="card"><h2>Nova senha</h2>
+   <form id="cxForm" data-acao="novasenha" novalidate><label for="cxSenha" class="mut">Nova senha</label>${campoSenha('cxSenha','','new-password')}<div class="cxDica">Mínimo de 8 caracteres, com letra e número.</div>
+   <label for="cxSenha2" class="mut">Repita a senha</label>${campoSenha('cxSenha2','','new-password')}
+   <button class="pri cxBtn" type="submit">Salvar senha</button></form><p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>`); }
+ function telaUsuario(){ portao(`<div class="card"><h2>Escolha seu nome de usuário</h2><p class="mut">É com ele que você entra no jogo. Não pode ser igual ao de outro jogador.</p>
+   <form id="cxForm" data-acao="usuario" novalidate><label for="cxUsu" class="mut">Nome de usuário</label><input type="text" id="cxUsu" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"><div class="cxDica" id="cxUsuSt">3 a 20 caracteres: letras, números e _</div>
+   <button class="pri cxBtn" type="submit">Continuar</button></form><p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>`); }
+
+ // ---------- início ----------
  async function iniciar(){
   sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:guarda,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; rotulo(); window.fiLogado=!!user;
-  if(user){tirarPortao(); await assumir(); await sincronizar();} else portao(formLogin());
-  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); window.fiLogado=!!user;
-   if(ev==='SIGNED_IN'&&!antes&&user){tirarPortao(); await assumir(); await sincronizar(true);}
-   if(ev==='SIGNED_OUT'){portao(formLogin());}});
+  let recuperando=/type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange((ev,ses)=>{ setTimeout(async()=>{
+   const antes=user; user=ses?ses.user:null; window.fiLogado=!!user; rotulo();
+   if(ev==='PASSWORD_RECOVERY'){recuperando=true; telaNovaSenha(); return;}
+   if(ev==='SIGNED_OUT'){perfil=null; pronto=false; telaEntrar(); return;}
+   if(ev==='SIGNED_IN'&&!antes&&user&&!recuperando) await entrouNaConta(true);
+  },0); });
+  const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; window.fiLogado=!!user; rotulo();
+  if(recuperando) return;
+  if(user) await entrouNaConta(false); else telaEntrar();
   setInterval(enviar,15000); setInterval(vigiar,10000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar(true); else vigiar();});
   window.addEventListener('pagehide',()=>enviar(true));
+ }
+ async function entrouNaConta(login){
+  if(pronto) return;
+  try{const {data}=await sb.from('perfis').select('usuario').eq('user_id',user.id).maybeSingle(); perfil=data?data.usuario:null;}catch(_){perfil=null;}
+  rotulo();
+  if(!perfil){telaUsuario(); return;}
+  pronto=true; tirarPortao(); await assumir(); await sincronizar(login);
  }
  async function baixar(){const {data,error}=await sb.from('saves').select('dados,atualizado').eq('user_id',user.id).maybeSingle(); if(error) throw error; return data;}
  // esta aba passa a ser a única que pode salvar na conta
@@ -2458,30 +2520,96 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
   if(usarNuvem){window.farmSave.trocar(nuvem.dados); return;}
   await enviar(true);
  }
- function formLogin(){
-  return `${topo}<div class="card"><h2>Entrar</h2><p class="mut">Sua fazenda fica salva na sua conta. Entre com o e-mail para jogar de qualquer aparelho.</p>
-   <label for="cxEmail" class="mut">E-mail</label><input type="email" id="cxEmail" autocomplete="email" placeholder="voce@email.com"><button class="pri" data-cx="link" style="width:100%">Receber código de acesso</button>
-   <div id="cxCodBox" hidden><label for="cxCod" class="mut" style="display:block;margin-top:12px">Código que chegou no e-mail</label><input type="text" id="cxCod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" class="cxCod"><button class="pri" data-cx="cod" style="width:100%">Entrar</button></div>
-   <label class="chk cxManter"><input type="checkbox" id="cxManter" ${manter()?'checked':''}> Manter conectado</label>
-   ${SB_GOOGLE?'<div class="ou">ou</div><button data-cx="google" style="width:100%">Entrar com Google</button>':''}<p class="mut" id="cxMsg" style="font-size:12px;margin-top:10px" aria-live="polite"></p></div>`;
- }
+ // conta por usuário e senha: o Supabase pede um e-mail, então cada usuário vira um endereço interno que ninguém recebe
+ const DOM_USU='jogador.farmidle.apecsites.com.br';
+ const emailDe=u=>u.trim().toLowerCase()+'@'+DOM_USU;
+ const usuOk=u=>/^[A-Za-z0-9_]{3,20}$/.test(u);
+ const regrasSenha=v=>[[v.length>=8,'8 caracteres ou mais'],[/[A-Za-z]/.test(v),'uma letra'],[/[0-9]/.test(v),'um número']];
+ let abaLogin='entrar';
+
+ // ---------- conta ----------
  function abrir(){
-  if(!user){portao(formLogin()); return;}
+  if(!user) return;
   const c=document.createElement('div'); c.className='modal contaM';
-  c.innerHTML=`<div class="card"><h2>Sua conta</h2><p>Conectado como <b>${e2(user.email||'')}</b>.</p><p class="mut">O jogo salva sozinho na sua conta enquanto você joga.${manter()?'':' Esta conexão termina quando o navegador for fechado.'}</p><div class="row"><button data-cx="sair">Sair</button></div></div>`;
+  c.innerHTML=`<div class="card"><h2>Sua conta</h2><p>Usuário <b>${e2(perfil||'')}</b><br><span class="mut">${e2(user.email||'')}</span></p><p class="mut">O jogo salva sozinho na sua conta enquanto você joga.${manter()?'':' Esta conexão termina quando o navegador for fechado.'}</p>
+   <div id="cxTroca" hidden><form id="cxForm" data-acao="trocasenha" novalidate><label for="cxSenha" class="mut">Nova senha</label>${campoSenha('cxSenha','','new-password')}<div class="cxDica">Mínimo de 8 caracteres, com letra e número.</div><label for="cxSenha2" class="mut">Repita a senha</label>${campoSenha('cxSenha2','','new-password')}<button class="pri cxBtn" type="submit">Salvar senha</button></form><p id="cxMsg" class="cxMsg" aria-live="polite"></p></div>
+   <div class="row"><button data-cx="mostrar-troca">Trocar senha</button><button data-cx="sair">Sair</button></div></div>`;
   modal().innerHTML=''; modal().appendChild(c);
  }
  btn.addEventListener('click',abrir);
- document.addEventListener('keydown',e=>{if(e.key!=='Enter') return; if(e.target.id==='cxEmail'){e.preventDefault(); document.querySelector('[data-cx="link"]').click();} else if(e.target.id==='cxCod'){e.preventDefault(); document.querySelector('[data-cx="cod"]').click();}});
+
+ // nome de usuário: confere na hora se está livre
+ let tUsu=0;
+ document.addEventListener('input',e=>{ if(e.target.id!=='cxUsu') return; const v=e.target.value.trim(), st=document.getElementById('cxUsuSt'); clearTimeout(tUsu);
+  if(!USU.test(v)){st.textContent='3 a 20 caracteres: letras, números e _'; st.className='cxDica'; return;}
+  st.textContent='Conferindo...'; st.className='cxDica';
+  tUsu=setTimeout(async()=>{ const {data}=await sb.rpc('usuario_livre',{p_usuario:v}); if(document.getElementById('cxUsu')&&document.getElementById('cxUsu').value.trim()===v){ st.textContent=data?'Disponível':'Esse nome já está em uso'; st.className='cxDica '+(data?'ok':'erro'); } },400);
+ });
+ document.addEventListener('change',e=>{ if(e.target.id==='cxManter') gravaManter(); });
+
+ document.addEventListener('submit',async e=>{
+  const f=e.target.closest('#cxForm'); if(!f) return; e.preventDefault();
+  const acao=f.dataset.acao, bt=f.querySelector('.cxBtn'), val=id=>(document.getElementById(id)||{value:''}).value;
+  const travar=t=>{bt.disabled=t;};
+  if(acao==='entrar'){
+   const login=val('cxLogin').trim(), senha=val('cxSenha'); if(!login||!senha){msg('Preencha usuário e senha.');return;}
+   gravaManter(); travar(true); msg('Entrando...',true);
+   if(login.includes('@')){ const {error}=await sb.auth.signInWithPassword({email:login,password:senha}); travar(false);
+    if(error) msg(/not confirmed/i.test(error.message)?'Confirme seu e-mail antes de entrar: abra o link que enviamos no cadastro.':/rate|many/i.test(error.message)?'Muitas tentativas. Espere alguns minutos.':'Usuário ou senha incorretos.'); return; }
+   const {data,error}=await sb.functions.invoke('entrar',{body:{acao:'entrar',usuario:login,senha}});
+   if(error||!data||!data.access_token){ let t='Usuário ou senha incorretos.'; try{const j=await error.context.json(); if(j&&j.erro) t=j.erro;}catch(_){} travar(false); msg(t); return; }
+   const r=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token}); travar(false); if(r.error) msg('Não deu para entrar agora. Tente de novo.');
+  }
+  else if(acao==='registro'){
+   const u=val('cxUsu').trim(), em=val('cxEmail').trim(), s1=val('cxSenha'), s2=val('cxSenha2');
+   if(!USU.test(u)){msg('Nome de usuário: 3 a 20 caracteres, só letras, números e _.');return;}
+   if(!/^\S+@\S+\.\S+$/.test(em)){msg('Confira o e-mail.');return;}
+   if(!senhaOk(s1)){msg('A senha precisa de pelo menos 8 caracteres, com letra e número.');return;}
+   if(s1!==s2){msg('As duas senhas não são iguais.');return;}
+   gravaManter(); travar(true); msg('Conferindo o nome...',true);
+   const {data:livre}=await sb.rpc('usuario_livre',{p_usuario:u}); if(!livre){travar(false); msg('Esse nome de usuário já está em uso.'); return;}
+   msg('Criando a conta...',true);
+   const {data,error}=await sb.auth.signUp({email:em,password:s1,options:{data:{usuario:u},emailRedirectTo:volta}}); travar(false);
+   if(error){ msg(/database error|duplicate|unique/i.test(error.message)?'Esse nome de usuário acabou de ser usado por outra pessoa. Escolha outro.':/password/i.test(error.message)?'Essa senha não foi aceita. Use uma senha mais forte.':/rate|many/i.test(error.message)?'Muitos cadastros agora. Espere alguns minutos.':'Não deu para criar a conta: '+error.message); return; }
+   if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){ msg('Esse e-mail já tem conta. Use Entrar ou Esqueci minha senha.'); return; }
+   if(data&&data.session) return; // confirmação de e-mail desligada: já entra
+   portao(`<div class="card"><h2>Confirme seu e-mail</h2><p>Enviamos um link para <b>${e2(em)}</b>. Abra o link para ativar a conta; depois é só entrar com <b>${e2(u)}</b> e sua senha.</p><p class="mut" style="font-size:12px">Não chegou? Olhe a caixa de spam.</p><div class="row"><button class="pri" data-cx="aba-entrar">Ir para Entrar</button></div></div>`);
+  }
+  else if(acao==='esqueci'){
+   const login=val('cxLogin').trim(); if(!login){msg('Digite seu usuário ou e-mail.');return;}
+   travar(true); msg('Enviando...',true);
+   if(login.includes('@')) await sb.auth.resetPasswordForEmail(login,{redirectTo:volta});
+   else await sb.functions.invoke('entrar',{body:{acao:'recuperar',usuario:login,volta}});
+   travar(false); msg('Se existir uma conta com esses dados, o link chega no e-mail cadastrado em alguns minutos.',true);
+  }
+  else if(acao==='novasenha'||acao==='trocasenha'){
+   const s1=val('cxSenha'), s2=val('cxSenha2');
+   if(!senhaOk(s1)){msg('A senha precisa de pelo menos 8 caracteres, com letra e número.');return;}
+   if(s1!==s2){msg('As duas senhas não são iguais.');return;}
+   travar(true); const {error}=await sb.auth.updateUser({password:s1}); travar(false);
+   if(error){msg(/same|different/i.test(error.message)?'A senha nova precisa ser diferente da atual.':'Não deu para salvar: '+error.message);return;}
+   if(acao==='novasenha'){ history.replaceState(null,'',volta); await entrouNaConta(false); }
+   else { msg('Senha trocada.',true); setTimeout(()=>{modal().innerHTML='';},900); }
+  }
+  else if(acao==='usuario'){
+   const u=val('cxUsu').trim(); if(!USU.test(u)){msg('3 a 20 caracteres, só letras, números e _.');return;}
+   travar(true); const {data,error}=await sb.rpc('definir_usuario',{p_usuario:u}); travar(false);
+   if(error){msg('Não deu para salvar agora. Tente de novo.');return;}
+   if(data==='em_uso'){msg('Esse nome já está em uso.');return;}
+   if(data==='invalido'){msg('3 a 20 caracteres, só letras, números e _.');return;}
+   await entrouNaConta(false);
+  }
+ });
+
  document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-cx]'); if(!b) return; const a=b.dataset.cx, volta=location.origin+location.pathname;
+  const v=e.target.closest('[data-ver]'); if(v){const i=document.getElementById(v.dataset.ver); const mostra=i.type==='password'; i.type=mostra?'text':'password'; v.textContent=mostra?'ocultar':'mostrar'; v.setAttribute('aria-label',mostra?'Ocultar senha':'Mostrar senha'); return;}
+  const b=e.target.closest('[data-cx]'); if(!b) return; const a=b.dataset.cx;
   if(a==='ok'){modal().innerHTML='';}
-  else if(a==='link'){const em=document.getElementById('cxEmail').value.trim(), msg=document.getElementById('cxMsg'); if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Confira o e-mail.';return;} try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){} b.disabled=true; msg.textContent='Enviando...';
-   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:volta}}); b.disabled=false; if(error){msg.textContent='Não deu para enviar: '+error.message;return;} msg.textContent='Enviamos um código para o seu e-mail. Digite aqui ou, se preferir, clique no link do e-mail uma vez só.'; b.textContent='Reenviar código'; b.classList.remove('pri'); const cb=document.getElementById('cxCodBox'); cb.hidden=false; document.getElementById('cxCod').focus();}
-  else if(a==='cod'){const em=document.getElementById('cxEmail').value.trim(), cod=document.getElementById('cxCod').value.replace(/\D/g,''), msg=document.getElementById('cxMsg'); if(cod.length<6){msg.textContent='O código tem 6 números ou mais.';return;} b.disabled=true; msg.textContent='Conferindo...';
-   try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){}
-   const {error}=await sb.auth.verifyOtp({email:em,token:cod,type:'email'}); b.disabled=false; if(error){msg.textContent=/expired|invalid/i.test(error.message)?'Código inválido ou vencido. Peça outro.':'Não deu para entrar: '+error.message;} else modal().innerHTML='';}
-  else if(a==='google'){try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){} await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:volta}});}
+  else if(a==='aba-entrar') telaEntrar();
+  else if(a==='aba-registro') telaRegistro();
+  else if(a==='esqueci') telaEsqueci();
+  else if(a==='google'){gravaManter(); await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:volta}});}
+  else if(a==='mostrar-troca'){const t=document.getElementById('cxTroca'); t.hidden=!t.hidden; if(!t.hidden) document.getElementById('cxSenha').focus();}
   else if(a==='sair'){await enviar(true); await sb.auth.signOut(); modal().innerHTML='';}
  });
 })();
