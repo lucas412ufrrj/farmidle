@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:48">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 23:59">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -876,8 +876,10 @@ function peao(){
   if(nc){S.port.cap=(S.port.cap||0)+up[0]; for(const t of [1,2,3]) if(up[t]) S.port['cap'+t]=(S.port['cap'+t]||0)+up[t]; const raros=[1,2,3].filter(t=>up[t]).map(t=>up[t]+' '+TIERS[t][0].toLowerCase()); got.push(`${nc} ${nc>1?'cartas':'carta'} de capim${raros.length?` (${raros.join(', ')})`:''}`);}}
  // ingredientes: proporcionais ao consumo do lote, com sorte de mercado (soja e ureia mais escassas)
  const kgViagem=Math.max(8,S.engorda.length)*CONSUMO*S.peaoTot*(1+0.15*lv('silo')), frete=Math.round(kgViagem*0.25*(1-0.2*lv('frete')));
- const usa=S.form.a.on||S.form.s.on;
- if(!usa){ got.push('sem ingredientes: o suplemento está desligado'); }
+ const ligado=S.form.a.on||S.form.s.on, estoque=INGS.reduce((a,[i])=>a+(S.ing[i]||0)+(S.port[i]||0)*25,0), reserva=Math.max(8,S.engorda.length)*CONSUMO*30;
+ // com o suplemento desligado, o peão só compra até o galpão ter estoque para uns 30 dias, para o jogador conseguir começar
+ const usa=ligado||estoque<reserva;
+ if(!usa){ got.push('sem ingredientes: o suplemento está desligado e o galpão já tem estoque para começar'); }
  else if(S.ouro<frete){ got.push('nenhum ingrediente: faltaram moedas para o frete'); S.portV=portV()+1; S.viagens.unshift({ano:S.ano,dia:S.dia,itens:got}); S.viagens=S.viagens.slice(0,30); addLog('O peão voltou sem ingredientes: faltaram moedas para o frete.','b'); if(portV()>=portCap()) S.esperando=true; else viagem(); return;}
  if(usa){ S.ouro-=frete; got.push(`frete de ¤${fmt(frete)}`);
  const fx={sal:[.33,.75,1.3],milho:[.47,.8,1.25],soja:[.20,.5,1.2],ureia:[.10,.5,1.3]};
