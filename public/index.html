@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:08">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:19">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -582,6 +582,10 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .ajuda:hover:after,.ajuda:focus:after{content:attr(data-dica);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:260px;padding:10px 12px;background:#120C08;border:1px solid #6E4A2E;border-radius:6px;color:var(--ink);font:400 13px/1.45 Rubik,sans-serif;text-align:left;z-index:5;box-shadow:0 6px 18px #000a}
 #nomeOv{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.9);backdrop-filter:blur(3px);padding:20px}#nomeOv .card{max-width:460px;width:100%}
 .capVazio{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left;padding:14px;min-height:150px;height:calc(100% - 8px);margin-top:8px;box-sizing:border-box;border:2px dashed #6E4A2E;border-radius:8px;background:#1F150E;color:var(--ink);cursor:pointer;font:inherit}.capVazio:hover{border-color:var(--sun)}.capVazio b{font-size:15px}.capVazio span{font-size:12px;color:var(--mut);line-height:1.4}
+#fiPortao{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(ellipse at 50% 30%,#3A2614,#120C08 70%)}#fiPortao .card{max-width:420px;width:100%}
+.fiLogo{font:700 44px 'Pixelify Sans','Rubik',sans-serif;color:var(--sun);text-shadow:0 3px 0 #5A3B10,0 6px 18px #000;letter-spacing:2px}
+#fiPortao input[type=email],.cxCod{width:100%;padding:10px 12px;font:inherit;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:6px 0 10px;box-sizing:border-box}.cxCod{font:600 18px Rubik,sans-serif;letter-spacing:4px}
+.cxManter{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink)}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -2342,7 +2346,7 @@ function carregar(){
 let lastIni=0; try{const r=JSON.parse(localStorage.getItem('farmidle-proto')||'null'); lastIni=(r&&r.S&&r.S.last)||0;}catch(_){}
 window.farmSave.lastIni=lastIni;
 carregar(); garantir(); render(true);
-{const perguntar=()=>{ if(S.nomeFaz) return; if(document.getElementById('fiBloq')){setTimeout(perguntar,3000);return;} abrirNome(); }; setTimeout(perguntar,600);}
+{const perguntar=()=>{ if(S.nomeFaz) return; if(document.getElementById('fiBloq')||document.getElementById('fiPortao')||(window.fiPrecisaLogin&&!window.fiLogado)){setTimeout(perguntar,3000);return;} abrirNome(); }; setTimeout(perguntar,600);}
 setInterval(tick,100); setInterval(salvar,5000);
 window.addEventListener('pagehide',salvar);
 }
@@ -2405,16 +2409,27 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
  const btn=document.getElementById('conta'), modal=()=>document.getElementById('modal');
  const e2=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let sb=null, user=null, ultimoEnvio='', enviando=false, expulso=false; const SID=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ const manter=()=>{try{return localStorage.getItem('fi-manter')!=='0';}catch(_){return true;}};
+ const lugar=()=>manter()?localStorage:sessionStorage;
+ const guarda={getItem:k=>{try{return lugar().getItem(k);}catch(_){return null;}},setItem:(k,v)=>{try{lugar().setItem(k,v);}catch(_){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(_){}}};
+ // portão de entrada: o jogo só abre com a conta conectada
+ function portao(html){ let g=document.getElementById('fiPortao'); if(!g){g=document.createElement('div'); g.id='fiPortao'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-label','Entrar no Farm Idle'); document.body.appendChild(g);} g.innerHTML=html; const em=g.querySelector('#cxEmail'); if(em) em.focus(); }
+ function tirarPortao(){ const g=document.getElementById('fiPortao'); if(g) g.remove(); }
+ const topo='<div class="fiLogo">FARM IDLE</div>';
+ portao(`${topo}<div class="card"><p class="mut" style="margin:0">Carregando...</p></div>`);
+ window.fiPrecisaLogin=true;
  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
- sc.onload=iniciar; sc.onerror=()=>{btn.hidden=false; btn.disabled=true; btn.textContent='Sem conexão'; btn.title='Não deu para carregar o login. O jogo segue salvando neste navegador.';};
+ sc.onload=iniciar; sc.onerror=()=>{portao(`${topo}<div class="card"><h2>Sem conexão</h2><p class="mut">Não deu para conectar ao servidor do jogo. Confira a internet e tente de novo.</p><div class="row"><button class="pri" onclick="location.reload()">Tentar de novo</button></div></div>`);};
  document.head.appendChild(sc);
  function aviso(t){const c=document.createElement('div'); c.className='modal contaM'; c.innerHTML=`<div class="card"><p>${t}</p><div class="row"><button class="pri" data-cx="ok">Ok</button></div></div>`; modal().innerHTML=''; modal().appendChild(c);}
  function rotulo(){btn.hidden=false; btn.disabled=false; btn.classList.toggle('on',!!user); btn.textContent=user?'Conta':'Entrar'; btn.title=user?`Conectado como ${user.email}. O progresso é salvo na nuvem.`:'Entre para salvar o progresso na nuvem e jogar em qualquer aparelho.';}
  async function iniciar(){
-  sb=window.supabase.createClient(SB_URL,SB_KEY);
-  const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; rotulo();
-  if(user){await assumir(); await sincronizar();}
-  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); if(ev==='SIGNED_IN'&&!antes&&user){await assumir(); await sincronizar(true);}});
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:guarda,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data}=await sb.auth.getSession(); user=data.session?data.session.user:null; rotulo(); window.fiLogado=!!user;
+  if(user){tirarPortao(); await assumir(); await sincronizar();} else portao(formLogin());
+  sb.auth.onAuthStateChange(async(ev,ses)=>{const antes=user; user=ses?ses.user:null; rotulo(); window.fiLogado=!!user;
+   if(ev==='SIGNED_IN'&&!antes&&user){tirarPortao(); await assumir(); await sincronizar(true);}
+   if(ev==='SIGNED_OUT'){portao(formLogin());}});
   setInterval(enviar,15000); setInterval(vigiar,10000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') enviar(true); else vigiar();});
   window.addEventListener('pagehide',()=>enviar(true));
@@ -2443,25 +2458,30 @@ const SB_URL='https://ttthnsdhjjxdlgqkocva.supabase.co', SB_KEY='sb_publishable_
   if(usarNuvem){window.farmSave.trocar(nuvem.dados); return;}
   await enviar(true);
  }
- function abrir(){
-  const c=document.createElement('div'); c.className='modal contaM';
-  c.innerHTML=user?`<div class="card"><h2>Sua conta</h2><p>Conectado como <b>${e2(user.email||'')}</b>.</p><p class="mut">O jogo salva sozinho na sua conta enquanto você joga. Em outro aparelho, é só entrar com o mesmo e-mail que a fazenda continua de onde parou.</p><div class="row"><button data-cx="sair">Sair</button></div></div>`
-  :`<div class="card"><h2>Entrar</h2><p class="mut">Com uma conta o progresso fica salvo na nuvem e você continua de qualquer aparelho. Sem conta, o jogo salva só neste navegador.</p>
+ function formLogin(){
+  return `${topo}<div class="card"><h2>Entrar</h2><p class="mut">Sua fazenda fica salva na sua conta. Entre com o e-mail para jogar de qualquer aparelho.</p>
    <label for="cxEmail" class="mut">E-mail</label><input type="email" id="cxEmail" autocomplete="email" placeholder="voce@email.com"><button class="pri" data-cx="link" style="width:100%">Receber código de acesso</button>
-   <div id="cxCodBox" hidden><label for="cxCod" class="mut" style="display:block;margin-top:12px">Código que chegou no e-mail</label><input type="text" id="cxCod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="width:100%;padding:10px 12px;font:600 18px Rubik,sans-serif;letter-spacing:4px;background:#120C08;color:var(--ink);border:2px solid #4A3524;border-radius:6px;margin:6px 0 10px"><button class="pri" data-cx="cod" style="width:100%">Entrar</button></div>
+   <div id="cxCodBox" hidden><label for="cxCod" class="mut" style="display:block;margin-top:12px">Código que chegou no e-mail</label><input type="text" id="cxCod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" class="cxCod"><button class="pri" data-cx="cod" style="width:100%">Entrar</button></div>
+   <label class="chk cxManter"><input type="checkbox" id="cxManter" ${manter()?'checked':''}> Manter conectado</label>
    ${SB_GOOGLE?'<div class="ou">ou</div><button data-cx="google" style="width:100%">Entrar com Google</button>':''}<p class="mut" id="cxMsg" style="font-size:12px;margin-top:10px" aria-live="polite"></p></div>`;
-  modal().innerHTML=''; modal().appendChild(c); const em=c.querySelector('#cxEmail'); if(em) em.focus();
+ }
+ function abrir(){
+  if(!user){portao(formLogin()); return;}
+  const c=document.createElement('div'); c.className='modal contaM';
+  c.innerHTML=`<div class="card"><h2>Sua conta</h2><p>Conectado como <b>${e2(user.email||'')}</b>.</p><p class="mut">O jogo salva sozinho na sua conta enquanto você joga.${manter()?'':' Esta conexão termina quando o navegador for fechado.'}</p><div class="row"><button data-cx="sair">Sair</button></div></div>`;
+  modal().innerHTML=''; modal().appendChild(c);
  }
  btn.addEventListener('click',abrir);
  document.addEventListener('keydown',e=>{if(e.key!=='Enter') return; if(e.target.id==='cxEmail'){e.preventDefault(); document.querySelector('[data-cx="link"]').click();} else if(e.target.id==='cxCod'){e.preventDefault(); document.querySelector('[data-cx="cod"]').click();}});
  document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-cx]'); if(!b) return; const a=b.dataset.cx, volta=location.origin+location.pathname;
   if(a==='ok'){modal().innerHTML='';}
-  else if(a==='link'){const em=document.getElementById('cxEmail').value.trim(), msg=document.getElementById('cxMsg'); if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Confira o e-mail.';return;} b.disabled=true; msg.textContent='Enviando...';
+  else if(a==='link'){const em=document.getElementById('cxEmail').value.trim(), msg=document.getElementById('cxMsg'); if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Confira o e-mail.';return;} try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){} b.disabled=true; msg.textContent='Enviando...';
    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:volta}}); b.disabled=false; if(error){msg.textContent='Não deu para enviar: '+error.message;return;} msg.textContent='Enviamos um código para o seu e-mail. Digite aqui ou, se preferir, clique no link do e-mail uma vez só.'; b.textContent='Reenviar código'; b.classList.remove('pri'); const cb=document.getElementById('cxCodBox'); cb.hidden=false; document.getElementById('cxCod').focus();}
   else if(a==='cod'){const em=document.getElementById('cxEmail').value.trim(), cod=document.getElementById('cxCod').value.replace(/\D/g,''), msg=document.getElementById('cxMsg'); if(cod.length<6){msg.textContent='O código tem 6 números ou mais.';return;} b.disabled=true; msg.textContent='Conferindo...';
+   try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){}
    const {error}=await sb.auth.verifyOtp({email:em,token:cod,type:'email'}); b.disabled=false; if(error){msg.textContent=/expired|invalid/i.test(error.message)?'Código inválido ou vencido. Peça outro.':'Não deu para entrar: '+error.message;} else modal().innerHTML='';}
-  else if(a==='google'){await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:volta}});}
+  else if(a==='google'){try{localStorage.setItem('fi-manter',document.getElementById('cxManter').checked?'1':'0');}catch(_){} await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:volta}});}
   else if(a==='sair'){await enviar(true); await sb.auth.signOut(); modal().innerHTML='';}
  });
 })();
