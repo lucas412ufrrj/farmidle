@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:09">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:19">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -778,9 +778,10 @@ function multConsumo(k){const f=S.form[k], id=S.ideal[k]; if(f.sal<id.sal) retur
 function diasForm(k,mult=1){const f=S.form[k], n=Math.max(1,S.engorda.length), r={};
  for(const [i] of INGS){const need=n*CONSUMO*mult*f[i]/100; r[i]=need>0?Math.floor(S.ing[i]/need):Infinity;}
  const lim=INGS.map(x=>x[0]).filter(i=>f[i]>0).sort((a,b)=>r[a]-r[b])[0]; return {total:lim?r[lim]:0,lim,por:r};}
-function alvoSup(nt,seca){if(!nt) return 1; return {A:1.12,B:1.08,C:1.05,D:1.02,E:1.00}[nt]*(seca?(nt==='A'?1.18:nt==='B'?1.12:nt==='C'?1.06:nt==='D'?1.02:1):1);}
+function alvoSup(nt,seca){if(!nt) return 1; return {A:1.20,B:1.13,C:1.07,D:1.02,E:0.97}[nt]*(seca?{A:1.30,B:1.20,C:1.10,D:1.03,E:1}[nt]:1);}
 function passoSup(){
  const k=estacao(), f=S.form[k]; S.supHoje=null;
+ if(k==='s'){S.secaSoma=(S.secaSoma||0)+(S.supEf||1); S.secaN=(S.secaN||0)+1;}
  S.supEf=(S.supEf||1); const DA=[21,14,10][lv('adapt')]; const fimAdapt=()=>{S.supEf+=(1-S.supEf)/DA;};
  if(!f.on||!S.engorda.length){fimAdapt(); return;}
  const mult=multConsumo(k), n=S.engorda.length, need={};
@@ -816,13 +817,14 @@ function ajustarIdealLote(k){
  const t=Object.values(id).reduce((x,y)=>x+y,0); for(const i in id) id[i]=Math.round(id[i]/t*1000)/10;
 }
 function fimEstacao(k){
+ if(k==='s'&&S.secaN){S.secaMed=S.secaSoma/S.secaN; S.secaSoma=0; S.secaN=0;}
  if(S.supDias[k]>=AVAL()){const n=notaForm(k); S.notas[k]=n; S.zooMsg=S.zooMsg||{}; S.zooMsg[k]={quem:lv('zoo')?'Zootecnista':'Peão',txt:`nota final ${k==='a'?'das águas':'da seca'}: ${n}`,mes:MESN[Math.floor(S.dia/30.42)%12],ok:n<='B'}; try{toast(`Nota do suplemento: ${n}`);}catch(_){} addLog(`Nota do suplemento ${k==='a'?'das águas':'da seca'}: ${n} (${S.supDias[k]} dias de suplemento).`,n<='B'?'g':n==='C'?'y':'b');}
  S.supDias[k]=0; S.intox=false; S.acid=false;
 }
 function ganhoDia(){
  let m=1+capVal(capPlant(),S.dia>=SECA)+0.03*lv('rot')+0.02*lv('conv')+0.005*lv('peao')+0.01*lv('mrac')+(lv('zoo')?0.02:0)+0.02*lv('dieta');
  const seca=S.dia>=SECA; m*=(S.supEf||1);
- if(seca) m*=Math.min(1,0.8+0.04*lv('form')); else m*=1.12;
+ if(seca) m*=Math.min(1,0.7+0.04*lv('form')); else m*=1.12;
  for(const md of S.mods) if(S.dia<md.ate) m*=md.f;
  return m;
 }
@@ -913,7 +915,9 @@ const rcBoi=b=>b.rc||0.52;
 const convLote=()=>1-(media(S.engorda,b=>b.cv||50)-50)/600;
 const rustLote=()=>media(S.engorda,b=>b.ru||50);
 const fertPasto=()=>0.7*media(usoM(),a=>caract(a)[2])+0.3*media(usoT(),a=>caract(a)[2]);
-function taxaPrenhez(){const fp=fertPasto(), p=[['Base do rebanho',0.8],['Seleção de matrizes',0.02*lv('sel')],['Exame andrológico',0.015*lv('andro')],[`Fertilidade do pasto (média ${Math.round(fp)})`,(fp-50)/1000],['Eventos e visita técnica',S.prenhezBonus||0]];
+// matrizes que passam a seca suplementadas chegam à estação de monta em melhor condição corporal
+function bonusSupPrenhez(){ const m=S.secaMed!=null?S.secaMed:(S.secaN?S.secaSoma/S.secaN:null); if(m==null) return 0; return Math.round(cl((m-1)*0.3-0.05,-0.05,0.10)*1000)/1000; }
+function taxaPrenhez(){const fp=fertPasto(), p=[['Base do rebanho',0.8],['Seleção de matrizes',0.02*lv('sel')],['Exame andrológico',0.015*lv('andro')],[`Fertilidade do pasto (média ${Math.round(fp)})`,(fp-50)/1000],['Eventos e visita técnica',S.prenhezBonus||0],['Suplementação na última seca',bonusSupPrenhez()]];
  return {taxa:cl(p.reduce((x,y)=>x+y[1],0),0,0.98),partes:p};}
 const AVAL=()=>[30,20,12][lv('adapt')];
 function toque(){
@@ -2045,7 +2049,7 @@ function abrirAjustes(k){
   <div class="tips">COMO ESTÁ INDO</div>
   <div class="zmsg" id="ajZoo"></div>
   <div style="font-size:13px">Última nota ${k==='a'?'das águas':'da seca'}: <b>${S.notas[k]||'ainda sem nota'}</b></div>
-  <div class="mut" style="font-size:12px;margin-top:6px">A faixa de ${quem} tem ±${w} pontos e sempre contém a fórmula certa. A fórmula certa muda uma vez por semana: <b>próxima mudança em ${quandoReceita()}</b>. A nota sai no fim da estação, e a cada ${AVAL()} dias de suplemento chega um comentário no diário.${lv('zoo')?'':' Contrate o zootecnista para faixas menores e comentários mais claros.'}</div>
+  <div class="mut" style="font-size:12px;margin-top:6px">A faixa de ${quem} tem ±${w} pontos e sempre contém a fórmula certa. A fórmula certa muda uma vez por semana: <b>próxima mudança em ${quandoReceita()}</b>. Sem suplemento, a seca corta 30% do ganho. Com nota A, o lote ganha 20% a mais nas águas e 56% a mais na seca; a seca bem suplementada também melhora a prenhez das matrizes no ano seguinte. A nota sai no fim da estação, e a cada ${AVAL()} dias de suplemento chega um comentário no diário.${lv('zoo')?'':' Contrate o zootecnista para faixas menores e comentários mais claros.'}</div>
   <div id="ajConf"></div>
   <div class="row"><button id="ajNorm">Ajustar para 100%</button><button class="pri" id="ajSalvar">Salvar receita</button></div>
  </div></div></div></div>`;
