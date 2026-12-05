@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 20:58">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:00">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -581,6 +581,7 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .ajuda{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#3A2614;border:1px solid #6E4A2E;color:var(--sun);font:700 12px Rubik,sans-serif;vertical-align:middle;cursor:help;margin-left:4px}
 .ajuda:hover:after,.ajuda:focus:after{content:attr(data-dica);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:260px;padding:10px 12px;background:#120C08;border:1px solid #6E4A2E;border-radius:6px;color:var(--ink);font:400 13px/1.45 Rubik,sans-serif;text-align:left;z-index:5;box-shadow:0 6px 18px #000a}
 #nomeOv{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.9);backdrop-filter:blur(3px);padding:20px}#nomeOv .card{max-width:460px;width:100%}
+.capVazio{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left;padding:14px;min-height:150px;height:calc(100% - 8px);margin-top:8px;box-sizing:border-box;border:2px dashed #6E4A2E;border-radius:8px;background:#1F150E;color:var(--ink);cursor:pointer;font:inherit}.capVazio:hover{border-color:var(--sun)}.capVazio b{font-size:15px}.capVazio span{font-size:12px;color:var(--mut);line-height:1.4}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -876,7 +877,7 @@ function coletar(){
  S.portV=0;
  for(const k of ['rem','verm','mat']) S.est[k]+=S.port[k]||0;
  for(const [i] of INGS) addIng(i,(S.port[i]||0)*25);
- for(const t of [0,1,2,3]){const q=t?S.port['cap'+t]||0:S.port.cap||0; for(let i=0;i<q;i++) S.capC.push(novoCapim(t));} if(!capPlant()) plantarMelhor(); S.port={rem:0,verm:0,mat:0,cap:0,cap1:0,cap2:0,cap3:0,sal:0,milho:0,soja:0,ureia:0}; if(S.auto.capim) autoCapim();
+ for(const t of [0,1,2,3]){const q=t?S.port['cap'+t]||0:S.port.cap||0; for(let i=0;i<q;i++) S.capC.push(novoCapim(t));} if(!capPlant()&&!S.capVazio) plantarMelhor(); S.port={rem:0,verm:0,mat:0,cap:0,cap1:0,cap2:0,cap3:0,sal:0,milho:0,soja:0,ureia:0}; if(S.auto.capim) autoCapim();
  addLog(`Você coletou ${t} itens da porteira.`,'g');
  if(S.esperando){S.esperando=false;viagem();}
 }
@@ -1180,7 +1181,7 @@ function fundirCapGrade(ids){
  S.capC=S.capC.filter(c=>!ids.includes(c.id)); S.capC.push(n); if(ids.includes(S.capP)) S.capP=n.id; n._fx={ok,t0:cen.t,pulo,mud};
  addLog(`Melhoramento do capim${ok?'':' não evoluiu'}${pulo?' (assistido, pulou uma raridade)':''}: ${ok?'nasceu':'ficou'} ${CAPN[t]} ${TIERS[t][0]}${mud.length?'; '+mud.join('; '):', com as características do capim central'}.`,'g');
  return n;}
-function autoCapim(){ for(let k=0;k<5;k++){ for(;;){ const l=S.capC.filter(c=>c.t===k&&c.id!==S.capP&&!capSlots.includes(c.id)).sort((a,b)=>capScore(b)-capScore(a)); if(l.length<9) break; const r=l.slice(-8).map(c=>c.id); fundirCapGrade(r.slice(0,4).concat([l[0].id],r.slice(4))); } } if(S.capP==null||!capPlant()) plantarMelhor();}
+function autoCapim(){ for(let k=0;k<5;k++){ for(;;){ const l=S.capC.filter(c=>c.t===k&&c.id!==S.capP&&!capSlots.includes(c.id)).sort((a,b)=>capScore(b)-capScore(a)); if(l.length<9) break; const r=l.slice(-8).map(c=>c.id); fundirCapGrade(r.slice(0,4).concat([l[0].id],r.slice(4))); } } if(!S.capVazio&&(S.capP==null||!capPlant())) plantarMelhor();}
 function capimSvg(tc){return `<svg viewBox="0 0 16 16" width="88" height="88" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="13" width="14" height="3" fill="#5A3B22"/><rect x="1" y="13" width="14" height="1" fill="#7A5434"/><rect x="2" y="7" width="1" height="6" fill="#2E8B4E"/><rect x="3" y="4" width="1" height="9" fill="#3FBF5F"/><rect x="4" y="8" width="1" height="5" fill="#2E8B4E"/><rect x="5" y="2" width="1" height="11" fill="#4CC07A"/><rect x="6" y="5" width="1" height="8" fill="#3FBF5F"/><rect x="7" y="1" width="1" height="12" fill="#6FD98F"/><rect x="8" y="3" width="1" height="10" fill="#4CC07A"/><rect x="9" y="6" width="1" height="7" fill="#2E8B4E"/><rect x="10" y="2" width="1" height="11" fill="#3FBF5F"/><rect x="11" y="5" width="1" height="8" fill="#4CC07A"/><rect x="12" y="8" width="1" height="5" fill="#2E8B4E"/><rect x="13" y="4" width="1" height="9" fill="#3FBF5F"/><rect x="14" y="9" width="1" height="4" fill="#2E8B4E"/><rect x="7" y="0" width="1" height="1" fill="${tc}"/><rect x="5" y="1" width="1" height="1" fill="${tc}"/><rect x="10" y="1" width="1" height="1" fill="${tc}"/><rect x="3" y="3" width="1" height="1" fill="${tc}"/><rect x="13" y="3" width="1" height="1" fill="${tc}"/></svg>`;}
 const pips=c=>Object.entries(c.tr).map(([k,l])=>`<i class="cpip ${TRC[k].bom?'b':'m'}" title="${TRC[k].n}">${TRC[k].bom?'▲':'▼'}${l>1?ROM[l]:''}</i>`).join('');
 function capimCard(c,modo){const [tn,tc]=TIERS[c.t], pasto=S.capP===c.id, grade=capSlots.includes(c.id);
@@ -1252,7 +1253,8 @@ function mostrarTipCap(c,x,y){
 document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-capid]'); if(!el||capDrag) return; const id=+el.dataset.capid; if('cap'+id===tipId) return; esconderTip(); const x=e.clientX,y=e.clientY; tipId='cap'+id; tipT=setTimeout(()=>{const c=capById(id); if(c&&tipId==='cap'+id) mostrarTipCap(c,x,y);},350);});
 document.addEventListener('mouseout',e=>{const el=e.target.closest&&e.target.closest('[data-capid]'); if(el&&!el.contains(e.relatedTarget)) esconderTip();});
 function capPorNaGrade(id){const c=capById(id); if(!c||c.id===S.capP) return; const k=Math.min(4,repTier); if(c.t!==k) return; if(capSlots.includes(id)) return; const i=capSlots[4]==null?4:capSlots.indexOf(null); if(i>=0) capSlots[i]=id;}
-function plantar(id){const c=capById(id); if(!c) return; capSlots=capSlots.map(x=>x===id?null:x); S.capP=id; addLog(`${CAPN[c.t]} ${TIERS[c.t][0]} plantado no pasto: +${f1(capScore(c)*100)}% de ganho na média do ano.`,'g');}
+function deixarSemCapim(){ if(S.capP==null&&S.capVazio) return; S.capP=null; S.capVazio=true; addLog('O pasto de engorda ficou sem capim plantado: o ganho volta ao do pasto nativo e todas as cartas ficam livres para o melhoramento.','y'); }
+function plantar(id){const c=capById(id); if(!c) return; capSlots=capSlots.map(x=>x===id?null:x); S.capP=id; S.capVazio=false; addLog(`${CAPN[c.t]} ${TIERS[c.t][0]} plantado no pasto: +${f1(capScore(c)*100)}% de ganho na média do ano.`,'g');}
 function vFaz(){
  const t=T(), proj=projecao(), ch=slots.filter(Boolean).length;
  const disp=repSx==='C'?0:S.anim.filter(a=>a.sexo===repSx&&a.tier===repTier&&!a.uso).length;
@@ -1831,7 +1833,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#capF1')){const ids=capSlots.slice(), antes=ids.map(id=>capimCard(capById(id),'ver')), geo=geoGrade('.g9slots'); const n=fundirCapGrade(ids); capSlots=Array(9).fill(null); if(n) animCap(n,antes,geo); salvar();render(true);return;}
  if(e.target.closest('#capLimpa')){capSlots=Array(9).fill(null); render(true); return;}
  if(e.target.closest('#capAuto')){const k=Math.min(4,repTier); const l=S.capC.filter(c=>c.t===k&&c.id!==S.capP).sort((a,b)=>capScore(b)-capScore(a)); const fix=capSlots.filter(Boolean); let cen=capSlots[4]||l[0].id; const resto=l.filter(c=>c.id!==cen&&!fix.includes(c.id)).reverse(); capSlots=capSlots.map((id,i)=>i===4?cen:id||null); for(let i=0;i<9;i++) if(!capSlots[i]) capSlots[i]=resto.shift().id; render(true); const ids=capSlots.slice(), antes=ids.map(id=>capimCard(capById(id),'ver')), geo=geoGrade('.g9slots'); const n=fundirCapGrade(ids); capSlots=Array(9).fill(null); if(n) animCap(n,antes,geo); salvar(); render(true); return;}
- if(e.target.closest('#capP')){plantarMelhor(); const c=capPlant(); if(c) plantar(c.id); salvar();render(true);return;}
+ if(e.target.closest('#capP')){S.capVazio=false; plantarMelhor(); const c=capPlant(); if(c) plantar(c.id); salvar();render(true);return;}
  const mt=e.target.closest('[data-mt]'); if(mt){manSub=mt.dataset.mt==='peao'?'estoque':mt.dataset.mt;render(true);return;}
  if(e.target.closest('#coletar')){coletar();salvar();render(true);return;}
  const sb=e.target.closest('[data-sub]'); if(sb){plSub=sb.dataset.sub;render(true);return;}
@@ -1971,7 +1973,7 @@ function engInfo(){const pm=S.engorda.length?S.engorda.reduce((s,b)=>s+b.peso,0)
  return `<dl class="kv"><dt>Bois no pasto</dt><dd>${S.engorda.length} / ${capEng()}</dd><dt>Peso médio</dt><dd>${pm.toFixed(0)} kg</dd><dt>GMD do lote (30 dias)</dt><dd>${S.gmdHist&&S.gmdHist.length?(S.gmdHist.reduce((x,y)=>x+y,0)/S.gmdHist.length).toFixed(2).replace('.',','):'–'} kg/dia</dd><dt>Arrobas hoje</dt><dd>${arr.toFixed(0)} @</dd><dt>Projeção na venda</dt><dd>${projecao().toFixed(0)} @</dd><dt>Preço da arroba</dt><dd><span class="moev">${MOEDA}${(PRECO*S.precoMult).toFixed(1).replace('.',',')}</span></dd><dt>Venda</dt><dd>fim do ciclo (${ANO-S.dia} dias)</dd><dt>Nascidos esperando vaga</dt><dd>${S.proxBois.length}</dd><dt>Suplemento</dt><dd>${S.form[estacao()].on?(S.supHoje?`ativo · ${diasForm(estacao(),1).total} dias`:'<span style="color:var(--bad)">parado: falta ingrediente</span>'):'desligado'}</dd><dt>Receita ideal muda em</dt><dd>${quandoReceita()}</dd><dt>Última nota</dt><dd>${S.notas.a||S.notas.s?`águas ${S.notas.a||'–'} · seca ${S.notas.s||'–'}`:'–'}</dd></dl>${(S.zooMsg||{})[estacao()]?`<div class="zmsg ${S.zooMsg[estacao()].ok?'ok':'at'}" style="margin-top:8px"><b>${S.zooMsg[estacao()].quem}, em ${S.zooMsg[estacao()].mes}:</b> “${S.zooMsg[estacao()].txt}.”</div>`:''}
  `;}
 function engCapim(){const c=capPlant(), seca=S.dia>=SECA;
- if(!c) return `<div class="ecap vazio2"><span class="ecapt">CAPIM PLANTADO</span><b>Nenhum capim no pasto</b><span class="mut">O peão traz cartas de capim nas viagens.</span>${S.capC&&S.capC.length?'<button class="pri" data-ecap="1">ESCOLHER CAPIM</button>':''}</div>`;
+ if(!c) return `<div class="ecap vazio2"><span class="ecapt">CAPIM PLANTADO</span><b>Nenhum capim no pasto</b><span class="mut">${S.capVazio?'Pasto nativo, sem bônus. Todas as cartas ficam livres para o melhoramento.':'O peão traz cartas de capim nas viagens.'}</span>${S.capC&&S.capC.length?'<button class="pri" data-ecap="1">ESCOLHER CAPIM</button>':''}</div>`;
  const [tn,tc]=TIERS[c.t], melhor=S.capC.slice().sort((a,b)=>capScore(b)-capScore(a))[0];
  return `<div class="ecap" style="--tc:${tc}"><span class="ecapt">CAPIM PLANTADO</span>
  <div class="ecapr"><div class="ecapi">${capimSvg(tc).replace('width="88" height="88"','width="56" height="56"')}</div>
@@ -1983,8 +1985,8 @@ function abrirCapimPasto(f='todas'){
  document.getElementById('modal').innerHTML=`<div class="modal"><div class="card pastoM capM" role="dialog" aria-label="Escolher o capim do pasto"><div class="pph"><span class="tag2">· CAPIM DO PASTO DE ENGORDA ·</span><span class="mut" style="font-size:13px">plantado: ${pl?CAPN[pl.t]+' '+TIERS[pl.t][0]+' · +'+f1(capScore(pl)*100)+'% na média do ano':'nenhum'}</span></div>
  <p class="mut" style="font-size:13px;margin:0 0 10px">Toque numa carta para plantar. Os melhores aparecem primeiro, pela média de ganho no ano. Passe o mouse para ver as características.</p>
  <div class="row" style="margin-top:0"><select id="capPf" aria-label="Filtrar raridade"><option value="todas">TODAS AS RARIDADES (${S.capC.length})</option>${TIERS.map((t,i)=>`<option value="${i}" ${f==String(i)?'selected':''}>${t[0]} (${capN(i)})</option>`).join('')}</select>${tot>60?`<span class="mut">mostrando 60 de ${tot}</span>`:''}</div>
- <div class="pgrid capgrid">${l.map(c=>`<div data-cappick="${c.id}">${capimCard(c,'ver')}</div>`).join('')||'<p class="mut">Nenhuma carta.</p>'}</div></div></div>`;}
-document.getElementById('modal').addEventListener('click',e=>{ if(!document.querySelector('.capM')) return; const k=e.target.closest('[data-cappick]'); if(!k) return; plantar(+k.dataset.cappick); salvar(); document.getElementById('modal').innerHTML=''; esconderTip(); render(true); refreshEngCap(); toast('Capim plantado no pasto de engorda'); });
+ <div class="pgrid capgrid">${pl?`<button type="button" class="capVazio" data-capvazio="1"><b>Sem capim</b><span>Deixar o pasto vazio. Ganho de pasto nativo e todas as cartas livres para o melhoramento.</span></button>`:''}${l.map(c=>`<div data-cappick="${c.id}">${capimCard(c,'ver')}</div>`).join('')||'<p class="mut">Nenhuma carta.</p>'}</div></div></div>`;}
+document.getElementById('modal').addEventListener('click',e=>{ if(!document.querySelector('.capM')) return; if(e.target.closest('[data-capvazio]')){deixarSemCapim(); salvar(); document.getElementById('modal').innerHTML=''; esconderTip(); render(true); refreshEngCap(); return;} const k=e.target.closest('[data-cappick]'); if(!k) return; plantar(+k.dataset.cappick); salvar(); document.getElementById('modal').innerHTML=''; esconderTip(); render(true); refreshEngCap(); toast('Capim plantado no pasto de engorda'); });
 document.getElementById('modal').addEventListener('change',e=>{ if(e.target.id==='capPf') abrirCapimPasto(e.target.value); });
 document.addEventListener('click',e=>{ if(e.target.closest('[data-ecap]')) abrirCapimPasto(); });
 function refreshEngCap(){const el=document.getElementById('engCap'); if(el) el.innerHTML=engCapim();}
