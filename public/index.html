@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:19">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:56">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -602,6 +602,38 @@ select.aberto{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .gcap{position:relative;height:12px;border-radius:6px;background:#120C08;border:1px solid #3E2A1C;overflow:hidden;display:flex;margin-top:6px}.gcap i{display:block;height:100%;background:var(--grass)}.gcap i.porta{background:repeating-linear-gradient(135deg,#6FBF5A88 0 5px,#6FBF5A33 5px 10px)}
 .gcapl{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut);margin-top:6px}
 .gitem.g3{grid-template-columns:minmax(110px,1.2fr) minmax(90px,1fr) minmax(120px,1.1fr)}
+#ctPran{position:fixed;left:max(1.2vw,10px);z-index:7;max-width:calc(100vw - 28px)}
+body.temCt .wrap{padding-top:60px}
+.ctBotao{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:linear-gradient(#5A3B24,#3A2516);border:2px solid #1A100A;box-shadow:inset 0 1px 0 #ffffff25,0 3px 0 #1A100A,0 6px 14px #0008;color:#F2E8DA;font:700 13px Rubik,sans-serif;cursor:pointer}
+.ctBotao:hover{border-color:var(--sun)}.ctBotao em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--sun);color:#1A100A;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.ctMinis{display:flex;flex-direction:column;gap:3px;width:60px}
+.ctPainel{width:420px;max-width:calc(100vw - 28px);max-height:calc(100vh - 140px);overflow:auto;padding:14px;border-radius:10px;background:#1E140D;border:3px solid #5A3B24;box-shadow:0 10px 30px #000c}
+.ctHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ctHead b{display:block;font:700 16px Rubik,sans-serif;color:#F2E8DA}.ctHead span{font-size:12px;color:var(--mut)}
+.ctMin{min-height:30px;width:32px;padding:0;font-size:18px}
+.ctFaixas{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px;font-size:11px;color:var(--mut)}.ctFaixas i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ctSec{font:700 11px Rubik,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.ctGrid{display:flex;flex-direction:column;gap:8px}.ctGrid.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ctCard{padding:10px 12px;border-radius:8px;background:#2A1D13;border:1px solid #3E2A1C;border-left:4px solid #6FBF5A}
+.ctCard.d-m{border-left-color:#E8A23A}.ctCard.d-d{border-left-color:#E0604A}.ctCard.fixo{box-shadow:0 0 0 1px var(--sun) inset}
+.ctTop{display:flex;align-items:center;gap:8px}.ctDif{font:700 10px Rubik,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.ctPremio{margin-left:auto;font:700 12px Rubik,sans-serif;color:var(--sun)}
+.ctSelo{margin-left:auto;font:700 10px Rubik,sans-serif;letter-spacing:.5px;padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}.ctSelo.nada{--c:#9A8A7A}
+.ctPino{min-height:26px;width:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:transparent!important;border:1px solid #4A3524!important;box-shadow:none!important;color:var(--mut)}.ctPino.on{color:var(--sun);border-color:var(--sun)!important}
+.ctNome{display:block;margin-top:4px;font-size:14px;color:#F2E8DA}.ctCli{display:block;font-size:11px;color:var(--mut)}
+.ctDesc{font-size:12px;margin:6px 0 8px;line-height:1.45}
+.ctBar{position:relative;height:10px;border-radius:5px;background:#120C08;border:1px solid #3E2A1C;overflow:hidden}.ctBar i{display:block;height:100%;transition:width .4s}.ctBar b{position:absolute;top:0;bottom:0;width:1px;background:#F2E8DA55}
+.ctBar.mini{height:5px;border-radius:3px}
+.ctNum{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:5px}.ctMulta{color:#F2A08A}
+.ctAcoes{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.ctAcoes .pri{min-height:32px;padding:0 16px}
+.ctLink{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mut);font-size:11px;padding:0;min-height:0;text-decoration:underline}
+.ctPerigo{background:#7A2A1E!important;color:#fff!important}.ctAviso{font-size:11px;color:#F2A08A;flex-basis:100%}
+.ctTravas{margin:12px 0 0;padding-left:18px;font-size:12px;color:var(--mut);line-height:1.5}.ctTravas b{color:var(--ink)}
+.ctRegra{font-size:11px;color:var(--mut);margin:12px 0 0;line-height:1.5}.ctVazio{font-size:12px}
+#ctFix{position:fixed;right:max(2vw,14px);bottom:16px;z-index:7;display:flex;flex-direction:column;gap:8px;width:260px}
+.ctMiniCard{padding:8px 10px;border-radius:8px;background:#1E140DEE;border:2px solid #5A3B24;border-left:4px solid #6FBF5A;box-shadow:0 6px 18px #000a}.ctMiniCard.d-m{border-left-color:#E8A23A}.ctMiniCard.d-d{border-left-color:#E0604A}
+.ctMiniCard b{font-size:13px;color:#F2E8DA}.ctMiniCard>span{display:block;font-size:11px;color:var(--mut);margin-top:4px}.ctMiniCard .ctBar{margin-top:6px}
+.ctPagina{padding:16px}.ctTab{width:100%;border-collapse:collapse;font-size:13px}.ctTab th{text-align:left;font:600 11px Rubik,sans-serif;color:var(--mut);padding:6px;border-bottom:1px solid #3E2A1C}.ctTab td{padding:6px;border-bottom:1px dashed #2E2016}.ctTab .pos{color:var(--grass)}.ctTab .neg{color:#F2A08A}
+@media(max-width:700px){#ctFix{width:200px}}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -674,7 +706,7 @@ const DIA_TOQUE=150, DIA_PARTO=320, ANO=365, SECA=182, PRECO=30;
 const ITEM={rem:'Remédio',verm:'Vermífugo',mat:'Material de cerca'};
 const EV_ID=n=>EVS.findIndex(e=>e[0]===n);
 const SK={
- eventos:[['cal','Calendário de manejo',3,0,250,'+1 vaga por estação no calendário'],['prev','Prevenção sanitária',5,0,400,'-8% de chance de carrapato, verminose e tristeza'],['farm','Farmácia',5,0,550,'remédios do estoque cortam +8% do dano'],['contr','Contrato de venda',3,1,800,'protege 1/3 do lote da arroba em baixa por nível'],
+ eventos:[['cal','Calendário de manejo',3,0,250,'+1 vaga por estação no calendário'],['prev','Prevenção sanitária',5,0,400,'-8% de chance de carrapato, verminose e tristeza'],['farm','Farmácia',5,0,550,'remédios do estoque cortam +8% do dano'],['contr','Carteira de clientes',3,1,800,'+1 contrato ativo e +1 oferta por dia'],['ctrm','Contratos com frigoríficos',1,0,400,'libera os contratos médios no quadro'],['ctrd','Contratos de exportação',1,1,550,'libera os contratos difíceis no quadro'],
   ['seguro','Seguro rural',3,0,550,'devolve 30% do valor de cada boi morto e corta 15% do dano de queimada'],['quar','Quarentena',2,0,800,'animal doente fica separado do lote: -15% de dano sanitário'],['amort','Rebaixamento amortecido',1,2,2450,'uma vez em cada fazenda, ficar abaixo do mínimo não rebaixa']],
  pasto:[['rot','Pastejo rotacionado',5,0,250,'+3% de ganho de peso'],['adub','Correção e adubação',5,0,400,'+2 vagas no pasto de engorda'],['sup','Suplementação',3,0,550,'+20% de chance de o peão trazer um item a mais'],['conv','Conversão alimentar',5,1,800,'+2% de ganho com o mesmo pasto'],
   ['faro','Faro de campo',3,0,550,'+1 carta de capim por viagem e mais chance de Incomum e Raro']],
@@ -687,7 +719,7 @@ const SK={
   ['androav','Andrológico avançado',3,1,550,'touro de índice 60 ou mais gera bezerros com +1,5 de índice (aptos e bois de engorda)'],['semen','Banco de sêmen',2,1,2450,'guarda o sêmen do melhor touro aposentado para usar no IATF'],['fassist','Fusão assistida',10,2,2850,'+1% de chance por nível de a fusão pular uma raridade']]
 };
 const LINHAS={
- eventos:[{keys:['cal','prev','farm','contr'],off:0},{keys:['seguro','quar','amort'],from:'prev',off:130}],
+ eventos:[{keys:['cal','prev','farm','contr'],off:0},{keys:['seguro','quar','amort'],from:'prev',off:130},{keys:['ctrm','ctrd'],from:'cal',off:-130}],
  pasto:[{keys:['rot','adub','sup','conv'],off:0},{keys:['faro'],from:'adub',off:130}],
  mao:[{keys:['peao','mrac','galpao','carroca','negoc','frete','silo','alarme','coleta'],off:0},{keys:['zoo','expf','form','dieta','adapt'],off:-150},{keys:['vet','vac','andro','ins'],off:150}],
  gen:[{keys:['sel','aptm','aptt','iatf','aval'],off:0},{keys:['androav','semen','fassist'],from:'aptm',off:-130}]};
@@ -745,6 +777,7 @@ const capEng=()=>T().engorda+2*lv('adub')+(S&&S.capC?capTr('lota'):0);
 function agendar(){
  S.evs=[];
  for(const e of EVS){
+  if(e[0]==='Arroba em baixa') continue;
   let ch=e[2]/100; if(e[5]==='san') ch*=(1-0.08*lv('prev'))*(1-0.06*lv('vac'));
   if(R()<ch){const [a,b]=e[4]==='a'?[5,175]:e[4]==='s'?[190,355]:[5,355]; S.evs.push({i:EVS.indexOf(e),dia:Math.floor(a+R()*(b-a)),feito:false});}
  }
@@ -795,10 +828,11 @@ function passoSup(){
  }
  if(falta){ fimAdapt(); if(S.supAviso!==k+S.ano){S.supAviso=k+S.ano; addLog(`Acabou ${falta[1].toLowerCase()} no galpão: o suplemento parou até o peão trazer mais.`,'b');} return;}
  for(const [i] of INGS) useIng(i,need[i]);
+ if(need.ureia>0){S.cf=S.cf||{}; S.cf.ureia=true;}
  const nota=notaForm(k); S.supHoje=nota; S.supDias[k]=(S.supDias[k]||0)+1;
  S.supEf+=(alvoSup(nota,k==='s')-S.supEf)/DA;
  const id=S.ideal[k];
- if(f.ureia>id.ureia+10&&!S.intox){S.intox=true; efeitoGanho(-0.10); let morte=''; if(S.engorda.length>1&&R()<0.5){const b=S.engorda.pop();morte=' e um boi morreu'; if(lv('seguro')){const v=Math.round(b.peso*rcBoi(b)/15*PRECO*S.precoMult*0.3*lv('seguro')); S.ouro+=v; morte+=` (o seguro devolveu ¤${fmt(v)})`;}} addLog(`Intoxicação por ureia no pasto de engorda: o ganho caiu${morte}. Ureia demais na fórmula.`,'b');}
+ if(f.ureia>id.ureia+10&&!S.intox){S.intox=true; S.cf=S.cf||{}; S.cf.intox=true; efeitoGanho(-0.10); let morte=''; if(S.engorda.length>1&&R()<0.5){const b=S.engorda.pop();morte=' e um boi morreu'; if(lv('seguro')){const v=Math.round(b.peso*rcBoi(b)/15*PRECO*S.precoMult*0.3*lv('seguro')); S.ouro+=v; morte+=` (o seguro devolveu ¤${fmt(v)})`;}} addLog(`Intoxicação por ureia no pasto de engorda: o ganho caiu${morte}. Ureia demais na fórmula.`,'b');}
  if(f.milho>id.milho+15&&!S.acid){S.acid=true; efeitoGanho(-0.05); addLog('Acidose no lote: milho demais na fórmula, os bois comeram menos pasto.','b');}
  if(S.supDias[k]%AVAL()===0) dicaZoo(k);
 }
@@ -851,8 +885,9 @@ function resolver(i,escolha){
   if(e[0]==='Queimada'&&capTr('rebrota')){red=1-(1-red)*(1-0.2*capTr('rebrota')); nota=nota||'o capim rebrotou rápido';}
   ef*=1-red;
  }
+ if(e[5]==='san'&&ef<-0.0005){S.cf=S.cf||{}; S.cf.sanit=true;}
  if(e[1]==='ganho'){efeitoGanho(ef);}
- else if(e[1]==='preco'){ if(e[3]<0) ef*=1-Math.min(1,lv('contr')/3); if(i===EV_ID('Comprador visitante')&&escolha==='recusar') ef=0; S.precoMult*=1+ef; nota=nota||(ef?'vale para a venda deste ciclo':'você recusou');}
+ else if(e[1]==='preco'){ if(i===EV_ID('Comprador visitante')&&escolha==='recusar'){nota='você recusou';} else { ctEspecial(i===EV_ID('Comprador visitante')?'visit':'alta'); nota='apareceu uma oferta especial no quadro de contratos'; } }
  else if(e[1]==='vida'){ if(!lv('vet')&&red<0.5){const al=S.anim.filter(a=>a.uso);const a=al[Math.floor(R()*al.length)];if(a){a.vida=Math.max(1,a.vida-1);nota=`${a.nome} perdeu 1 ciclo de vida útil`;}} else nota=nota||'sem perdas';}
  else if(e[1]==='gemeos'){S.gemeos++;nota='1 nascimento a mais na parição';}
  else if(e[1]==='destaque'){S.destaque++;nota='um apto vai nascer acima dos pais';}
@@ -961,10 +996,90 @@ function alocar(){
   else for(const a of lista){ if(a.idx<=teto&&k<cap){a.uso=true;k++;} else a.uso=false; }
  }
 }
+// ================= CONTRATOS =================
+// Quadro diário (vira à meia-noite de Brasília). As entregas se acumulam ao longo do dia: a cada venda,
+// os bois que cumprem a exigência vão para os contratos ativos. Na virada, entra o bônus da faixa alcançada.
+const CT_FAIXAS=[['Bronze',0.40,0.25,'#C98B4E'],['Prata',0.65,0.50,'#C9CED6'],['Ouro',0.85,0.75,'#F2C230'],['Platina',1,1,'#8FE0DC']];
+const CT_DIF={f:'Fácil',m:'Médio',d:'Difícil'};
+const CT_MULTA=0.12;
+const ctN=x=>Math.max(1,Math.round(x));
+// biblioteca: un = 'arr' (arrobas), 'bois' (cabeças) ou 'vendas' (lotes que cumprem a exigência)
+const CTL=[
+ // fáceis
+ {id:'acougue',nome:'Açougue da cidade',cli:'Casa de carnes do centro',dif:'f',un:'arr',bonus:0.07,meta:r=>r.arr*10.8,desc:()=>'Arrobas de qualquer boi.'},
+ {id:'feira',nome:'Feira do produtor',cli:'Associação da feira de sábado',dif:'f',un:'bois',bonus:0.06,meta:r=>r.bois*10.8,desc:()=>'Bois de qualquer peso.'},
+ {id:'bairro',nome:'Mercado de bairro',cli:'Mercadinho Bom Preço',dif:'f',un:'bois',bonus:0.09,meta:r=>r.bois*5.4,par:r=>({pmax:Math.round(r.peso)}),boi:(b,p)=>b.peso<=p.pmax,desc:p=>`Bois leves, até ${p.pmax} kg (carne macia para o balcão).`},
+ {id:'bemestar',nome:'Bem-estar animal',cli:'Rede de supermercados',dif:'f',un:'vendas',bonus:0.06,meta:()=>9,lote:L=>!L.morte,desc:()=>'Vendas de lotes sem nenhuma morte nem intoxicação no ciclo.'},
+ {id:'coop',nome:'Cooperativa regional',cli:'Cooperativa dos pecuaristas',dif:'f',un:'vendas',bonus:0.07,meta:()=>8,lote:L=>L.cheio,desc:()=>'Vendas com o pasto de engorda pelo menos 75% ocupado.'},
+ // médios
+ {id:'pesado',nome:'Frigorífico regional',cli:'Frigorífico Vale Verde',dif:'m',un:'bois',bonus:0.16,meta:r=>r.bois*7.2,par:r=>({pmin:Math.round(r.peso*1.03/5)*5}),boi:(b,p)=>b.peso>=p.pmin,ord:b=>-b.peso,desc:p=>`Bois pesados, com ${p.pmin} kg ou mais.`},
+ {id:'padrao',nome:'Lote padronizado',cli:'Atacadista de carnes',dif:'m',un:'vendas',bonus:0.14,meta:()=>7,lote:L=>L.unif>=0.70,desc:()=>'Vendas em que 70% dos bois ficam a até 25 kg do peso médio do lote.'},
+ {id:'desemp',nome:'Desempenho comprovado',cli:'Programa de carne de qualidade',dif:'m',un:'vendas',bonus:0.16,meta:()=>7,par:r=>({gmd:Math.round(r.gmd*1.03*100)/100}),lote:(L,p)=>L.gmd>=p.gmd,desc:p=>`Vendas com ganho médio do lote de ${String(p.gmd).replace('.',',')} kg/dia ou mais.`},
+ {id:'pasto',nome:'Boi de pasto',cli:'Empório de produtos naturais',dif:'m',un:'arr',bonus:0.14,meta:r=>r.arr*9.0,lote:L=>L.semUreia,desc:()=>'Arrobas de lotes tratados sem ureia no suplemento durante o ciclo.'},
+ {id:'rastreado',nome:'Boi rastreado',cli:'Frigorífico Serra Alta',dif:'m',un:'arr',bonus:0.14,meta:r=>r.arr*9.0,lote:L=>L.rastreado,desc:()=>'Arrobas de lotes com o calendário de manejo todo preenchido e cumprido no ciclo.'},
+ {id:'faixa',nome:'Boi do padrão',cli:'Frigorífico Bom Retiro',dif:'m',un:'bois',bonus:0.15,meta:r=>r.bois*7.2,par:r=>({pa:Math.round((r.peso-30)/5)*5,pb:Math.round((r.peso+30)/5)*5}),boi:(b,p)=>b.peso>=p.pa&&b.peso<=p.pb,desc:p=>`Bois entre ${p.pa} e ${p.pb} kg, o tamanho que a desossa quer.`},
+ // difíceis
+ {id:'premium',nome:'Frigorífico premium',cli:'Casa de carnes nobres',dif:'d',un:'bois',bonus:0.25,meta:r=>r.bois*4.5,par:r=>({rc:Math.round(Math.max(52.4,Math.min(54,r.rc*100+0.25))*10)/10}),boi:(b,p)=>b.rc*100>=p.rc,ord:b=>-b.rc,desc:p=>`Bois com rendimento de carcaça de ${String(p.rc).replace('.',',')}% ou mais.`},
+ {id:'export',nome:'Exportação',cli:'Trading de carne para o exterior',dif:'d',un:'bois',bonus:0.35,meta:r=>r.bois*3.6,par:r=>({pmin:Math.round(r.peso*1.03/5)*5,rc:Math.round(Math.max(52.2,Math.min(53.6,r.rc*100))*10)/10}),lote:L=>!L.sanit,boi:(b,p)=>b.peso>=p.pmin&&b.rc*100>=p.rc,ord:b=>-b.peso,desc:p=>`Bois com ${p.pmin} kg ou mais e rendimento de ${String(p.rc).replace('.',',')}% ou mais, de lotes sem evento sanitário no ciclo.`},
+ {id:'entress',nome:'Entressafra',cli:'Frigorífico Rio Vermelho',dif:'d',un:'arr',bonus:0.28,peso:0.6,meta:r=>r.arr*7.2,lote:L=>L.secaBoa,desc:()=>'Arrobas de lotes que passaram a seca com suplemento bem acertado (nota B ou melhor).'},
+ {id:'genetica',nome:'Carne de genética',cli:'Marca de carne certificada',dif:'d',un:'bois',bonus:0.25,meta:r=>r.bois*4.5,par:r=>({ru:60,cv:58}),boi:(b,p)=>(b.cv||50)>=p.cv&&(b.ru||50)>=p.ru,desc:p=>`Bois com conversão alimentar ${p.cv}+ e rusticidade ${p.ru}+ (herdadas dos pais).`},
+ {id:'campeao',nome:'Lote campeão',cli:'Exposição de gado de corte',dif:'d',un:'vendas',bonus:0.3,meta:()=>5,par:r=>({gmd:Math.round(r.gmd*1.02*100)/100}),lote:(L,p)=>L.gmd>=p.gmd&&L.unif>=0.70,desc:p=>`Vendas com ganho médio de ${String(p.gmd).replace('.',',')} kg/dia ou mais e 70% dos bois padronizados.`},
+ {id:'verde',nome:'Carne sustentável',cli:'Selo de pecuária sustentável',dif:'d',un:'arr',bonus:0.28,meta:r=>r.arr*7.2,lote:L=>L.semUreia&&!L.sanit&&L.capim,desc:()=>'Arrobas de lotes sem ureia, sem evento sanitário e com capim plantado no pasto.'},
+ // especiais (vêm de eventos, não do sorteio)
+ {id:'alta',nome:'Frigorífico pagando mais',cli:'Oferta especial de hoje',dif:'f',un:'arr',bonus:0.15,esp:1,meta:r=>r.arr*9.0,desc:()=>'Arrobas de qualquer boi. A arroba subiu no mercado e o frigorífico quer volume.'},
+ {id:'visit',nome:'Comprador de fora',cli:'Oferta especial de hoje',dif:'m',un:'bois',bonus:0.15,esp:1,meta:r=>r.bois*5.4,par:r=>({pmin:Math.round(r.peso/5)*5}),boi:(b,p)=>b.peso>=p.pmin,ord:b=>-b.peso,desc:p=>`Bois com ${p.pmin} kg ou mais para um comprador de outro estado.`},
+];
+const ctTipo=id=>CTL.find(t=>t.id===id);
+function ctDia(){ if(globalThis.CT_DIA_FAKE) return globalThis.CT_DIA_FAKE(); return new Date(Date.now()-3*3600e3).toISOString().slice(0,10); }
+function ctVira(){ const d=new Date(Date.now()-3*3600e3); return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1)+3*3600e3; }
+function ctRng(seed){ let h=2166136261; for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i); h=Math.imul(h,16777619);} return ()=>{h+=0x6D2B79F5; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296;}; }
+function ctRef(){ const v=(S.vendas||[]).slice(-6); if(!v.length){const n=Math.max(8,S.engorda.length); return {bois:n,arr:n*14,peso:430,gmd:0.62,rc:0.52};}
+ const m=k=>v.reduce((a,x)=>a+x[k],0)/v.length; return {bois:m('bois'),arr:m('arr'),peso:m('peso'),gmd:m('gmd'),rc:m('rc')}; }
+const ctVagas=()=>2+lv('contr');
+const ctLiberado=d=>d==='f'||(d==='m'&&lv('ctrm')>0)||(d==='d'&&lv('ctrd')>0);
+function ctNovo(tp,r,seq){ const p=tp.par?tp.par(r):{}; const meta=ctN(tp.meta(r));
+ const arrMeta=tp.un==='arr'?meta:tp.un==='bois'?meta*r.arr/Math.max(1,r.bois):meta*r.arr;
+ return {id:S.ctr.dia+'-'+seq,t:tp.id,dif:tp.dif,p,meta,feito:0,valor:0,valorMeta:Math.round(arrMeta*PRECO),esp:!!tp.esp}; }
+function ctGerar(){ if(!S.semente) S.semente=Math.random().toString(36).slice(2);
+ const rng=ctRng(S.ctr.dia+':'+S.semente), r=ctRef(), of=[], usados=new Set(); let seq=0;
+ const tirar=d=>{ const pool=CTL.filter(t=>!t.esp&&t.dif===d&&!usados.has(t.id)); if(!pool.length) return; const tot=pool.reduce((a,t)=>a+(t.peso||1),0); let x=rng()*tot, tp=pool[0]; for(const t of pool){x-=(t.peso||1); if(x<=0){tp=t;break;}} usados.add(tp.id); of.push(ctNovo(tp,r,++seq)); };
+ for(let i=0;i<3;i++) tirar('f'); if(ctLiberado('m')) for(let i=0;i<2;i++) tirar('m'); if(ctLiberado('d')) tirar('d');
+ const lib=['f','m','d'].filter(ctLiberado); for(let i=0;i<lv('contr');i++) tirar(lib[Math.floor(rng()*lib.length)]);
+ S.ctr.ofertas=of; S.ctr.seq=seq; }
+function ctOk(){ if(!S.ctr) S.ctr={dia:'',ofertas:[],ativos:[],hist:[],seq:0}; if(!S.vendas) S.vendas=[]; if(!S.cf) S.cf={}; }
+function ctEspecial(id){ ctOk(); if(S.ctr.dia!==ctDia()) ctVirar(); const tp=ctTipo(id); if(!tp||S.ctr.ofertas.some(o=>o.t===id)||S.ctr.ativos.some(o=>o.t===id)) return; S.ctr.ofertas.unshift(ctNovo(tp,ctRef(),++S.ctr.seq)); }
+function ctFaixa(c){ const f=c.feito/c.meta; let fx=null; for(const x of CT_FAIXAS) if(f>=x[1]-1e-9) fx=x; return fx; }
+function ctFechar(c,porque){ const tp=ctTipo(c.t), fx=ctFaixa(c); let bonus=0, multa=0, extra='';
+ if(fx){ bonus=Math.round(c.valor*PRECO*tp.bonus*fx[2]); if(fx[0]==='Platina'){ if(c.dif==='d'){ S.capC.push(novoCapim(2)); extra=' e uma carta de capim Rara'; } else { const e=Math.round(c.valor*PRECO*0.02); bonus+=e; } } }
+ else if(c.dif==='d') multa=Math.round(c.valorMeta*CT_MULTA);
+ S.ouro+=bonus-multa;
+ S.ctr.hist.unshift({dia:S.ctr.dia,nome:tp.nome,dif:c.dif,faixa:fx?fx[0]:null,pc:Math.round(c.feito/c.meta*100),bonus,multa,porque}); S.ctr.hist=S.ctr.hist.slice(0,40);
+ addLog(fx?`Contrato ${tp.nome} fechado na faixa ${fx[0]} (${Math.round(c.feito/c.meta*100)}% da meta): bônus de ¤${fmt(bonus)}${extra}.`:multa?`Contrato ${tp.nome} fechado abaixo do bronze (${Math.round(c.feito/c.meta*100)}% da meta): multa de ¤${fmt(multa)}.`:`Contrato ${tp.nome} fechado sem chegar ao bronze (${Math.round(c.feito/c.meta*100)}% da meta).`,fx?'g':multa?'b':'y'); }
+function ctVirar(){ ctOk(); for(const c of S.ctr.ativos) ctFechar(c,'fim do dia'); S.ctr.ativos=[]; S.ctr.dia=ctDia(); ctGerar(); }
+function ctCheck(){ ctOk(); if(S.ctr.dia!==ctDia()) ctVirar(); }
+function ctAceitar(id){ ctCheck(); const i=S.ctr.ofertas.findIndex(o=>o.id===id); if(i<0||S.ctr.ativos.length>=ctVagas()) return false; const c=S.ctr.ofertas.splice(i,1)[0]; c.aceito=Date.now(); S.ctr.ativos.push(c); addLog(`Contrato aceito: ${ctTipo(c.t).nome}.`); return true; }
+function ctDesistir(id){ const i=S.ctr.ativos.findIndex(o=>o.id===id); if(i<0) return; const c=S.ctr.ativos.splice(i,1)[0]; ctFechar(c,'desistência'); }
+// resumo do lote vendido, usado pelos contratos
+function ctLote(bois){ const n=bois.length; if(!n) return null; const pesoM=bois.reduce((a,b)=>a+b.peso,0)/n;
+ const vagas=1+lv('cal'), cal=S.cal.a.length+S.cal.s.length, rastreado=cal>=Math.min(2*vagas,PREP.a.length+PREP.s.length)&&[...S.cal.a,...S.cal.s].every(k=>S.prepOk&&S.prepOk[k]);
+ return {n,pesoM,gmd:(pesoM-PESO0)/ANO,unif:bois.filter(b=>Math.abs(b.peso-pesoM)<=25).length/n,morte:!!(S.cf.morte||S.cf.intox),sanit:!!S.cf.sanit,semUreia:!S.cf.ureia,cheio:n>=0.75*capEng(),capim:S.capP!=null,rastreado,secaBoa:(S.secaN?S.secaSoma/S.secaN:1)>=1.2}; }
+function ctEntregar(bois){ ctCheck(); const L=ctLote(bois); if(!L) return;
+ const arrB=b=>b.peso*rcBoi(b)/15, livre=new Set(bois);
+ const geral=c=>{const t=ctTipo(c.t); return t.un!=='vendas'&&!t.boi&&!t.lote?1:0;};
+ const ordem=[...S.ctr.ativos].sort((a,b)=>(b.fix?1:0)-(a.fix?1:0)||geral(a)-geral(b)||(a.aceito||0)-(b.aceito||0));
+ for(const c of ordem){ const tp=ctTipo(c.t); if(c.feito>=c.meta) continue; if(tp.lote&&!tp.lote(L,c.p)) continue;
+  if(tp.un==='vendas'){ const rest=[...livre]; if(!rest.length) continue; c.feito++; c.valor+=rest.reduce((a,b)=>a+arrB(b),0); rest.forEach(b=>livre.delete(b)); continue; }
+  let cand=[...livre].filter(b=>!tp.boi||tp.boi(b,c.p)); if(tp.ord) cand.sort((x,y)=>tp.ord(x)-tp.ord(y));
+  for(const b of cand){ if(c.feito>=c.meta) break; const a=arrB(b); c.feito+=tp.un==='arr'?a:1; c.valor+=a; livre.delete(b); }
+  if(tp.un==='arr') c.feito=Math.min(c.meta,Math.round(c.feito*10)/10);
+ }
+ S.vendas.push({bois:L.n,arr:bois.reduce((a,b)=>a+arrB(b),0),peso:L.pesoM,gmd:L.gmd,rc:bois.reduce((a,b)=>a+rcBoi(b),0)/L.n}); S.vendas=S.vendas.slice(-10);
+}
 function fimCiclo(){
  const bois=S.engorda; let arr=0;
  for(const b of bois) arr+=b.peso*rcBoi(b)/15;
- const ouro=arr*PRECO*S.precoMult; S.ouro+=ouro; S.arrob=arr;
+ try{ctEntregar(bois);}catch(_){}
+ const ouro=arr*PRECO; S.ouro+=ouro; S.arrob=arr;
  addLog(`Venda: ${bois.length} bois, ${arr.toFixed(0)} arrobas, ¤${fmt(ouro)}.`,'g');
  // vida útil
  const sal=Math.round((300+60*lv('peao')+(lv('zoo')?800:0)+(lv('vet')?1000:0)+(lv('ins')?500:0))*(1+0.2*S.terra));
@@ -987,7 +1102,7 @@ function fimCiclo(){
  const cap=capEng(); S.engorda=S.proxBois.slice(0,cap); const sobra=S.proxBois.length-S.engorda.length;
  if(sobra>0){S.ouro+=sobra*120;addLog(`${sobra} animais não couberam na engorda e foram vendidos magros por ¤${fmt(sobra*120)}.`,'y');}
  fimEstacao('s');
- S.engorda.forEach(b=>b.peso=200); S.proxBois=[]; S.ano++; S.dia=0; S.primeira=false; S.pend=[]; S.prepOk={};
+ S.cf={}; S.engorda.forEach(b=>b.peso=200); S.proxBois=[]; S.ano++; S.dia=0; S.primeira=false; S.pend=[]; S.prepOk={};
  alocar(); agendar(); inicioEstacao('a');
 }
 // ---------- estoque com validade e perdas ----------
@@ -1096,7 +1211,7 @@ function ctipHtml(k,x){
  if(k.startsWith('fase:')){const [d,nm,desc]=FASE_DESC[k.slice(5)], falta=Math.ceil(d-S.dia);
   return `<b style="color:#F2C230">${nm}</b><div class="mut" style="font-size:12px;margin-top:4px">${dataDia(d)} · ${falta>0?`faltam ${falta} dias`:'já aconteceu neste ciclo'}</div><p style="margin:8px 0 0;font-size:13px">${desc}</p>`;}
  if(k.startsWith('ev:')){const ev=S.evs[+k.slice(3)]; if(!ev) return ''; const e=EVS[ev.i], bom=e[5]==='bom';
-  const base=e[1]==='ganho'?`${e[3]>0?'+':''}${e[3]}% no ganho de peso`:e[1]==='preco'?`${e[3]>0?'+':''}${e[3]}% no preço da arroba deste ciclo`:e[1]==='vida'?'pode tirar 1 ciclo de vida útil de um animal':e[1]==='gemeos'?'1 nascimento a mais na parição':e[1]==='destaque'?'um apto nasce acima dos pais':e[1]==='prenhez'?'+5% de prenhez na monta':'';
+  const base=e[1]==='ganho'?`${e[3]>0?'+':''}${e[3]}% no ganho de peso`:e[1]==='preco'?'traz uma oferta especial para o quadro de contratos':e[1]==='vida'?'pode tirar 1 ciclo de vida útil de um animal':e[1]==='gemeos'?'1 nascimento a mais na parição':e[1]==='destaque'?'um apto nasce acima dos pais':e[1]==='prenhez'?'+5% de prenhez na monta':'';
   return `<b style="color:${bom?'#9CEBB6':'#F2A08A'}">${esc(e[0])}</b><div class="mut" style="font-size:12px;margin-top:4px">${dataDia(ev.dia)} · ${bom?'evento bom':'problema'}</div><div class="tipr2"><span>Efeito sem tratar</span><span>${base}</span></div>${ev.res?`<div class="tipr2"><span>O que aconteceu</span><span>${esc(ev.res)}</span></div>`:S.pend.some(pp=>pp.i===ev.i)?'<div class="tipr2"><span>Situação</span><span>esperando sua decisão</span></div>':''}`;}
  if(k==='barra'){const d=Math.max(0,Math.min(ANO-1,x)), seca=d>=SECA; if(Math.abs(d-S.dia)<4) return ctipHtml('hoje');
   const evs=S.evs.filter(v=>v.feito&&Math.abs(v.dia-d)<6).map(v=>EVS[v.i][0]);
@@ -1605,6 +1720,8 @@ function infoSk(k){for(const [r] of RAMOS){const s=SK[r].find(x=>x[0]===k); if(s
 function nomeSk(k){const i=infoSk(k);return i?i.s[1]:k;}
 function bloqSk(k,minT){if(PAI[k]&&!lv(PAI[k])) return `Exige ${nomeSk(PAI[k])}`; return S.terra<2*minT?`Libera na Terra ${2*minT+1}`:(k==='iatf'&&!lv('ins'))?'Exige o Inseminador (Mão de obra)':(k==='semen'&&!lv('ins'))?'Exige o Inseminador (Mão de obra)':'';}
 function vHab(){
+ if(habTab==='ctr') return `<div class="ttabs"><button data-htab="hab" aria-selected="false">HABILIDADES</button><button data-soon2="Funcionários" aria-selected="false">FUNCIONÁRIOS</button><button data-htab="ctr" aria-selected="true">CONTRATOS</button></div>
+ <section class="pp ctPagina">${ctConteudo(true)}<div class="ctSec">Últimos contratos</div>${ctHist()}</section>`;
  const nodes=[], lines=[], D=150, P=92, pos={};
  const seg=(x1,y1,x2,y2,c,on)=>{const L=Math.min(x1,x2),T2=Math.min(y1,y2);lines.push(`<i class="tl${on?'':' off'}" style="--c:${c};left:${L}px;top:${T2}px;width:${Math.abs(x2-x1)||4}px;height:${Math.abs(y2-y1)||4}px"></i>`);};
  const no=(k,x,y,c)=>{pos[k]={x,y};const inf=infoSk(k),[,n,max,minT,base]=inf.s,l=lv(k),cost=Math.round(base*Math.pow(1.9,l)),bq=bloqSk(k,minT);
@@ -1626,7 +1743,7 @@ function vHab(){
  const t=T();
  nodes.push(`<div class="tcen"><span>${px([[3,3,10,2,'#F2C230'],[3,1,2,2,'#F2C230'],[7,0,2,3,'#F2C230'],[11,1,2,2,'#F2C230'],[4,6,8,8,'#A0442E'],[3,5,10,2,'#5A2418'],[6,9,4,5,'#3A1A12']])}</span><b>${esc(t.nome).toUpperCase()}</b><em>TERRA ${S.terra+1}</em></div>`);
  const rot={zoo:'ZOOTECNISTA',vet:'VETERINÁRIO',peao:'PEÃO'};
- return `<div class="ttabs"><button aria-selected="true">HABILIDADES</button><button data-soon2="Funcionários" aria-selected="false">FUNCIONÁRIOS</button><button data-soon2="Contratos" aria-selected="false">CONTRATOS</button></div>
+ return `<div class="ttabs"><button data-htab="hab" aria-selected="true">HABILIDADES</button><button data-soon2="Funcionários" aria-selected="false">FUNCIONÁRIOS</button><button data-htab="ctr" aria-selected="false">CONTRATOS</button></div>
  <div class="tree" id="tree"><div class="plane" id="plane" style="transform:translate(${tree.x??0}px,${tree.y??0}px) scale(${tree.z})">${lines.join('')}${nodes.join('')}</div>
  <div class="tbox"><span class="tag2" style="color:var(--sun)">${O(S.ouro)}</span></div>
  <span class="thint">ARRASTE PARA NAVEGAR · COMPRE DO CENTRO PARA FORA</span>
@@ -1634,13 +1751,69 @@ function vHab(){
 }
 function centrarTree(){const el=document.getElementById('tree'); if(!el) return; tree.x=el.clientWidth/2; tree.y=el.clientHeight/2; tree.z=el.clientWidth<700?0.7:1; aplicarTree();}
 function aplicarTree(){const pl=document.getElementById('plane'); if(pl) pl.style.transform=`translate(${tree.x}px,${tree.y}px) scale(${tree.z})`;}
+// ---------- contratos: prancheta, cartões fixados e aba da Gerência ----------
+let ctAberta=false, ctHtml='', ctFixHtml='', ctConf=null, habTab='hab';
+const ICO_PRAN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="currentColor"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>';
+const ICO_PINO='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v8"/></svg>';
+function ctTempo(){ const f=Math.max(0,ctVira()-Date.now()), h=Math.floor(f/3600e3), m=Math.floor(f%3600e3/60e3); return h?`${h} h ${m} min`:`${Math.max(1,m)} min`; }
+const ctUn=(c,v)=>{const u=ctTipo(c.t).un; const n=u==='arr'?fmt(Math.floor(v)):fmt(v); return u==='arr'?`${n} @`:u==='bois'?`${n} ${v===1?'boi':'bois'}`:`${n} ${v===1?'venda':'vendas'}`;};
+function ctBarra(c,mini){ const pc=Math.min(100,c.feito/c.meta*100), fx=ctFaixa(c);
+ return `<div class="ctBar${mini?' mini':''}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc)}" aria-label="${esc(ctTipo(c.t).nome)}: ${Math.round(pc)}%"><i style="width:${pc}%;background:${fx?fx[3]:'#7A8A6A'}"></i>${CT_FAIXAS.slice(0,3).map(x=>`<b style="left:${x[1]*100}%" title="${x[0]}"></b>`).join('')}</div>`; }
+const ctSelo=fx=>fx?`<span class="ctSelo" style="--c:${fx[3]}">${fx[0]}</span>`:'<span class="ctSelo nada">Sem faixa</span>';
+function ctCardAtivo(c){ const tp=ctTipo(c.t), fx=ctFaixa(c), conf=ctConf===c.id;
+ return `<div class="ctCard ativo d-${c.dif}${c.fix?' fixo':''}"><div class="ctTop"><span class="ctDif">${CT_DIF[c.dif]}${c.esp?' · especial':''}</span>${ctSelo(fx)}<button type="button" class="ctPino${c.fix?' on':''}" data-ct="fixar:${c.id}" aria-pressed="${!!c.fix}" title="${c.fix?'Tirar do canto da tela':'Fixar no canto da tela (e dar prioridade na entrega)'}">${ICO_PINO}</button></div>
+  <b class="ctNome">${esc(tp.nome)}</b><span class="ctCli">${esc(tp.cli)}</span><p class="ctDesc">${esc(tp.desc(c.p))}</p>
+  ${ctBarra(c)}<div class="ctNum"><span>${ctUn(c,c.feito)} de ${ctUn(c,c.meta)}</span><span>bônus de até +${Math.round(tp.bonus*100)}% nas arrobas entregues</span></div>
+  <div class="ctAcoes">${conf?`<span class="ctAviso">${c.dif==='d'&&!fx?`Abaixo do bronze há multa de ¤${fmt(Math.round(c.valorMeta*CT_MULTA))}.`:'O contrato fecha agora com o que já foi entregue.'}</span><button type="button" data-ct="desistir:${c.id}" class="ctPerigo">Confirmar</button><button type="button" data-ct="cancelar">Voltar</button>`:`<button type="button" data-ct="pedir:${c.id}" class="ctLink">Encerrar agora</button>`}</div></div>`; }
+function ctCardOferta(o,cheio){ const tp=ctTipo(o.t);
+ return `<div class="ctCard oferta d-${o.dif}"><div class="ctTop"><span class="ctDif">${CT_DIF[o.dif]}${o.esp?' · especial':''}</span><span class="ctPremio">até +${Math.round(tp.bonus*100)}%</span></div>
+  <b class="ctNome">${esc(tp.nome)}</b><span class="ctCli">${esc(tp.cli)}</span><p class="ctDesc">${esc(tp.desc(o.p))}</p>
+  <div class="ctNum"><span>Meta: ${ctUn(o,o.meta)}</span>${o.dif==='d'?`<span class="ctMulta">multa abaixo do bronze: ¤${fmt(Math.round(o.valorMeta*CT_MULTA))}</span>`:''}</div>
+  <div class="ctAcoes"><button type="button" class="pri" data-ct="aceitar:${o.id}" ${cheio?'disabled title="Todas as vagas de contrato estão ocupadas"':''}>Aceitar</button></div></div>`; }
+function ctConteudo(grande){ ctOk(); const at=S.ctr.ativos, of=S.ctr.ofertas, cheio=at.length>=ctVagas();
+ const travas=[!lv('ctrm')?'<li><b>Contratos médios</b>: libere com <em>Contratos com frigoríficos</em> (Gerência, ramo Eventos).</li>':'',!lv('ctrd')?'<li><b>Contratos difíceis</b>: libere com <em>Contratos de exportação</em>, logo depois.</li>':''].join('');
+ return `<div class="ctHead"><div><b>Contratos do dia</b><span>Novo quadro em ${ctTempo()} · ${at.length} de ${ctVagas()} vagas em uso</span></div>${grande?'':'<button type="button" class="ctMin" data-ct="fechar" aria-label="Minimizar a prancheta">–</button>'}</div>
+ <div class="ctFaixas">${CT_FAIXAS.map(x=>`<span><i style="background:${x[3]}"></i>${x[0]} ${Math.round(x[1]*100)}%</span>`).join('')}</div>
+ ${at.length?`<div class="ctSec">Em andamento</div><div class="ctGrid${grande?' g':''}">${at.map(ctCardAtivo).join('')}</div>`:''}
+ <div class="ctSec">Ofertas</div>${of.length?`<div class="ctGrid${grande?' g':''}">${of.map(o=>ctCardOferta(o,cheio)).join('')}</div>`:'<p class="mut ctVazio">Nenhuma oferta sobrando hoje. O quadro renova à meia-noite.</p>'}
+ ${travas?`<ul class="ctTravas">${travas}</ul>`:''}
+ <p class="ctRegra">Os bois que cumprem a exigência vão para o contrato a cada venda, ao longo do dia; o resto segue para a venda automática a ¤${PRECO} a arroba. Na virada do dia entra o bônus da faixa alcançada.</p>`; }
+function ctHist(){ const h=(S.ctr&&S.ctr.hist)||[]; if(!h.length) return '<p class="mut">Nenhum contrato fechado ainda.</p>';
+ return `<table class="ctTab"><thead><tr><th>Dia</th><th>Contrato</th><th>Meta</th><th>Faixa</th><th>Resultado</th></tr></thead><tbody>${h.map(x=>`<tr><td>${x.dia.split('-').reverse().slice(0,2).join('/')}</td><td>${esc(x.nome)} <span class="mut">${CT_DIF[x.dif]}</span></td><td>${x.pc}%</td><td>${x.faixa||'–'}</td><td class="${x.multa?'neg':x.bonus?'pos':''}">${x.multa?'−¤'+fmt(x.multa):x.bonus?'+¤'+fmt(x.bonus):'–'}</td></tr>`).join('')}</tbody></table>`; }
+function ctUI(){ try{ ctCheck(); }catch(_){ return; }
+ if(!document.body||!document.body.appendChild||!document.querySelector) return;
+ let p=document.getElementById('ctPran'); if(!p){p=document.createElement('div'); p.id='ctPran'; document.body.appendChild(p);}
+ const hdr=document.querySelector('header.top'); if(hdr) p.style.top=(hdr.getBoundingClientRect().height+10)+'px';
+ const ocupado=document.getElementById('fiPortao')||document.getElementById('nomeOv'); p.hidden=!!ocupado; if(document.body.classList) document.body.classList.toggle('temCt',!ocupado);
+ const at=S.ctr.ativos, nov=S.ctr.ofertas.length;
+ const h=ctAberta?`<div class="ctPainel" role="dialog" aria-label="Prancheta de contratos">${ctConteudo(false)}</div>`
+  :`<button type="button" class="ctBotao" data-ct="abrir" aria-label="Abrir a prancheta de contratos" title="Contratos do dia">${ICO_PRAN}<span>Contratos</span>${nov?`<em>${nov}</em>`:''}${at.length?`<span class="ctMinis">${at.map(c=>ctBarra(c,true)).join('')}</span>`:''}</button>`;
+ if(h!==ctHtml){ ctHtml=h; const sc=p.querySelector('.ctPainel'), y=sc?sc.scrollTop:0; p.innerHTML=h; const sc2=p.querySelector('.ctPainel'); if(sc2) sc2.scrollTop=y; }
+ let f=document.getElementById('ctFix'); if(!f){f=document.createElement('div'); f.id='ctFix'; document.body.appendChild(f);}
+ const fx=ocupado?[]:at.filter(c=>c.fix);
+ const hf=fx.map(c=>{const tp=ctTipo(c.t), fa=ctFaixa(c); return `<div class="ctMiniCard d-${c.dif}"><div class="ctTop"><b>${esc(tp.nome)}</b>${ctSelo(fa)}<button type="button" class="ctPino on" data-ct="fixar:${c.id}" aria-label="Tirar do canto">${ICO_PINO}</button></div>${ctBarra(c)}<span>${ctUn(c,c.feito)} de ${ctUn(c,c.meta)}</span></div>`;}).join('');
+ if(hf!==ctFixHtml){ ctFixHtml=hf; f.innerHTML=hf; }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ct]'); if(!b){ if(ctAberta&&!e.target.closest('#ctPran')&&!e.target.closest('.modal')){ctAberta=false; ctConf=null; ctUI();} return; }
+ const [a,id]=b.dataset.ct.split(':');
+ if(a==='abrir') ctAberta=true;
+ else if(a==='fechar'){ctAberta=false; ctConf=null;}
+ else if(a==='aceitar'){ if(ctAceitar(id)) toast('Contrato aceito'); }
+ else if(a==='fixar'){ const c=S.ctr.ativos.find(x=>x.id===id); if(c) c.fix=!c.fix; }
+ else if(a==='pedir') ctConf=id;
+ else if(a==='cancelar') ctConf=null;
+ else if(a==='desistir'){ ctDesistir(id); ctConf=null; }
+ salvar(); ctHtml=''; ctFixHtml=''; ctUI(); if(view==='hab'&&habTab==='ctr') render(true);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ctAberta&&!document.getElementById('modal').innerHTML){ctAberta=false; ctConf=null; ctUI();} });
 // guarda a rolagem das listas internas (plantel, diário, etc.) para o redesenho não jogar o jogador de volta ao topo
 function chaveRolo(el){ if(el.id) return ['#'+CSS.escape(el.id),0]; const c=typeof el.className==='string'&&el.className.trim()?'.'+el.className.trim().split(/\s+/).map(x=>CSS.escape(x)).join('.'):el.tagName.toLowerCase(); const l=document.querySelectorAll(c); return [c,Array.prototype.indexOf.call(l,el)]; }
 function guardarRolos(){ const r=[]; for(const id of ['view','peaoBox','terras','engBox']){ const root=document.getElementById(id); if(!root||!root.querySelectorAll) continue; root.querySelectorAll('*').forEach(el=>{ if(el.scrollTop>0||el.scrollLeft>0){ const [c,i]=chaveRolo(el); r.push([c,i,el.scrollTop,el.scrollLeft]); } }); } return r; }
 function voltarRolos(r){ if(!document.querySelectorAll) return; for(const [c,i,t,l] of r){ const el=document.querySelectorAll(c)[i]; if(el){ el.scrollTop=t; el.scrollLeft=l; } } }
 function render(force){
  if(S&&!S.capC) migrarCap();
- stats(); track();
+ stats(); track(); ctUI();
  const v=document.getElementById('view');
  if(repDrag||treeDrag||capDrag) return;
  const foco=document.activeElement&&document.activeElement.matches('select,input');
@@ -1870,6 +2043,7 @@ document.addEventListener('click',e=>{
  const nd=e.target.closest('[data-node]'); if(nd){ if(treeDrag&&treeDrag.moveu) return; const k=nd.dataset.node, inf=infoSk(k); if(!inf) return; const [,n,max,minT,base]=inf.s, l=lv(k), c=Math.round(base*Math.pow(1.9,l)), bq=bloqSk(k,minT);
   if(l>=max) toast('Nível máximo.'); else if(bq) toast(bq+'.'); else if(S.ouro<c) toast(`Faltam ${O(c-S.ouro)}`); else {S.ouro-=c;S.sk[k]=l+1;addLog(`Habilidade comprada: ${n} nível ${l+1}.`,'g');alocar();salvar();esconderTip();render(true);setTimeout(()=>{const el=document.querySelector(`[data-node="${k}"]`); if(el) mostrarTipSk(k,el);},0);} return;}
  const tz=e.target.closest('[data-tz]'); if(tz){const v=+tz.dataset.tz; if(!v) centrarTree(); else {tree.z=cl(tree.z+v*0.15,0.5,1.6); aplicarTree();} return;}
+ if(e.target.closest('[data-htab]')){habTab=e.target.closest('[data-htab]').dataset.htab; if(habTab==='hab') tree.x=null; render(true); return;}
  if(e.target.closest('[data-soon2]')){toast(e.target.closest('[data-soon2]').dataset.soon2+': em breve.');return;}
  const sk=e.target.closest('[data-sk]'); if(sk){const c=+sk.dataset.c; if(S.ouro>=c){S.ouro-=c;S.sk[sk.dataset.sk]=lv(sk.dataset.sk)+1; addLog(`Habilidade comprada: ${sk.closest('.sn').querySelector('h3').textContent} nível ${lv(sk.dataset.sk)}.`,'g'); alocar();} salvar(); render(true); return;}
  if(e.target.id==='fund'){const n=fundir([...sel]); if(n){sel.clear();} salvar(); render(true);}
@@ -2234,7 +2408,7 @@ window.addEventListener('scroll',esconderTip,true);
 const f1=x=>String(Math.round(x*10)/10).replace('.',',');
 function efeito(k,l){const E={
  cal:`+${l} vaga(s) por estação no calendário`, prev:`-${8*l}% de chance de eventos sanitários`, farm:`remédios cortam +${8*l}% do dano`,
- contr:`${Math.round(l/3*100)}% do lote protegido da arroba em baixa`, rot:`+${3*l}% de ganho de peso`, adub:`+${2*l} vagas no pasto de engorda`,
+ contr:`${2+l} contratos ativos e +${l} oferta(s) por dia`, ctrm:'contratos médios liberados', ctrd:'contratos difíceis liberados', rot:`+${3*l}% de ganho de peso`, adub:`+${2*l} vagas no pasto de engorda`,
  sup:`+${20*l}% de chance de o peão trazer um item a mais`, conv:`+${2*l}% de ganho de peso`, peao:`viagens ${10*l}% mais curtas e +${f1(0.5*l)}% de ganho`,
  galpao:`porteira guarda ${3+l} viagens`, mrac:`+${l}% de ganho de peso`, zoo:`+2% de ganho e faixa ±35`, form:`a seca pesa ${4*l}% menos no ganho`, expf:`faixa do zootecnista ±${[28,22,16,11,7,4][l-1]}`,
  dieta:`+${2*l}% de ganho de peso`, vet:`tristeza não tira vida útil e -30% de dano sanitário`, vac:`-${6*l}% de chance de eventos sanitários`,
