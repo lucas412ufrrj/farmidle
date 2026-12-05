@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 05/12 01:28">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 01:32">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -645,7 +645,7 @@ body.temCt .wrap{padding-top:60px}
 .fBan:before,.fBan:after{content:'';position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#7A5A3E}.fBan:before{left:6px}.fBan:after{right:6px}
 .fCorpo{display:flex;gap:12px;padding:10px 12px 4px}
 .fFoto{flex:none;border-radius:8px;padding:4px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 70%,#fff 10%),color-mix(in srgb,var(--tc) 35%,#120C08) 75%);border:2px solid color-mix(in srgb,var(--tc) 60%,#120C08);box-shadow:inset 0 0 0 1px #ffffff22;line-height:0}
-.fFoto.vazio{width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3A3A40,#16161A 75%);border-color:#3A3A40}.fFoto.vazio span{font:800 34px Rubik,sans-serif;color:#7A7A86}
+.fFoto.fVaz{width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3A3A40,#16161A 75%);border-color:#3A3A40}.fFoto.fVaz span{font:800 34px Rubik,sans-serif;color:#7A7A86}
 .fInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.fNome{font:800 14px Rubik,sans-serif;letter-spacing:.5px;color:#F2E8DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fChips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fChip{font:800 10px Rubik,sans-serif;letter-spacing:.8px;padding:2px 8px;border-radius:4px;color:#120C08;background:var(--tc);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
@@ -654,9 +654,9 @@ body.temCt .wrap{padding-top:60px}
 .fMot{font:700 10px Rubik,sans-serif;letter-spacing:.6px;color:#8FCF7A}.fBarra{height:7px;border-radius:4px;background:#0008;border:1px solid #ffffff14;overflow:hidden;margin-top:3px}.fBarra i{display:block;height:100%;background:linear-gradient(90deg,#3E9A4A,#7ED36A)}
 .fXp{height:3px;border-radius:2px;background:#0006;overflow:hidden}.fXp i{display:block;height:100%;background:#8AB4E8}
 .fBuff{margin:4px 12px 0;font-size:12px;line-height:1.45;color:#E8C46A}.fBuff b{color:#F2D88A}
-.fTxt{font-size:12px;color:var(--mut);margin:0;align-self:center}.fTrava{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);margin:8px 12px 12px}.fTrava b{color:var(--ink)}
+.fTxt{font-size:12px;color:var(--mut);margin:0;align-self:center}.fTrava{display:flex;gap:8px;align-items:flex-start;line-height:1.45;font-size:12px;color:var(--mut);margin:8px 12px 12px}.fTrava b{color:var(--ink)}.fTrava svg{flex:none;margin-top:3px}
 .fBotoes{display:flex;gap:8px;padding:10px 12px 12px;margin-top:auto}.fBotoes button{flex:1;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;letter-spacing:1px}
-.fPainel.vazio{cursor:default;opacity:.8}
+.fPainel.fVaz{cursor:default;opacity:.75}.fPainel.fVaz .fTxt{align-self:center}
 .fOfertas{border-radius:10px;background:linear-gradient(180deg,#2E2016,#22170F);border:2px solid #4A3524;padding:12px;display:flex;flex-direction:column;gap:10px}
 .fOfCab{display:flex;gap:10px;align-items:center;color:var(--sun)}.fOfCab svg{width:28px;height:28px}.fOfCab b{display:block;font:800 15px Rubik,sans-serif;letter-spacing:1px;color:var(--sun)}.fOfCab span{font:700 10px Rubik,sans-serif;letter-spacing:1px;color:var(--mut)}
 .fOf{padding:10px;border-radius:8px;background:#1A120C;border:1px solid #3E2A1C;display:flex;flex-direction:column;gap:8px}.fOfTop{display:flex;gap:10px;align-items:center}.fOf .fBuff{margin:0}
@@ -1875,7 +1875,7 @@ const fMotTxt=m=>m>=75?'ALTA':m>=50?'MÉDIA':'BAIXA';
 const fBuffTxt=f=>f.buffs.map(k=>`<b>${FBUF[k][1]}</b>: ${FBUF[k][3](fVal(f,k))}`).join('<br>');
 const FDESC={peao:'Busca insumos, cartas de capim e cuida do gado no dia a dia.',zoo:'Indica a faixa da fórmula e acompanha a nutrição do lote.',vet:'Cuida da sanidade e da reprodução do rebanho.'};
 function fPainel(p){ const f=S.func.lista.find(x=>x.papel===p), nome=p==='peao'&&f&&f.tier===0?'PEÃO XUCRO':FPAPEL[p].toUpperCase();
- if(!f) return `<div class="fPainel vazio${fSel===p?' sel':''}" data-fsel="${p}"><div class="fBan"><span>${FPAPEL[p].toUpperCase()}</span></div><div class="fCorpo"><div class="fFoto vazio"><span>?</span></div><p class="fTxt">${FDESC[p]}</p></div><p class="fTrava">Compre <b>${p==='zoo'?'Zootecnista':'Veterinário'}</b> na árvore, no ramo Mão de obra.</p></div>`;
+ if(!f) return `<div class="fPainel fVaz${fSel===p?' sel':''}" data-fsel="${p}"><div class="fBan"><span>${FPAPEL[p].toUpperCase()}</span></div><div class="fCorpo"><div class="fFoto fVaz"><span>?</span></div><p class="fTxt">${FDESC[p]}</p></div><p class="fTrava">${ICO_TRAVA}<span>Compre <b>${p==='zoo'?'Zootecnista':'Veterinário'}</b> na árvore, no ramo Mão de obra.</span></p></div>`;
  return `<div class="fPainel${fSel===p?' sel':''}" data-fsel="${p}" tabindex="0" aria-label="${FPAPEL[p]}: ver ofertas"><div class="fBan"><span>${nome}</span></div>
   <div class="fCorpo">${fFoto(f)}<div class="fInfo"><b class="fNome">${esc(f.nome).toUpperCase()}</b>
    <div class="fChips">${fChipT(f.tier)}${fChipN(f)}<span class="fSal">${O(fSalV(f))}</span></div>
@@ -1896,7 +1896,7 @@ function vFunc(){ fOk(); fCandidatos(); if(fSel!=='peao'&&!lv(fSel)) fSel='peao'
  <div class="fLayout"><div class="fEquipe">${['peao','zoo','vet'].map(fPainel).join('')}</div>
   <aside class="fOfertas"><div class="fOfCab">${ICO_PRAN}<div><b>OFERTAS · ${FPAPEL[fSel].toUpperCase()}</b><span>NOVAS OFERTAS EM ${ctTempo().toUpperCase()}</span></div></div>
    ${ofs.length?ofs.map(fOferta).join(''):'<p class="mut">Nenhuma oferta sobrando hoje.</p>'}
-   ${tm<5?`<p class="fTrava">${ICO_TRAVA} Para receber ofertas de ${FTIER[tm+1].toLowerCase()}, ${lv({peao:'recp',zoo:'recz',vet:'recv'}[fSel])>tm?`chegue à Terra ${Math.min(9,2*(tm+1))+1}`:`compre o próximo nível de Recrutamento de ${fSel==='peao'?'peões':fSel==='zoo'?'zootecnistas':'veterinários'}${tm===0?' (a partir da Terra 3)':''}`}.</p>`:''}
+   ${tm<5?`<p class="fTrava">${ICO_TRAVA}<span>Para receber ofertas de ${FTIER[tm+1].toLowerCase()}, ${lv({peao:'recp',zoo:'recz',vet:'recv'}[fSel])>tm?`chegue à Terra ${Math.min(9,2*(tm+1))+1}`:`compre o próximo nível de Recrutamento de ${fSel==='peao'?'peões':fSel==='zoo'?'zootecnistas':'veterinários'}${tm===0?' (a partir da Terra 3)':''}`}.</span></p>`:''}
   </aside></div></section>`; }
 const ICO_TRAVA='<svg viewBox="0 0 8 8" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="4" height="1" fill="#ccc"/><rect x="1" y="1" width="1" height="3" fill="#ccc"/><rect x="6" y="1" width="1" height="3" fill="#ccc"/><rect x="0" y="4" width="8" height="4" fill="#E8B030"/></svg>';
 // negociação: o candidato tem um salário mínimo escondido; 3 propostas, com dica a cada recusa
