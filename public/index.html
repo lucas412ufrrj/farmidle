@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 05/12 01:32">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 01:39">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -235,7 +235,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .lista{max-height:640px;overflow:auto;padding:12px 8px 8px}
 .ac.dim{filter:grayscale(.85) brightness(.6);cursor:default}
 .ctx{position:fixed;z-index:11;min-width:230px;background:#22170F;border:3px solid #120C08;box-shadow:inset 0 0 0 2px #3A2A1C,0 0 0 2px #7A5A3E,0 8px 20px #000a;padding:8px;display:flex;flex-direction:column;gap:6px}
-.ctx h3{font-size:15px}.ctx .mut{font-size:12px}
+.ctx .dem{color:#FF9A8A!important;border-color:#8A2A20!important}.ctx h3{font-size:15px}.ctx .mut{font-size:12px}
 .ctx button{width:100%;text-align:left}
 .ctx .venda{border-color:var(--sun);color:var(--sun)}.ctx .conf{background:#5A1A1A;border-color:var(--bad);color:#fff}
 .tlist{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto;padding:4px}
@@ -637,10 +637,13 @@ body.temCt .wrap{padding-top:60px}
 .fPagina{padding:16px}
 .fCab{display:flex;align-items:center;gap:12px;margin-bottom:12px}.fTit{font:800 18px Rubik,sans-serif;letter-spacing:1px;color:#F2E8DA}.fSalT{font:700 12px Rubik,sans-serif;letter-spacing:1px;color:var(--mut)}
 .fLayout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}@media(max-width:1100px){.fLayout{grid-template-columns:1fr}}
-.fEquipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fEquipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.fEquipe{grid-template-columns:1fr}}
+.fPainel.sel:not(.fVaz){border-color:color-mix(in srgb,var(--sun) 70%,#4A3524)}.fPainel.fVaz.sel{border-color:color-mix(in srgb,var(--sun) 55%,#4A3524);border-style:dashed}
+.fPainel.fVaz:not(.fTrancado){cursor:pointer;opacity:1;background:linear-gradient(180deg,#261A11,#1C130C)}.fPainel.fVaz:not(.fTrancado):hover{border-color:#7A5A3E}.fPainel.fVaz .fFoto.fVaz span{font-size:30px}.fPainel.fVaz .fNome{color:var(--mut)}
+.fCheia{font-size:12px;color:var(--sun);margin:0;padding:8px 10px;border:1px dashed #7A5A10;border-radius:6px}
 .fPagina .moev,.negM .moev{vertical-align:middle;font:inherit;color:inherit}.fPagina .moev svg,.negM .moev svg{width:14px;height:14px}.fNegBtn .moev svg{width:16px;height:16px}
 .fPainel{display:flex;flex-direction:column;border-radius:10px;background:linear-gradient(180deg,#2E2016,#22170F);border:2px solid #4A3524;box-shadow:inset 0 1px 0 #ffffff12,0 3px 0 #120C08;cursor:pointer;transition:border-color .15s}
-.fPainel:hover{border-color:#7A5A3E}.fPainel.sel{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun),0 3px 0 #120C08}.fPainel:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.fPainel:hover{border-color:#7A5A3E}.fPainel.sel{border-color:var(--sun)}.fPainel:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .fBan{margin:8px 10px 0;padding:5px 10px;border-radius:5px;text-align:center;background:linear-gradient(90deg,transparent,#120C0899 12%,#120C0899 88%,transparent);border-top:1px solid #ffffff14;border-bottom:1px solid #00000080;font:800 12px Rubik,sans-serif;letter-spacing:2px;color:#F2E8DA;position:relative}
 .fBan:before,.fBan:after{content:'';position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#7A5A3E}.fBan:before{left:6px}.fBan:after{right:6px}
 .fCorpo{display:flex;gap:12px;padding:10px 12px 4px}
@@ -1062,9 +1065,13 @@ const NOMES={peao:['Zé Tonho','Tião','Bastião','Juca','Chico Bento','Toninho'
  zoo:['Ana','Carla','Beatriz','Felipe','Rafael','Marina','Gustavo','Larissa','Thiago','Camila','Bruno','Patrícia'],
  vet:['Helena','Paulo','Fernanda','Ricardo','Juliana','Marcelo','Renata','André','Luíza','Eduardo','Sofia','Rodrigo']};
 const SOBREN=['Silva','Souza','Oliveira','Pereira','Rocha','Almeida','Prado','Moura','Campos','Rezende','Queiroz','Andrade','Siqueira','Vilela'];
-function fOk(){ if(!S.func) S.func={lista:[],cand:[],candDia:''}; if(!S.func.lista.some(f=>f.papel==='peao')) S.func.lista.push(fNovo('peao',0,ctRng('peao-inicial'+(S.semente||'')),true));
- for(const [p,sk] of [['zoo','zoo'],['vet','vet']]) if(lv(sk)&&!S.func.lista.some(f=>f.papel===p)) S.func.lista.push(fNovo(p,0,ctRng(p+'-inicial'+(S.semente||''))));
- S.func.lista=S.func.lista.filter(f=>f.papel==='peao'||lv(f.papel)); }
+const FVAGAS=3;
+function fOk(){ if(!S.func) S.func={lista:[],cand:[],candDia:''}; const F=S.func; if(!F.dado) F.dado={peao:F.lista.some(f=>f.papel==='peao')||!!F.candDia,zoo:F.lista.some(f=>f.papel==='zoo'),vet:F.lista.some(f=>f.papel==='vet')};
+ if(!F.dado.peao){ F.dado.peao=true; if(!F.lista.some(f=>f.papel==='peao')) F.lista.push(fNovo('peao',0,ctRng('peao-inicial'+(S.semente||'')),true)); }
+ for(const p of ['zoo','vet']) if(lv(p)&&!F.dado[p]){ F.dado[p]=true; if(!F.lista.some(f=>f.papel===p)) F.lista.push(fNovo(p,0,ctRng(p+'-inicial'+(S.semente||'')))); }
+ F.lista=F.lista.filter(f=>f.papel==='peao'||lv(f.papel)); }
+const fDaFuncao=p=>S.func.lista.filter(f=>f.papel===p);
+function fDemitir(id){ const f=S.func.lista.find(x=>x.id===id); if(!f) return; S.func.lista=S.func.lista.filter(x=>x!==f); addLog(`${f.nome} (${FPAPEL[f.papel].toLowerCase()}) foi demitido.`,'r'); salvar(); }
 function fNovo(papel,tier,rng,inicial){ const r=rng||Math.random; const pick=a=>a[Math.floor(r()*a.length)];
  let nome=pick(NOMES[papel]); if(papel!=='peao') nome=nome+' '+pick(SOBREN); if(papel!=='peao'&&tier>=5) nome=(/a$/.test(nome.split(' ')[0])?'Dra. ':'Dr. ')+nome;
  const nb=[1,1,2,2,3,3][tier]+(tier===1&&r()<0.5?1:0)+(tier===3&&r()<0.4?1:0), chaves=Object.keys(FBUF).filter(k=>FBUF[k][0]===papel), buffs=[];
@@ -1084,9 +1091,8 @@ function fCandidatos(){ fOk(); const dia=ctDia(); if(S.func.candDia===dia) retur
  for(const papel of ['peao','zoo','vet']){ if(papel!=='peao'&&!lv(papel)) continue; const tm=fTierMax(papel);
   for(let i=0;i<3;i++){ let t=tm; while(t>0&&r()<0.45) t--; let c, n=0; do{ c=fNovo(papel,t,r); n++; } while(n<8&&(cand.some(x=>x.nome===c.nome)||S.func.lista.some(x=>x.nome===c.nome))); cand.push(c); } }
  S.func.cand=cand; }
-function fContratar(id){ fCandidatos(); const i=S.func.cand.findIndex(c=>c.id===id); if(i<0) return; const c=S.func.cand.splice(i,1)[0];
- const old=S.func.lista.find(f=>f.papel===c.papel); S.func.lista=S.func.lista.filter(f=>f!==old); S.func.lista.push(c);
- addLog(`${c.nome} foi contratado como ${FPAPEL[c.papel].toLowerCase()} (${FTIER[c.tier].toLowerCase()})${old?` no lugar de ${old.nome}`:''}.`,'g'); }
+function fContratar(id){ fCandidatos(); const i=S.func.cand.findIndex(c=>c.id===id); if(i<0) return; if(fDaFuncao(S.func.cand[i].papel).length>=FVAGAS) return; const c=S.func.cand.splice(i,1)[0];
+ S.func.lista.push(c); addLog(`${c.nome} foi contratado como ${FPAPEL[c.papel].toLowerCase()} (${FTIER[c.tier].toLowerCase()}).`,'g'); }
 // ================= CONTRATOS =================
 // Quadro diário (vira à meia-noite de Brasília). As entregas se acumulam ao longo do dia: a cada venda,
 // os bois que cumprem a exigência vão para os contratos ativos. Na virada, entra o bônus da faixa alcançada.
@@ -1874,27 +1880,30 @@ const fChipN=f=>`<span class="fChip nv">NV ${f.nv}${f.nv>=FMAXNV[f.tier]?' MÁX.
 const fMotTxt=m=>m>=75?'ALTA':m>=50?'MÉDIA':'BAIXA';
 const fBuffTxt=f=>f.buffs.map(k=>`<b>${FBUF[k][1]}</b>: ${FBUF[k][3](fVal(f,k))}`).join('<br>');
 const FDESC={peao:'Busca insumos, cartas de capim e cuida do gado no dia a dia.',zoo:'Indica a faixa da fórmula e acompanha a nutrição do lote.',vet:'Cuida da sanidade e da reprodução do rebanho.'};
-function fPainel(p){ const f=S.func.lista.find(x=>x.papel===p), nome=p==='peao'&&f&&f.tier===0?'PEÃO XUCRO':FPAPEL[p].toUpperCase();
- if(!f) return `<div class="fPainel fVaz${fSel===p?' sel':''}" data-fsel="${p}"><div class="fBan"><span>${FPAPEL[p].toUpperCase()}</span></div><div class="fCorpo"><div class="fFoto fVaz"><span>?</span></div><p class="fTxt">${FDESC[p]}</p></div><p class="fTrava">${ICO_TRAVA}<span>Compre <b>${p==='zoo'?'Zootecnista':'Veterinário'}</b> na árvore, no ramo Mão de obra.</span></p></div>`;
- return `<div class="fPainel${fSel===p?' sel':''}" data-fsel="${p}" tabindex="0" aria-label="${FPAPEL[p]}: ver ofertas"><div class="fBan"><span>${nome}</span></div>
+function fPainel(p,f){ const ban=`<div class="fBan"><span>${f&&p==='peao'&&f.tier===0?'PEÃO XUCRO':FPAPEL[p].toUpperCase()}</span></div>`;
+ if(p!=='peao'&&!lv(p)) return `<div class="fPainel fVaz fTrancado">${ban}<div class="fCorpo"><div class="fFoto fVaz"><span>?</span></div><p class="fTxt">${FDESC[p]}</p></div><p class="fTrava">${ICO_TRAVA}<span>Compre <b>${p==='zoo'?'Zootecnista':'Veterinário'}</b> na árvore, no ramo Mão de obra.</span></p></div>`;
+ if(!f) return `<div class="fPainel fVaz${fSel===p?' sel':''}" data-fsel="${p}" tabindex="0" aria-label="Vaga livre de ${FPAPEL[p]}: ver ofertas">${ban}<div class="fCorpo"><div class="fFoto fVaz"><span>+</span></div><div class="fInfo"><b class="fNome">VAGA LIVRE</b><p class="fTxt">${FDESC[p]}</p></div></div><p class="fTrava"><span>Escolha alguém nas ofertas ao lado.</span></p></div>`;
+ return `<div class="fPainel${fSel===p?' sel':''}" data-fsel="${p}" data-fid="${f.id}" tabindex="0" aria-label="${esc(f.nome)}, ${FPAPEL[p]}. Botão direito para mais opções">${ban}
   <div class="fCorpo">${fFoto(f)}<div class="fInfo"><b class="fNome">${esc(f.nome).toUpperCase()}</b>
    <div class="fChips">${fChipT(f.tier)}${fChipN(f)}<span class="fSal">${O(fSalV(f))}</span></div>
    <div class="fMot"><span>MOTIVAÇÃO: ${fMotTxt(f.mot)}</span><div class="fBarra"><i style="width:${f.mot}%"></i></div></div>
    <div class="fXp" title="Experiência para o próximo nível"><i style="width:${f.nv>=FMAXNV[f.tier]?100:Math.round(f.xp/(2+f.nv)*100)}%"></i></div></div></div>
   <p class="fBuff">${fBuffTxt(f)}</p>
   <div class="fBotoes"><button type="button" data-faum="${f.id}">${ICO_AUM} AUMENTO</button></div></div>`; }
+const fLinha=p=>{ const fs=fDaFuncao(p); return [0,1,2].map(i=>fPainel(p,fs[i])).join(''); };
 const ICO_AUM='<svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="7" height="5" fill="#F2C230"/><rect x="3" y="7" width="5" height="2" fill="#F2C230"/><rect x="11" y="3" width="2" height="9" fill="#6FBF5A"/><rect x="9" y="5" width="6" height="2" fill="#6FBF5A"/></svg>';
-function fOferta(c){ const taxa=fTaxa(c), pode=S.ouro>=taxa;
+function fOferta(c){ const taxa=fTaxa(c), cheia=fDaFuncao(c.papel).length>=FVAGAS, pode=S.ouro>=taxa&&!cheia;
  return `<div class="fOf"><div class="fOfTop">${fFoto(c,52)}<div><b class="fNome">${esc(c.nome).toUpperCase()}</b><div class="fChips">${fChipT(c.tier)}${fChipN(c)}</div></div></div>
   <p class="fBuff">${fBuffTxt(c)}</p>
-  <button type="button" class="fNegBtn" data-fneg="${c.id}" ${pode?'':`disabled title="Faltam moedas para a taxa de contratação"`}>NEGOCIAR · ${O(taxa)}</button>
+  <button type="button" class="fNegBtn" data-fneg="${c.id}" ${pode?'':`disabled title="${cheia?'As 3 vagas estão ocupadas':'Faltam moedas para a taxa de contratação'}"`}>NEGOCIAR · ${O(taxa)}</button>
   <span class="fPede">taxa de contratação · pede ${O(fSalV(c))} por ciclo</span></div>`; }
 function vFunc(){ fOk(); fCandidatos(); if(fSel!=='peao'&&!lv(fSel)) fSel='peao';
- const ajuda='Cada função tem uma vaga. Quem é contratado ganha experiência a cada ciclo e sobe de nível até o máximo da sua formação. Formações mais altas aparecem com as habilidades de recrutamento, a partir da Terra 3. Ao contratar, você paga a taxa de contratação e negocia o salário.';
+ const ajuda='Cada função tem até 3 vagas. Clique com o botão direito em um funcionário para demitir. Quem é contratado ganha experiência a cada ciclo e sobe de nível até o máximo da sua formação. Formações mais altas aparecem com as habilidades de recrutamento, a partir da Terra 3. Ao contratar, você paga a taxa de contratação e negocia o salário.';
  const ofs=S.func.cand.filter(c=>c.papel===fSel), tm=fTierMax(fSel);
  return `<section class="pp fPagina"><div class="fCab"><span class="fTit">EQUIPE</span><span class="fSalT">SALÁRIOS ${O(Math.round(salFunc()*fMult()))} POR CICLO</span><span class="ajuda" tabindex="0" role="img" aria-label="${ajuda}" data-dica="${ajuda}">?</span></div>
- <div class="fLayout"><div class="fEquipe">${['peao','zoo','vet'].map(fPainel).join('')}</div>
+ <div class="fLayout"><div class="fEquipe">${['peao','zoo','vet'].map(fLinha).join('')}</div>
   <aside class="fOfertas"><div class="fOfCab">${ICO_PRAN}<div><b>OFERTAS · ${FPAPEL[fSel].toUpperCase()}</b><span>NOVAS OFERTAS EM ${ctTempo().toUpperCase()}</span></div></div>
+   ${fDaFuncao(fSel).length>=FVAGAS?'<p class="fCheia">As 3 vagas estão ocupadas. Para contratar, demita alguém com o botão direito.</p>':''}
    ${ofs.length?ofs.map(fOferta).join(''):'<p class="mut">Nenhuma oferta sobrando hoje.</p>'}
    ${tm<5?`<p class="fTrava">${ICO_TRAVA}<span>Para receber ofertas de ${FTIER[tm+1].toLowerCase()}, ${lv({peao:'recp',zoo:'recz',vet:'recv'}[fSel])>tm?`chegue à Terra ${Math.min(9,2*(tm+1))+1}`:`compre o próximo nível de Recrutamento de ${fSel==='peao'?'peões':fSel==='zoo'?'zootecnistas':'veterinários'}${tm===0?' (a partir da Terra 3)':''}`}.</span></p>`:''}
   </aside></div></section>`; }
@@ -1912,7 +1921,7 @@ function fNegHtml(){ const c=S.func.cand.find(x=>x.id===fNeg); if(!c) return '';
    <div class="row"><button type="button" class="pri" data-fnegok="prop">Fazer proposta</button></div>`}
   <p class="negInfo">Taxa de contratação: ${O(taxa)}, paga na hora de fechar. Se ele aceitar a proposta, o salário fica nesse valor; se as três forem recusadas, só dá para contratar pelo valor cheio.</p></div></div>`; }
 function fAbrirNeg(id){ fNeg=id; document.getElementById('modal').innerHTML=fNegHtml(); }
-function fFechar(c,fator){ const taxa=fTaxa(c); if(S.ouro<taxa){toast('Faltam moedas para a taxa de contratação'); return;}
+function fFechar(c,fator){ const taxa=fTaxa(c); if(fDaFuncao(c.papel).length>=FVAGAS){toast('As 3 vagas estão ocupadas'); return;} if(S.ouro<taxa){toast('Faltam moedas para a taxa de contratação'); return;}
  S.ouro-=taxa; c.desc=fator; delete c.min; delete c.tent; delete c.prop; delete c.fala; fContratar(c.id); fNeg=null; fecharModal(); salvar(); render(true);
  toast(fator<1?`Contratado com salário ${Math.round((1-fator)*100)}% abaixo do pedido`:'Contratado pelo valor cheio'); }
 document.addEventListener('input',e=>{ if(e.target.id!=='negR') return; const c=S.func.cand.find(x=>x.id===fNeg); if(!c) return; c.prop=+e.target.value/100;
@@ -1927,7 +1936,8 @@ document.addEventListener('click',e=>{
   document.getElementById('modal').innerHTML=fNegHtml(); return; }
  if(e.target.closest('[data-faum]')){toast('Aumento: em breve'); return;}
 });
-document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.fPainel[data-fsel]')){e.preventDefault(); fSel=e.target.dataset.fsel; render(true);} });
+document.addEventListener('keydown',e=>{ if((e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))&&e.target.matches&&e.target.matches('[data-fid]')){ e.preventDefault(); const f=S.func.lista.find(x=>x.id===e.target.dataset.fid), r=e.target.getBoundingClientRect(); if(f) fAbrirCtx(f,r.left+20,r.top+20); return; }
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.fPainel[data-fsel]')){e.preventDefault(); fSel=e.target.dataset.fsel; render(true);} });
 // ---------- contratos: prancheta, cartões fixados e aba da Gerência ----------
 let ctAberta=false, ctHtml='', ctFixHtml='', ctConf=null, habTab='hab';
 const ICO_PRAN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="currentColor"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>';
@@ -2660,7 +2670,16 @@ function abrirCtx(a,x,y){
  ctxEl.style.left=Math.max(6,Math.min(x,innerWidth-w-6))+'px'; ctxEl.style.top=Math.max(6,Math.min(y,innerHeight-h-6))+'px';
  (ctxEl.querySelector('[data-vender]')||ctxEl.querySelector('[data-fechar]')).focus();
 }
+function fAbrirCtx(f,x,y){ fecharCtx(); ctxEl=document.createElement('div'); ctxEl.className='ctx'; ctxEl.setAttribute('role','menu');
+ ctxEl.innerHTML=`<h3 style="color:${fCorT(f.tier)}">${esc(f.nome)}</h3><div class="mut">${FPAPEL[f.papel]} ${FTIER[f.tier].toLowerCase()} · nível ${f.nv} · ${O(fSalV(f))} por ciclo</div>
+ <button role="menuitem" data-faum="${f.id}">Dar aumento</button>
+ <button role="menuitem" class="dem" data-fdem="${f.id}">Demitir</button>
+ <div class="mut">A taxa de contratação não é devolvida.</div>
+ <button role="menuitem" data-fechar="1">Cancelar</button>`;
+ document.body.appendChild(ctxEl); const w=ctxEl.offsetWidth,h=ctxEl.offsetHeight;
+ ctxEl.style.left=Math.max(6,Math.min(x,innerWidth-w-6))+'px'; ctxEl.style.top=Math.max(6,Math.min(y,innerHeight-h-6))+'px'; ctxEl.querySelector('[data-fechar]').focus(); }
 document.addEventListener('contextmenu',e=>{
+ const fp=e.target.closest('[data-fid]'); if(fp){ const f=S.func&&S.func.lista.find(x=>x.id===fp.dataset.fid); if(f){e.preventDefault(); fAbrirCtx(f,e.clientX,e.clientY);} return; }
  const cp=e.target.closest('[data-capid]'); if(cp){e.preventDefault(); const c=capById(+cp.dataset.capid); if(c&&S.capP!==c.id){plantar(c.id); salvar(); render(true); toast(`${CAPN[c.t]} plantado no pasto`);} return;}
  const c=e.target.closest('.ac'); if(!c) return;
  const id=+(c.dataset.pick||c.dataset.ver||c.dataset.slot||c.dataset.card); const a=S.anim.find(x=>x.id===id); if(!a) return;
@@ -2672,6 +2691,11 @@ document.addEventListener('click',e=>{
  if(v){ if(v.dataset.ok){const id=+v.dataset.vender, a=S.anim.find(x=>x.id===id); if(a&&S.anim.filter(x=>x.sexo===a.sexo).length>1){const pr=precoVenda(a); S.anim=S.anim.filter(x=>x.id!==id); slots=slots.map(x=>x===id?null:x); S.ouro+=pr; addLog(`Você vendeu ${a.nome} (${TIERS[a.tier][0]}) por ¤${fmt(pr)}.`,'y'); alocar(); salvar();} fecharCtx(); render(true);}
   else {v.dataset.ok='1'; v.className='conf'; v.innerHTML='Confirmar venda por '+O(precoVenda(S.anim.find(x=>x.id===+v.dataset.vender)));}
   e.stopPropagation(); return;}
+ const dm=e.target.closest('[data-fdem]');
+ if(dm){ if(dm.dataset.ok){ fDemitir(dm.dataset.fdem); fecharCtx(); render(true); toast('Funcionário demitido'); }
+  else { const f=S.func.lista.find(x=>x.id===dm.dataset.fdem); dm.dataset.ok='1'; dm.className='conf'; dm.textContent='Confirmar demissão de '+(f?f.nome:''); }
+  e.stopPropagation(); return; }
+ if(e.target.closest('.ctx [data-faum]')){ fecharCtx(); toast('Aumento: em breve'); e.stopPropagation(); return; }
  if(!e.target.closest('.ctx')||e.target.closest('[data-fechar]')) fecharCtx();
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape') fecharCtx();});
