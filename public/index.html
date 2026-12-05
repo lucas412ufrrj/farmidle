@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:03">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 04/12 21:08">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -1618,6 +1618,10 @@ function vHab(){
 }
 function centrarTree(){const el=document.getElementById('tree'); if(!el) return; tree.x=el.clientWidth/2; tree.y=el.clientHeight/2; tree.z=el.clientWidth<700?0.7:1; aplicarTree();}
 function aplicarTree(){const pl=document.getElementById('plane'); if(pl) pl.style.transform=`translate(${tree.x}px,${tree.y}px) scale(${tree.z})`;}
+// guarda a rolagem das listas internas (plantel, diário, etc.) para o redesenho não jogar o jogador de volta ao topo
+function chaveRolo(el){ if(el.id) return ['#'+CSS.escape(el.id),0]; const c=typeof el.className==='string'&&el.className.trim()?'.'+el.className.trim().split(/\s+/).map(x=>CSS.escape(x)).join('.'):el.tagName.toLowerCase(); const l=document.querySelectorAll(c); return [c,Array.prototype.indexOf.call(l,el)]; }
+function guardarRolos(){ const r=[]; for(const id of ['view','peaoBox','terras','engBox']){ const root=document.getElementById(id); if(!root) continue; root.querySelectorAll('*').forEach(el=>{ if(el.scrollTop>0||el.scrollLeft>0){ const [c,i]=chaveRolo(el); r.push([c,i,el.scrollTop,el.scrollLeft]); } }); } return r; }
+function voltarRolos(r){ for(const [c,i,t,l] of r){ const el=document.querySelectorAll(c)[i]; if(el){ el.scrollTop=t; el.scrollLeft=l; } } }
 function render(force){
  if(S&&!S.capC) migrarCap();
  stats(); track();
@@ -1625,14 +1629,14 @@ function render(force){
  if(repDrag||treeDrag||capDrag) return;
  const foco=document.activeElement&&document.activeElement.matches('select,input');
  if(force||(Date.now()-lastRender>1000&&!foco&&!document.getElementById('modal').innerHTML)){
-  const sc=window.scrollY;
+  const sc=window.scrollY, rolos=guardarRolos();
   document.getElementById('ciclo').hidden=view==='hab'||view==='torn';
   if(view==='faz'){ if(!document.getElementById('engCanvas')) montarEngorda(); } else if(eng||document.getElementById('engBox').innerHTML){pararEng();document.getElementById('engBox').innerHTML='';}
   document.getElementById('metaBar').innerHTML=view==='faz'?metaBar():''; if(force) refreshEngCap();
   document.getElementById('terras').innerHTML=view==='faz'?terrasHtml():'';
   document.getElementById('peaoBox').innerHTML=view==='faz'?`<section class="pp">${pPeao()}</section>`:'';
   if(view!=='torn'||force) v.innerHTML=view==='faz'?vFaz():view==='plan'?vPlan():view==='man'?vMan():view==='torn'?vTorneio():vHab();
-  window.scrollTo(0,sc); lastRender=Date.now();
+  window.scrollTo(0,sc); voltarRolos(rolos); lastRender=Date.now();
   if(view==='hab'&&tree.x===null) centrarTree();
  }
 }
