@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .alert h3{font-size:16px;margin-bottom:4px}
 </style>
 <header class="top">
-<h1 class="logo">FARM IDLE<small title="Versão de 05/12 00:56">protótipo</small></h1>
+<h1 class="logo">FARM IDLE<small title="Versão de 05/12 01:12">protótipo</small></h1>
 <div class="stats" id="stats"></div>
 <nav class="topnav" id="topnav" aria-label="Menu principal">
 <button data-t="faz" aria-selected="true">Fazenda</button>
@@ -634,6 +634,21 @@ body.temCt .wrap{padding-top:60px}
 .ctMiniCard b{font-size:13px;color:#F2E8DA}.ctMiniCard>span{display:block;font-size:11px;color:var(--mut);margin-top:4px}.ctMiniCard .ctBar{margin-top:6px}
 .ctPagina{padding:16px}.ctTab{width:100%;border-collapse:collapse;font-size:13px}.ctTab th{text-align:left;font:600 11px Rubik,sans-serif;color:var(--mut);padding:6px;border-bottom:1px solid #3E2A1C}.ctTab td{padding:6px;border-bottom:1px dashed #2E2016}.ctTab .pos{color:var(--grass)}.ctTab .neg{color:#F2A08A}
 @media(max-width:700px){#ctFix{width:200px}}
+.fPagina{padding:16px}.fGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:10px}
+.fCard{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3A2818,#22170F 60%,#2C1F14);border:2px solid #5A3B24;box-shadow:0 4px 0 #120C08,0 8px 18px #0008;min-height:214px}
+.fCard.p-zoo{background:linear-gradient(135deg,#1F3324,#14201A 60%,#1C2A20);border-color:#3E6A48}.fCard.p-vet{background:linear-gradient(135deg,#1E2A3A,#141C26 60%,#1A2432);border-color:#4A6A8A}
+.fCard.t3,.fCard.t4{box-shadow:0 0 0 1px #F2C23055 inset,0 4px 0 #120C08,0 8px 18px #0008}.fCard.t5{box-shadow:0 0 0 2px #F2C230AA inset,0 4px 0 #120C08,0 8px 18px #0008}
+.fFaixa{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:#0006;border-bottom:1px solid #ffffff14;font:700 11px Rubik,sans-serif;letter-spacing:1.5px;color:#F2E8DA}.fFaixa em{font-style:normal;letter-spacing:.5px;color:var(--sun)}
+.fCorpo{display:flex;gap:12px;padding:12px 14px 6px}.fFoto{flex:none;width:96px;height:96px;border-radius:10px;background:#0005;border:1px solid #ffffff18;display:flex;align-items:center;justify-content:center}
+.fInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.fNome{font:700 16px Rubik,sans-serif;color:#F2E8DA}
+.fLinha{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.fLinha b{color:var(--ink)}
+.fXp{height:4px;border-radius:2px;background:#0006;overflow:hidden}.fXp i{display:block;height:100%;background:#8AB4E8}
+.fMot{font-size:11px;color:var(--mut)}.fBarra{height:8px;border-radius:4px;background:#0007;border:1px solid #ffffff14;overflow:hidden;margin-top:3px}.fBarra i{display:block;height:100%}
+.fBuffs{list-style:none;margin:4px 14px 0;padding:8px 0 0;border-top:1px dashed #ffffff22;font-size:12px;display:flex;flex-direction:column;gap:4px;line-height:1.4}.fBuffs b{color:#F2E8DA}
+.fAcoes{display:flex;justify-content:flex-end;padding:10px 14px 12px;margin-top:auto}.fAcoes button{min-height:32px;padding:0 14px}
+.fCard.vazio{justify-content:flex-start;opacity:.7}.fCard.vazio p{padding:14px;font-size:13px}
+.fConf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:8px;background:#2A1D13;border:1px solid var(--sun);font-size:13px}.fConf span{flex:1;min-width:240px}
+.fRegra{font-size:12px;margin:6px 0 4px}.fGrupo{margin-top:6px}
 /* torneio */
 .ttab,.tmeu,.tinsr,.pill,.res,.kv,.tipr2{font-variant-numeric:tabular-nums}
 .ttab tr.meu td{background:#4A340C!important;opacity:1!important;border-top:2px solid #FFE08A;border-bottom:2px solid #FFE08A}
@@ -710,7 +725,7 @@ const SK={
   ['seguro','Seguro rural',3,0,550,'devolve 30% do valor de cada boi morto e corta 15% do dano de queimada'],['quar','Quarentena',2,0,800,'animal doente fica separado do lote: -15% de dano sanitário'],['amort','Rebaixamento amortecido',1,2,2450,'uma vez em cada fazenda, ficar abaixo do mínimo não rebaixa']],
  pasto:[['rot','Pastejo rotacionado',5,0,250,'+3% de ganho de peso'],['adub','Correção e adubação',5,0,400,'+2 vagas no pasto de engorda'],['sup','Suplementação',3,0,550,'+20% de chance de o peão trazer um item a mais'],['conv','Conversão alimentar',5,1,800,'+2% de ganho com o mesmo pasto'],
   ['faro','Faro de campo',3,0,550,'+1 carta de capim por viagem e mais chance de Incomum e Raro']],
- mao:[['peao','Experiência do peão',5,0,250,'viagens 10% mais curtas e +0,5% de ganho (menos estresse)'],['galpao','Galpão da porteira',5,0,550,'a porteira guarda +1 viagem do peão antes de ele parar'],['mrac','Manejo racional',3,0,400,'+1% de ganho de peso, com menos estresse no manejo'],
+ mao:[['recp','Recrutamento de peões',5,1,800,'candidatos a peão um grau de formação acima'],['recz','Recrutamento de zootecnistas',5,1,1200,'candidatos a zootecnista um grau de formação acima'],['recv','Recrutamento de veterinários',5,1,1400,'candidatos a veterinário um grau de formação acima'],['peao','Experiência do peão',5,0,250,'viagens 10% mais curtas e +0,5% de ganho (menos estresse)'],['galpao','Galpão da porteira',5,0,550,'a porteira guarda +1 viagem do peão antes de ele parar'],['mrac','Manejo racional',3,0,400,'+1% de ganho de peso, com menos estresse no manejo'],
   ['carroca','Carroça maior',3,0,800,'+1 item de manejo por viagem'],['negoc','Negociação com fornecedor',3,0,1150,'frete 10% mais barato'],['frete','Frete compartilhado',3,0,1650,'frete 20% mais barato'],['silo','Silo e armazém',5,1,2350,'+1.000 kg no limite de estoque do galpão'],['alarme','Alarme de estoque',1,0,3400,'avisa 15 dias antes de acabar um ingrediente e o cocho segue com o que sobrou'],['coleta','Coleta automática',1,3,6400,'quando a porteira enche, ela descarrega sozinha e o peão volta a sair'],
   ['zoo','Zootecnista',1,0,500,'contrata o zootecnista: +2% de ganho, faixa de formulação de ±35 (era ±45) e libera as habilidades dele'],['expf','Experiência em formulação',6,0,600,'a faixa do zootecnista estreita: ±32, ±29, ±26, ±23, ±20 e ±17'],['form','Formulação de suplemento',3,0,700,'a seca pesa 4% menos no ganho de peso'],['dieta','Dieta balanceada',3,0,850,'+2% de ganho de peso'],['adapt','Protocolo de adaptação',2,0,1150,'o zootecnista avalia a receita mais rápido (20 dias, depois 12, em vez de 30) e o efeito do suplemento entra mais rápido'],
   ['vet','Médico veterinário',1,0,600,'contrata o veterinário: tristeza não consome vida útil, -30% de dano sanitário e libera as habilidades dele'],['vac','Vacinação',3,0,700,'-6% de chance de eventos sanitários'],['andro','Exame andrológico',3,0,850,'+1,5% de prenhez'],['ins','Inseminador',1,0,1250,'necessário para o IATF']],
@@ -721,7 +736,7 @@ const SK={
 const LINHAS={
  eventos:[{keys:['cal','prev','farm','contr'],off:0},{keys:['seguro','quar','amort'],from:'prev',off:130},{keys:['ctrm','ctrd'],from:'cal',off:-130}],
  pasto:[{keys:['rot','adub','sup','conv'],off:0},{keys:['faro'],from:'adub',off:130}],
- mao:[{keys:['peao','mrac','galpao','carroca','negoc','frete','silo','alarme','coleta'],off:0},{keys:['zoo','expf','form','dieta','adapt'],off:-150},{keys:['vet','vac','andro','ins'],off:150}],
+ mao:[{keys:['peao','mrac','galpao','recp','carroca','negoc','frete','silo','alarme','coleta'],off:0},{keys:['zoo','expf','form','dieta','adapt'],off:-150},{keys:['vet','vac','andro','ins'],off:150},{keys:['recz'],from:'zoo',off:-130},{keys:['recv'],from:'vet',off:130}],
  gen:[{keys:['sel','aptm','aptt','iatf','aval'],off:0},{keys:['androav','semen','fassist'],from:'aptm',off:-130}]};
 const LINHAS_MAO=LINHAS.mao;
 const PAI={};
@@ -778,7 +793,7 @@ function agendar(){
  S.evs=[];
  for(const e of EVS){
   if(e[0]==='Arroba em baixa') continue;
-  let ch=e[2]/100; if(e[5]==='san') ch*=(1-0.08*lv('prev'))*(1-0.06*lv('vac'));
+  let ch=e[2]/100; if(e[5]==='san') ch*=(1-0.08*lv('prev'))*(1-0.06*lv('vac'))*(1-bf('preven'));
   if(R()<ch){const [a,b]=e[4]==='a'?[5,175]:e[4]==='s'?[190,355]:[5,355]; S.evs.push({i:EVS.indexOf(e),dia:Math.floor(a+R()*(b-a)),feito:false});}
  }
  S.evs.sort((x,y)=>x.dia-y.dia);
@@ -787,7 +802,7 @@ function agendar(){
 const INGS=[['sal','Sal','#E6E6E6'],['milho','Milho','#F2C230'],['soja','Soja','#C9A46A'],['ureia','Ureia','#9CC7E8']];
 const CONSUMO=0.5;
 const estacao=()=>S.dia<SECA?'a':'s';
-function largura(){const x=lv('expf'); return x?[32,29,26,23,20,17][x-1]:lv('zoo')?35:45;}
+function largura(){const x=lv('expf'); return Math.max(8,(x?[32,29,26,23,20,17][x-1]:lv('zoo')?35:45)-bf('faixa'));}
 const SEMANA_MS=7*86400000;
 function trocaReceita(){ if(!S.idealProx){S.idealProx=Date.now()+SEMANA_MS; return;} if(Date.now()<S.idealProx) return;
  sortearIdeal(); while(S.idealProx<=Date.now()) S.idealProx+=SEMANA_MS; S.supDias={a:0,s:0}; S.notas={};
@@ -815,10 +830,10 @@ function alvoSup(nt,seca){if(!nt) return 1; return {A:1.20,B:1.13,C:1.07,D:1.02,
 function passoSup(){
  const k=estacao(), f=S.form[k]; S.supHoje=null;
  if(k==='s'){S.secaSoma=(S.secaSoma||0)+(S.supEf||1); S.secaN=(S.secaN||0)+1;}
- S.supEf=(S.supEf||1); const DA=[21,14,10][lv('adapt')]; const fimAdapt=()=>{S.supEf+=(1-S.supEf)/DA;};
+ S.supEf=(S.supEf||1); const DA=Math.max(5,Math.round([21,14,10][lv('adapt')]*(1-bf('adapta')))); const fimAdapt=()=>{S.supEf+=(1-S.supEf)/DA;};
  if(!f.on||!S.engorda.length){fimAdapt(); return;}
  const mult=multConsumo(k), n=S.engorda.length, need={};
- const cvl=convLote(); for(const [i] of INGS) need[i]=n*CONSUMO*mult*cvl*f[i]/100;
+ const cvl=convLote()*(1-bf('consumo')); for(const [i] of INGS) need[i]=n*CONSUMO*mult*cvl*f[i]/100;
  let falta=INGS.find(([i])=>need[i]>S.ing[i]+1e-9), parcial=1;
  if(lv('alarme')){
   const dias=Math.min(...INGS.filter(([i])=>need[i]>0).map(([i])=>S.ing[i]/need[i])), q=INGS.filter(([i])=>need[i]>0).sort((a,b)=>S.ing[a[0]]/need[a[0]]-S.ing[b[0]]/need[b[0]])[0];
@@ -832,7 +847,7 @@ function passoSup(){
  const nota=notaForm(k); S.supHoje=nota; S.supDias[k]=(S.supDias[k]||0)+1;
  S.supEf+=(alvoSup(nota,k==='s')-S.supEf)/DA;
  const id=S.ideal[k];
- if(f.ureia>id.ureia+10&&!S.intox){S.intox=true; S.cf=S.cf||{}; S.cf.intox=true; efeitoGanho(-0.10); let morte=''; if(S.engorda.length>1&&R()<0.5){const b=S.engorda.pop();morte=' e um boi morreu'; if(lv('seguro')){const v=Math.round(b.peso*rcBoi(b)/15*PRECO*S.precoMult*0.3*lv('seguro')); S.ouro+=v; morte+=` (o seguro devolveu ¤${fmt(v)})`;}} addLog(`Intoxicação por ureia no pasto de engorda: o ganho caiu${morte}. Ureia demais na fórmula.`,'b');}
+ if(f.ureia>id.ureia+10&&!S.intox){S.intox=true; S.cf=S.cf||{}; S.cf.intox=true; efeitoGanho(-0.10); let morte=''; if(S.engorda.length>1&&R()<0.5*(1-bf('bemestar'))){const b=S.engorda.pop();morte=' e um boi morreu'; if(lv('seguro')){const v=Math.round(b.peso*rcBoi(b)/15*PRECO*S.precoMult*0.3*lv('seguro')); S.ouro+=v; morte+=` (o seguro devolveu ¤${fmt(v)})`;}} addLog(`Intoxicação por ureia no pasto de engorda: o ganho caiu${morte}. Ureia demais na fórmula.`,'b');}
  if(f.milho>id.milho+15&&!S.acid){S.acid=true; efeitoGanho(-0.05); addLog('Acidose no lote: milho demais na fórmula, os bois comeram menos pasto.','b');}
  if(S.supDias[k]%AVAL()===0) dicaZoo(k);
 }
@@ -858,7 +873,8 @@ function fimEstacao(k){
 function ganhoDia(){
  let m=1+capVal(capPlant(),S.dia>=SECA)+0.03*lv('rot')+0.02*lv('conv')+0.005*lv('peao')+0.01*lv('mrac')+(lv('zoo')?0.02:0)+0.02*lv('dieta');
  const seca=S.dia>=SECA; m*=(S.supEf||1);
- if(seca) m*=Math.min(1,0.7+0.04*lv('form')); else m*=1.12;
+ m*=1+bf('calmo')+bf('sanidade');
+ if(seca) m*=Math.min(1,0.7+0.04*lv('form')+bf('seca')); else m*=1.12*(1+bf('pastagem'));
  for(const md of S.mods) if(S.dia<md.ate) m*=md.f;
  return m;
 }
@@ -875,10 +891,11 @@ function resolver(i,escolha){
   const prep=e[7]&&(S.cal.a.includes(e[7])||S.cal.s.includes(e[7]))&&S.prepOk[e[7]];
   if(prep){red=0.85;nota='o preparo segurou quase tudo';}
   else if(escolha==='tratar'||(escolha===null&&e[8]&&S.est[e[8]]>=dose())){
-   if(e[8]&&S.est[e[8]]>=dose()){ S.est[e[8]]-=Math.max(1,Math.round(dose()*(1-0.05*lv('peao')))); red=Math.min(.95,0.6+0.08*lv('farm')); nota='o peão usou '+ITEM[e[8]].toLowerCase();}
+   if(e[8]&&S.est[e[8]]>=dose()){ S.est[e[8]]-=Math.max(1,Math.round(dose()*(1-0.05*lv('peao'))*(1-bf('cuidadoso')))); red=Math.min(.95,0.6+0.08*lv('farm')); nota='o peão usou '+ITEM[e[8]].toLowerCase();}
    else nota='sem estoque para tratar';
   } else nota=escolha==='ignorar'?'você deixou para lá':'sem preparo nem estoque';
   if(e[5]==='san'&&lv('vet')) red=1-(1-red)*0.7;
+  if(e[5]==='san') red=1-(1-red)*(1-bf('clinico'));
   if(e[5]==='san'&&lv('quar')) red=1-(1-red)*(1-0.15*lv('quar'));
   if(e[5]==='san'&&e[1]==='ganho') red=1-(1-red)*(1-cl((rustLote()-50)/300,-0.15,0.15));
   if(e[5]==='clima'&&lv('seguro')) red=1-(1-red)*(1-0.15*lv('seguro'));
@@ -888,7 +905,7 @@ function resolver(i,escolha){
  if(e[5]==='san'&&ef<-0.0005){S.cf=S.cf||{}; S.cf.sanit=true;}
  if(e[1]==='ganho'){efeitoGanho(ef);}
  else if(e[1]==='preco'){ if(i===EV_ID('Comprador visitante')&&escolha==='recusar'){nota='você recusou';} else { ctEspecial(i===EV_ID('Comprador visitante')?'visit':'alta'); nota='apareceu uma oferta especial no quadro de contratos'; } }
- else if(e[1]==='vida'){ if(!lv('vet')&&red<0.5){const al=S.anim.filter(a=>a.uso);const a=al[Math.floor(R()*al.length)];if(a){a.vida=Math.max(1,a.vida-1);nota=`${a.nome} perdeu 1 ciclo de vida útil`;}} else nota=nota||'sem perdas';}
+ else if(e[1]==='vida'){ if(!lv('vet')&&red<0.5&&!(R()<bf('longa'))){const al=S.anim.filter(a=>a.uso);const a=al[Math.floor(R()*al.length)];if(a){a.vida=Math.max(1,a.vida-1);nota=`${a.nome} perdeu 1 ciclo de vida útil`;}} else nota=nota||'sem perdas';}
  else if(e[1]==='gemeos'){S.gemeos++;nota='1 nascimento a mais na parição';}
  else if(e[1]==='destaque'){S.destaque++;nota='um apto vai nascer acima dos pais';}
  else if(e[1]==='prenhez'){S.prenhezBonus+=0.05;nota='+5% de prenhez nesta monta';}
@@ -905,20 +922,20 @@ const rebanho=()=>S.engorda.length+usoM().length+usoT().length;
 const dose=()=>Math.max(1,Math.ceil(rebanho()/30));
 const portTot=()=>Object.values(S.port).reduce((a,b)=>a+b,0);
 const portV=()=>S.portV||0;
-function viagem(){S.peaoTot=Math.round(45*(1-0.1*lv('peao')));S.peaoFalta=S.peaoTot;}
+function viagem(){S.peaoTot=Math.max(10,Math.round(45*(1-0.1*lv('peao'))*(1-bf('rapido'))));S.peaoFalta=S.peaoTot;}
 function peao(){
  const got=[], rr=(a,b)=>a+R()*(b-a);
  // insumos de manejo: acompanham o tamanho do rebanho
- const n=Math.max(1,Math.round((0.4+rebanho()/60)*rr(0.6,1.4)))+(R()<0.2*lv('sup')?1:0)+lv('carroca'); const cnt={};
+ const fz=1+bf('forte'), n=Math.max(1,Math.round((0.4+rebanho()/60)*rr(0.6,1.4)*fz))+(R()<0.2*lv('sup')?1:0)+lv('carroca'); const cnt={};
  for(let k=0;k<n;k++){const r=R(); const it=r<0.35?'rem':r<0.65?'verm':'mat'; S.port[it]=(S.port[it]||0)+1; cnt[it]=(cnt[it]||0)+1;}
  for(const it in cnt) got.push(`${cnt[it]} ${ITEM[it].toLowerCase()}`);
- {let nc=Math.max(0,Math.round((0.8+0.5*S.terra)*rr(0.5,1.5)))+lv('faro'), alta=0; const up=Array(7).fill(0); for(let i=0;i<nc;i++){const r=R(), pE=0.0005*S.terra, pR=pE+0.004+0.0018*S.terra+0.002*lv('faro'), pI=pR+0.04+0.01*S.terra+0.01*lv('faro'); const t=r<pE?3:r<pR?2:r<pI?1:0; up[t]++; if(t) alta++;}
+ {let nc=Math.max(0,Math.round((0.8+0.5*S.terra)*rr(0.5,1.5)*fz))+lv('faro'), alta=0; const eo=1+bf('esperto'); const up=Array(7).fill(0); for(let i=0;i<nc;i++){const r=R(), pE=0.0005*S.terra*eo, pR=pE+(0.004+0.0018*S.terra+0.002*lv('faro'))*eo, pI=pR+(0.04+0.01*S.terra+0.01*lv('faro'))*eo; const t=r<pE?3:r<pR?2:r<pI?1:0; up[t]++; if(t) alta++;}
   if(nc){S.port.cap=(S.port.cap||0)+up[0]; for(const t of [1,2,3]) if(up[t]) S.port['cap'+t]=(S.port['cap'+t]||0)+up[t]; const raros=[1,2,3].filter(t=>up[t]).map(t=>up[t]+' '+TIERS[t][0].toLowerCase()); got.push(`${nc} ${nc>1?'cartas':'carta'} de capim${raros.length?` (${raros.join(', ')})`:''}`);}}
  // ingredientes: o peão completa o galpão até o limite de estoque, na proporção da fórmula em uso
  { const cap=capGalpao(), livre=Math.max(0,cap-estoqueTot()), pt=partesCompra(), quer={}; let tot=0;
    for(const [i] of INGS){ const tem=(S.ing[i]||0)+((S.port[i]||0)*25); quer[i]=Math.max(0,cap*pt[i]/100-tem); tot+=quer[i]; }
    if(tot>livre&&tot>0) for(const i in quer) quer[i]*=livre/tot;
-   const custoKg=0.25*Math.max(0.25,1-0.2*lv('frete')-0.1*lv('negoc'));
+   const custoKg=0.25*Math.max(0.25,1-0.2*lv('frete')-0.1*lv('negoc'))*(1-bf('pechincha'));
    let sacos={}; for(const [i] of INGS) sacos[i]=Math.floor(quer[i]/25);
    let kg=Object.values(sacos).reduce((x,y)=>x+y,0)*25, frete=Math.round(kg*custoKg);
    if(kg>0&&S.ouro<frete){ const f=Math.max(0,S.ouro)/frete; for(const i in sacos) sacos[i]=Math.floor(sacos[i]*f); kg=Object.values(sacos).reduce((x,y)=>x+y,0)*25; frete=Math.round(kg*custoKg); if(kg<=0) got.push('nenhum ingrediente: faltaram moedas para o frete'); else got.push('compra menor: as moedas não davam para o frete todo'); }
@@ -952,9 +969,9 @@ const rustLote=()=>media(S.engorda,b=>b.ru||50);
 const fertPasto=()=>0.7*media(usoM(),a=>caract(a)[2])+0.3*media(usoT(),a=>caract(a)[2]);
 // matrizes que passam a seca suplementadas chegam à estação de monta em melhor condição corporal
 function bonusSupPrenhez(){ const m=S.secaMed!=null?S.secaMed:(S.secaN?S.secaSoma/S.secaN:null); if(m==null) return 0; return Math.round(cl((m-1)*0.3-0.05,-0.05,0.10)*1000)/1000; }
-function taxaPrenhez(){const fp=fertPasto(), p=[['Base do rebanho',0.8],['Seleção de matrizes',0.02*lv('sel')],['Exame andrológico',0.015*lv('andro')],[`Fertilidade do pasto (média ${Math.round(fp)})`,(fp-50)/1000],['Eventos e visita técnica',S.prenhezBonus||0],['Suplementação na última seca',bonusSupPrenhez()]];
+function taxaPrenhez(){const fp=fertPasto(), p=[['Base do rebanho',0.8],['Seleção de matrizes',0.02*lv('sel')],['Exame andrológico',0.015*lv('andro')],[`Fertilidade do pasto (média ${Math.round(fp)})`,(fp-50)/1000],['Eventos e visita técnica',S.prenhezBonus||0],['Suplementação na última seca',bonusSupPrenhez()],['Veterinário',Math.round(bf('repro')*1000)/1000]];
  return {taxa:cl(p.reduce((x,y)=>x+y[1],0),0,0.98),partes:p};}
-const AVAL=()=>[30,20,12][lv('adapt')];
+const AVAL=()=>Math.max(6,Math.round([30,20,12][lv('adapt')]*(1-bf('avalia'))));
 function toque(){
  const m=usoM().length, cob=usoT().length*cobertura();
  const cobertas=Math.min(m,cob), taxa=taxaPrenhez().taxa; S.cobertas=cobertas; S.taxaUlt=taxa;
@@ -996,6 +1013,62 @@ function alocar(){
   else for(const a of lista){ if(a.idx<=teto&&k<cap){a.uso=true;k++;} else a.uso=false; }
  }
 }
+// ================= FUNCIONÁRIOS =================
+const FTIER=['Estagiário','Iniciante','Formado','Experiente','Mestre','Doutor'];
+const FMAXNV=[5,8,10,12,15,20], FFORCA=[1,1.4,1.8,2.3,2.8,3.4];
+const FPAPEL={peao:'Peão',zoo:'Zootecnista',vet:'Médico veterinário'};
+const FSAL={peao:[300,450,650,900,1200,1600],zoo:[800,1100,1500,2000,2600,3300],vet:[1000,1350,1800,2400,3100,4000]};
+// buffs: chave, papel, nome, base (por nível de força), formato do texto
+const FBUF={
+ rapido:['peao','Rápido nas viagens',0.04,v=>`viagens ${pc1(v)} mais curtas`],
+ forte:['peao','Braço forte',0.08,v=>`+${pc1(v)} de carga por viagem (cartas de capim e itens de manejo)`],
+ calmo:['peao','Lida calma',0.01,v=>`+${pc1(v)} de ganho de peso (o gado se estressa menos)`],
+ esperto:['peao','Olho bom pra capim',0.10,v=>`+${pc1(v)} de chance de trazer capim de raridade maior`],
+ pechincha:['peao','Pechincheiro',0.04,v=>`frete ${pc1(v)} mais barato`],
+ cuidadoso:['peao','Cuidadoso',0.06,v=>`gasta ${pc1(v)} menos remédio e vermífugo nos tratamentos`],
+ faixa:['zoo','Olho clínico na fórmula',1,v=>`faixa indicada ${f1(v)} ponto(s) mais estreita`],
+ avalia:['zoo','Avaliação rápida',0.06,v=>`avalia a fórmula ${pc1(v)} mais rápido`],
+ adapta:['zoo','Protocolo de adaptação',0.06,v=>`o lote se adapta ao suplemento ${pc1(v)} mais rápido`],
+ consumo:['zoo','Economia de cocho',0.02,v=>`${pc1(v)} menos suplemento consumido`],
+ pastagem:['zoo','Manejo de pastagem',0.008,v=>`+${pc1(v)} de ganho de peso nas águas`],
+ seca:['zoo','Especialista em seca',0.01,v=>`a seca corta ${pc1(v)} a menos do ganho`],
+ preven:['vet','Medicina preventiva',0.04,v=>`${pc1(v)} menos chance de evento sanitário`],
+ clinico:['vet','Bom clínico',0.05,v=>`${pc1(v)} menos dano nos eventos sanitários`],
+ repro:['vet','Reprodução',0.008,v=>`+${pc1(v)} de prenhez`],
+ longa:['vet','Longevidade do rebanho',0.08,v=>`${pc1(v)} de chance de evitar perda de vida útil em evento`],
+ bemestar:['vet','Bem-estar',0.10,v=>`${pc1(v)} menos chance de morte por intoxicação`],
+ sanidade:['vet','Sanidade do lote',0.006,v=>`+${pc1(v)} de ganho de peso`],
+};
+const pc1=v=>(Math.round(v*1000)/10).toString().replace('.',',')+'%';
+const NOMES={peao:['Zé Tonho','Tião','Bastião','Juca','Chico Bento','Toninho','Dito','Lindomar','Valdir','Joaquim','Benedito','Raimundo','Zé Pereira','Nhô Quim','Tonico','Lauro'],
+ zoo:['Ana','Carla','Beatriz','Felipe','Rafael','Marina','Gustavo','Larissa','Thiago','Camila','Bruno','Patrícia'],
+ vet:['Helena','Paulo','Fernanda','Ricardo','Juliana','Marcelo','Renata','André','Luíza','Eduardo','Sofia','Rodrigo']};
+const SOBREN=['Silva','Souza','Oliveira','Pereira','Rocha','Almeida','Prado','Moura','Campos','Rezende','Queiroz','Andrade','Siqueira','Vilela'];
+function fOk(){ if(!S.func) S.func={lista:[],cand:[],candDia:''}; if(!S.func.lista.some(f=>f.papel==='peao')) S.func.lista.push(fNovo('peao',0,ctRng('peao-inicial'+(S.semente||'')),true));
+ for(const [p,sk] of [['zoo','zoo'],['vet','vet']]) if(lv(sk)&&!S.func.lista.some(f=>f.papel===p)) S.func.lista.push(fNovo(p,0,ctRng(p+'-inicial'+(S.semente||''))));
+ S.func.lista=S.func.lista.filter(f=>f.papel==='peao'||lv(f.papel)); }
+function fNovo(papel,tier,rng,inicial){ const r=rng||Math.random; const pick=a=>a[Math.floor(r()*a.length)];
+ let nome=pick(NOMES[papel]); if(papel!=='peao') nome=nome+' '+pick(SOBREN); if(papel!=='peao'&&tier>=5) nome=(/a$/.test(nome.split(' ')[0])?'Dra. ':'Dr. ')+nome;
+ const nb=[1,1,2,2,3,3][tier]+(tier===1&&r()<0.5?1:0)+(tier===3&&r()<0.4?1:0), chaves=Object.keys(FBUF).filter(k=>FBUF[k][0]===papel), buffs=[];
+ while(buffs.length<Math.min(nb,chaves.length)){const k=pick(chaves); if(!buffs.includes(k)) buffs.push(k);}
+ return {id:'f'+Date.now().toString(36)+Math.floor(r()*1e6).toString(36),papel,nome:inicial?'Zé Xucro':nome,tier,nv:1,xp:0,mot:Math.round(65+r()*30),buffs,
+  cor:[pick(['#E0B48A','#C68A5E','#9A6440','#6E4428','#F0C8A0']),pick(['#3B6EA8','#A0442E','#4A7A3A','#7A5AA0','#C8A03A','#5A5A5A']),r()]}; }
+const fSal=f=>Math.round(FSAL[f.papel][f.tier]*(1+0.03*(f.nv-1)));
+const fMot=f=>0.75+0.25*f.mot/100;
+const fVal=(f,k)=>FBUF[k][2]*FFORCA[f.tier]*(1+0.03*(f.nv-1))*fMot(f);
+function bf(k){ if(!S||!S.func) return 0; let v=0; for(const f of S.func.lista) if(f.buffs.includes(k)) v+=fVal(f,k); return k==='faixa'?Math.round(v*10)/10:Math.min(0.6,v); }
+function salFunc(){ fOk(); return S.func.lista.reduce((a,f)=>a+fSal(f),0); }
+function fCiclo(){ fOk(); for(const f of S.func.lista){ if(f.nv>=FMAXNV[f.tier]) continue; f.xp++; if(f.xp>=2+f.nv){f.xp=0; f.nv++; addLog(`${f.nome} (${FPAPEL[f.papel].toLowerCase()}) subiu para o nível ${f.nv}.`,'g');} } }
+// tier máximo de candidato liberado por papel: habilidade de recrutamento e terra
+function fTierMax(papel){ const sk={peao:'recp',zoo:'recz',vet:'recv'}[papel]; let t=lv(sk); while(t>0&&S.terra<Math.min(9,2*t)) t--; return t; }
+function fCandidatos(){ fOk(); const dia=ctDia(); if(S.func.candDia===dia) return; S.func.candDia=dia; if(!S.semente) S.semente=Math.random().toString(36).slice(2);
+ const r=ctRng('cand:'+dia+':'+S.semente), cand=[];
+ for(const papel of ['peao','zoo','vet']){ if(papel!=='peao'&&!lv(papel)) continue; const tm=fTierMax(papel);
+  for(let i=0;i<3;i++){ let t=tm; while(t>0&&r()<0.45) t--; let c, n=0; do{ c=fNovo(papel,t,r); n++; } while(n<8&&(cand.some(x=>x.nome===c.nome)||S.func.lista.some(x=>x.nome===c.nome))); cand.push(c); } }
+ S.func.cand=cand; }
+function fContratar(id){ fCandidatos(); const i=S.func.cand.findIndex(c=>c.id===id); if(i<0) return; const c=S.func.cand.splice(i,1)[0];
+ const old=S.func.lista.find(f=>f.papel===c.papel); S.func.lista=S.func.lista.filter(f=>f!==old); S.func.lista.push(c);
+ addLog(`${c.nome} foi contratado como ${FPAPEL[c.papel].toLowerCase()} (${FTIER[c.tier].toLowerCase()})${old?` no lugar de ${old.nome}`:''}.`,'g'); }
 // ================= CONTRATOS =================
 // Quadro diário (vira à meia-noite de Brasília). As entregas se acumulam ao longo do dia: a cada venda,
 // os bois que cumprem a exigência vão para os contratos ativos. Na virada, entra o bônus da faixa alcançada.
@@ -1082,8 +1155,8 @@ function fimCiclo(){
  const ouro=arr*PRECO; S.ouro+=ouro; S.arrob=arr;
  addLog(`Venda: ${bois.length} bois, ${arr.toFixed(0)} arrobas, ¤${fmt(ouro)}.`,'g');
  // vida útil
- const sal=Math.round((300+60*lv('peao')+(lv('zoo')?800:0)+(lv('vet')?1000:0)+(lv('ins')?500:0))*(1+0.2*S.terra));
- S.ouro-=sal; addLog(`Salários do ciclo: ¤${fmt(sal)} (peão${lv('zoo')?', zootecnista':''}${lv('vet')?', veterinário':''}${lv('ins')?', inseminador':''}).`,'y');
+ const sal=Math.round((salFunc()+(lv('ins')?500:0))*(1+0.2*S.terra)); fCiclo();
+ S.ouro-=sal; addLog(`Salários do ciclo: ¤${fmt(sal)} (${S.func.lista.map(f=>FPAPEL[f.papel].toLowerCase()).join(', ')}${lv('ins')?', inseminador':''}).`,'y');
  const fora=[]; for(const a of S.anim) if(a.uso&&!a.apos){a.vida--; if(a.vida<=0) fora.push(a);}
  for(const sx of ['T','M']){const resto=S.anim.filter(a=>a.sexo===sx&&!a.apos&&!fora.includes(a)).length; if(!resto){const f=fora.filter(a=>a.sexo===sx).sort((a,b)=>b.idx-a.idx)[0]; if(f){fora.splice(fora.indexOf(f),1); f.vida=1; addLog(`${f.nome} chegou ao fim da vida útil, mas é ${sx==='T'?'o último touro':'a última matriz'} e segue trabalhando até você ter outro.`,'y');}}}
  if(fora.length&&lv('semen')){const bt=fora.filter(a=>a.sexo==='T').map(a=>({nome:a.nome,idx:a.apos?Math.round(a.idx/0.75):a.idx})).sort((a,b)=>b.idx-a.idx)[0]; if(bt&&bt.idx>(S.semen||0)){S.semen=bt.idx; addLog(`Banco de sêmen: guardado o sêmen de ${bt.nome}, índice ${bt.idx}.`,'g');}}
@@ -1709,6 +1782,7 @@ const SKI={
  semen:px([[4,4,8,11,'#B8BEC4'],[5,2,6,2,'#8A9096'],[6,1,4,1,'#6FB2F5'],[5,7,6,1,'#6FB2F5'],[5,10,6,1,'#6FB2F5']]),
  fassist:px([[1,7,4,6,'#9AA0A6'],[6,7,4,6,'#9AA0A6'],[11,7,4,6,'#9AA0A6'],[7,1,2,4,'#F2C230'],[5,2,6,2,'#F2C230'],[6,14,4,2,'#B87FD9']])
 };
+SKI.ctrm=SKI.contr; SKI.ctrd=SKI.contr; SKI.recp=SKI.peao; SKI.recz=SKI.zoo; SKI.recv=SKI.vet;
 const HUB={
  eventos:{cor:'#E5383B',ang:-90,ico:px([[7,1,2,9,'#F2C230'],[7,12,2,2,'#F2C230'],[5,3,6,6,'#F2C230'],[6,4,4,4,'#E5383B']])},
  pasto:{cor:'#4CC07A',ang:180,ico:SKI.rot},
@@ -1719,8 +1793,10 @@ let tree={x:null,y:null,z:1}, treeDrag=null;
 function infoSk(k){for(const [r] of RAMOS){const s=SK[r].find(x=>x[0]===k); if(s) return {r,s};} return null;}
 function nomeSk(k){const i=infoSk(k);return i?i.s[1]:k;}
 function bloqSk(k,minT){if(PAI[k]&&!lv(PAI[k])) return `Exige ${nomeSk(PAI[k])}`; return S.terra<2*minT?`Libera na Terra ${2*minT+1}`:(k==='iatf'&&!lv('ins'))?'Exige o Inseminador (Mão de obra)':(k==='semen'&&!lv('ins'))?'Exige o Inseminador (Mão de obra)':'';}
+const habTabs=()=>`<div class="ttabs">${[['hab','HABILIDADES'],['func','FUNCIONÁRIOS'],['ctr','CONTRATOS']].map(([k,n])=>`<button data-htab="${k}" aria-selected="${habTab===k}">${n}</button>`).join('')}</div>`;
 function vHab(){
- if(habTab==='ctr') return `<div class="ttabs"><button data-htab="hab" aria-selected="false">HABILIDADES</button><button data-soon2="Funcionários" aria-selected="false">FUNCIONÁRIOS</button><button data-htab="ctr" aria-selected="true">CONTRATOS</button></div>
+ if(habTab==='func') return habTabs()+vFunc();
+ if(habTab==='ctr') return `${habTabs()}
  <section class="pp ctPagina">${ctConteudo(true)}<div class="ctSec">Últimos contratos</div>${ctHist()}</section>`;
  const nodes=[], lines=[], D=150, P=92, pos={};
  const seg=(x1,y1,x2,y2,c,on)=>{const L=Math.min(x1,x2),T2=Math.min(y1,y2);lines.push(`<i class="tl${on?'':' off'}" style="--c:${c};left:${L}px;top:${T2}px;width:${Math.abs(x2-x1)||4}px;height:${Math.abs(y2-y1)||4}px"></i>`);};
@@ -1743,7 +1819,7 @@ function vHab(){
  const t=T();
  nodes.push(`<div class="tcen"><span>${px([[3,3,10,2,'#F2C230'],[3,1,2,2,'#F2C230'],[7,0,2,3,'#F2C230'],[11,1,2,2,'#F2C230'],[4,6,8,8,'#A0442E'],[3,5,10,2,'#5A2418'],[6,9,4,5,'#3A1A12']])}</span><b>${esc(t.nome).toUpperCase()}</b><em>TERRA ${S.terra+1}</em></div>`);
  const rot={zoo:'ZOOTECNISTA',vet:'VETERINÁRIO',peao:'PEÃO'};
- return `<div class="ttabs"><button data-htab="hab" aria-selected="true">HABILIDADES</button><button data-soon2="Funcionários" aria-selected="false">FUNCIONÁRIOS</button><button data-htab="ctr" aria-selected="false">CONTRATOS</button></div>
+ return `${habTabs()}
  <div class="tree" id="tree"><div class="plane" id="plane" style="transform:translate(${tree.x??0}px,${tree.y??0}px) scale(${tree.z})">${lines.join('')}${nodes.join('')}</div>
  <div class="tbox"><span class="tag2" style="color:var(--sun)">${O(S.ouro)}</span></div>
  <span class="thint">ARRASTE PARA NAVEGAR · COMPRE DO CENTRO PARA FORA</span>
@@ -1751,6 +1827,43 @@ function vHab(){
 }
 function centrarTree(){const el=document.getElementById('tree'); if(!el) return; tree.x=el.clientWidth/2; tree.y=el.clientHeight/2; tree.z=el.clientWidth<700?0.7:1; aplicarTree();}
 function aplicarTree(){const pl=document.getElementById('plane'); if(pl) pl.style.transform=`translate(${tree.x}px,${tree.y}px) scale(${tree.z})`;}
+// ---------- funcionários: cartões e aba da Gerência ----------
+function fRetrato(f){ const [pele,roupa]=f.cor, s=v=>`<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="${v[4]}"/>`;
+ const base=[[5,5,6,6,pele],[6,11,4,1,pele],[4,12,8,4,roupa],[6,8,1,1,'#1A100A'],[9,8,1,1,'#1A100A'],[7,10,2,1,'#8A4A3A']];
+ const extra=f.papel==='peao'?[[3,3,10,2,'#C8A060'],[5,1,6,2,'#C8A060'],[5,3,6,1,'#7A5A30'],[11,12,1,4,'#7A5A30']]
+  :f.papel==='zoo'?[[5,3,6,2,'#2E5E3A'],[4,4,3,1,'#2E5E3A'],[10,12,3,4,'#E8DCC0'],[10,12,3,1,'#8A6A3A']]
+  :[[5,3,6,2,'#3A2516'],[4,12,8,4,'#F2F2EA'],[7,12,2,4,roupa],[6,12,1,3,'#3A4A5A'],[9,12,1,3,'#3A4A5A'],[6,14,4,1,'#3A4A5A']];
+ return `<svg viewBox="0 0 16 16" width="88" height="88" shape-rendering="crispEdges" aria-hidden="true">${[...base,...extra].map(s).join('')}</svg>`; }
+function fCartao(f,cand){ const max=FMAXNV[f.tier], mot=f.mot, mc=mot>=75?'#6FBF5A':mot>=50?'#C8B040':'#D0704A', ml=mot>=75?'Motivado':mot>=50?'Pouco motivado':'Desmotivado';
+ const titulo=f.papel==='peao'&&f.tier===0?'Peão xucro':FPAPEL[f.papel];
+ return `<div class="fCard p-${f.papel} t${f.tier}"><div class="fFaixa"><span>${titulo.toUpperCase()}</span><em>${FTIER[f.tier]}</em></div>
+  <div class="fCorpo"><div class="fFoto">${fRetrato(f)}</div><div class="fInfo">
+   <b class="fNome">${esc(f.nome)}</b>
+   <div class="fLinha"><span>Nível <b>${f.nv}</b> de ${max}</span><span>Salário <b>${O(Math.round(fSal(f)*(1+0.2*S.terra)))}</b>/ciclo</span></div>
+   ${cand?'':`<div class="fXp" title="Experiência para o próximo nível"><i style="width:${f.nv>=max?100:Math.round(f.xp/(2+f.nv)*100)}%"></i></div>`}
+   <div class="fMot"><span>${ml}</span><div class="fBarra" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${mot}" aria-label="Motivação"><i style="width:${mot}%;background:${mc}"></i></div></div>
+  </div></div>
+  <ul class="fBuffs">${f.buffs.map(k=>`<li><b>${FBUF[k][1]}</b> ${FBUF[k][3](fVal(f,k))}</li>`).join('')}</ul>
+  <div class="fAcoes">${cand?`<button type="button" class="pri" data-fcontr="${f.id}">Contratar</button>`:`<button type="button" data-faum="${f.id}">Dar aumento</button>`}</div></div>`; }
+let fConf=null;
+function vFunc(){ fOk(); fCandidatos();
+ const equipe=['peao','zoo','vet'].map(p=>{const f=S.func.lista.find(x=>x.papel===p); if(f) return fCartao(f,false);
+  return `<div class="fCard vazio"><div class="fFaixa"><span>${FPAPEL[p].toUpperCase()}</span></div><p class="mut">Ainda não contratado. Libere em Gerência, ramo Mão de obra (${p==='zoo'?'Zootecnista':'Veterinário'}).</p></div>`;}).join('');
+ const grupos=['peao','zoo','vet'].filter(p=>p==='peao'||lv(p)).map(p=>{ const l=S.func.cand.filter(c=>c.papel===p), tm=fTierMax(p);
+  return `<div class="fGrupo"><div class="ctSec">${FPAPEL[p]} · candidatos até ${FTIER[tm].toLowerCase()}</div>${l.length?`<div class="fGrid">${l.map(c=>fCartao(c,true)).join('')}</div>`:'<p class="mut">Nenhum candidato sobrando hoje.</p>'}</div>`; }).join('');
+ const conf=fConf?S.func.cand.find(c=>c.id===fConf):null, atual=conf?S.func.lista.find(f=>f.papel===conf.papel):null;
+ return `<section class="pp fPagina"><div class="pph"><span class="tag2">· EQUIPE ·</span><span class="mut" style="font-size:13px">Salários de ${O(Math.round(salFunc()*(1+0.2*S.terra)))} por ciclo</span></div>
+  <div class="fGrid">${equipe}</div>
+  ${conf?`<div class="fConf"><span>Contratar <b>${esc(conf.nome)}</b> como ${FPAPEL[conf.papel].toLowerCase()}${atual?` no lugar de <b>${esc(atual.nome)}</b>, que vai embora`:''}?</span><button type="button" class="pri" data-fsim="${conf.id}">Contratar</button><button type="button" data-fnao="1">Voltar</button></div>`:''}
+  <div class="pph" style="margin-top:22px"><span class="tag2">· CANDIDATOS ·</span><span class="mut" style="font-size:13px">Novos candidatos em ${ctTempo()}</span></div>
+  <p class="mut fRegra">Cada função tem uma vaga. Quem é contratado ganha experiência a cada ciclo e sobe de nível até o máximo da sua formação. Formações mais altas aparecem com as habilidades de recrutamento, a partir da Terra 3.</p>
+  ${grupos}</section>`; }
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-fcontr]'); if(a){fConf=a.dataset.fcontr; render(true); return;}
+ const sim=e.target.closest('[data-fsim]'); if(sim){fContratar(sim.dataset.fsim); fConf=null; salvar(); render(true); toast('Funcionário contratado'); return;}
+ if(e.target.closest('[data-fnao]')){fConf=null; render(true); return;}
+ if(e.target.closest('[data-faum]')){toast('Aumento: em breve'); return;}
+});
 // ---------- contratos: prancheta, cartões fixados e aba da Gerência ----------
 let ctAberta=false, ctHtml='', ctFixHtml='', ctConf=null, habTab='hab';
 const ICO_PRAN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="currentColor"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>';
@@ -1813,7 +1926,7 @@ function guardarRolos(){ const r=[]; for(const id of ['view','peaoBox','terras',
 function voltarRolos(r){ if(!document.querySelectorAll) return; for(const [c,i,t,l] of r){ const el=document.querySelectorAll(c)[i]; if(el){ el.scrollTop=t; el.scrollLeft=l; } } }
 function render(force){
  if(S&&!S.capC) migrarCap();
- stats(); track(); ctUI();
+ try{fOk();}catch(_){} stats(); track(); ctUI();
  const v=document.getElementById('view');
  if(repDrag||treeDrag||capDrag) return;
  const foco=document.activeElement&&document.activeElement.matches('select,input');
@@ -2408,7 +2521,7 @@ window.addEventListener('scroll',esconderTip,true);
 const f1=x=>String(Math.round(x*10)/10).replace('.',',');
 function efeito(k,l){const E={
  cal:`+${l} vaga(s) por estação no calendário`, prev:`-${8*l}% de chance de eventos sanitários`, farm:`remédios cortam +${8*l}% do dano`,
- contr:`${2+l} contratos ativos e +${l} oferta(s) por dia`, ctrm:'contratos médios liberados', ctrd:'contratos difíceis liberados', rot:`+${3*l}% de ganho de peso`, adub:`+${2*l} vagas no pasto de engorda`,
+ contr:`${2+l} contratos ativos e +${l} oferta(s) por dia`, recp:`candidatos a peão até ${FTIER[l].toLowerCase()} (cada grau exige uma terra mais alta)`, recz:`candidatos a zootecnista até ${FTIER[l].toLowerCase()}`, recv:`candidatos a veterinário até ${FTIER[l].toLowerCase()}`, ctrm:'contratos médios liberados', ctrd:'contratos difíceis liberados', rot:`+${3*l}% de ganho de peso`, adub:`+${2*l} vagas no pasto de engorda`,
  sup:`+${20*l}% de chance de o peão trazer um item a mais`, conv:`+${2*l}% de ganho de peso`, peao:`viagens ${10*l}% mais curtas e +${f1(0.5*l)}% de ganho`,
  galpao:`porteira guarda ${3+l} viagens`, mrac:`+${l}% de ganho de peso`, zoo:`+2% de ganho e faixa ±35`, form:`a seca pesa ${4*l}% menos no ganho`, expf:`faixa do zootecnista ±${[28,22,16,11,7,4][l-1]}`,
  dieta:`+${2*l}% de ganho de peso`, vet:`tristeza não tira vida útil e -30% de dano sanitário`, vac:`-${6*l}% de chance de eventos sanitários`,
